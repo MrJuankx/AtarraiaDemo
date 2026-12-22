@@ -6,7 +6,7 @@
 <title>AtarraIA</title>
 <meta name="description" content="AtarraIA, semillero de redes neuronales de la Universidad Nacional de Colombia, sede Medellín.">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/estilo.css?v=cfa5da2f">
+<link rel="stylesheet" href="css/estilo.css?v=0f4d9aea">
 </head>
 <body>
 <header class="barra" id="barra">
@@ -18,7 +18,16 @@
 </a>
 <nav aria-label="Más">
 <a href="#programacion">Programación</a>
-<a href="#proyectos">Proyectos</a>
+<div class="menu">
+<button class="abre" type="button" aria-expanded="false" aria-controls="lista-proyectos" data-id="proyectos">Proyectos</button>
+<div class="hoja" id="lista-proyectos">
+<a href="#proyecto-rag">RAG</a>
+<a href="#proyecto-electroencefalografo">Electroencefalógrafo</a>
+<a href="#proyecto-divulgacion">Divulgación</a>
+<a href="#proyecto-senas">Señas</a>
+<a href="#participar">¿Cómo participar?</a>
+</div>
+</div>
 </nav>
 </header>
 <svg id="vivo" aria-hidden="true">
@@ -31,9 +40,9 @@
 </div>
 <dialog aria-label="Afiche ampliado">
 </dialog>
-<script src="js/datos.js?v=ff6b1cd5"></script>
+<script src="js/datos.js?v=f8c8ead9"></script>
 <script src="js/dibujos.js?v=444ce572"></script>
 <script src="js/lenis.min.js?v=34b853b9"></script>
-<script src="js/pagina.js?v=366631df"></script>
+<script src="js/pagina.js?v=9edb754f"></script>
 </body>
 </html>
