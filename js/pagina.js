@@ -46,11 +46,11 @@ function ajusta(){const lema=$('.lema'),tit=$('.titulo');if(lema){const w=tit.cl
 let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!=an){an=innerWidth;ajusta()}});Promise.allSettled(['League Gothic','Manufacturing Consent','Pinyon Script'].map(f=>document.fonts.load('40px "'+f+'"'))).then(ajusta);
 // El logo de la portada se vuelve el de la barra: cada letra interpola sus curvas de Bézier con el avance t del scroll
 const H=$('#barra'),V=$('#vivo'),trazos=window.METAMORFOSIS.map(([c])=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class',c);V.append(p);return p});
-const enlaces=[...H.querySelectorAll('nav a')],suave=x=>(x=Math.max(0,Math.min(1,x)))*x*(3-2*x),mezcla=(a,b,t)=>a+(b-a)*t,quieto=matchMedia('(prefers-reduced-motion:reduce)');
+const enlaces=[...H.querySelectorAll('nav a')],suave=x=>(x=Math.max(0,Math.min(1,x)))*x*(3-2*x),mezcla=(a,b,t)=>a+(b-a)*t;
 let t=null,cajas=null,cuadro=0,antes=0;
 function mide(){enlaces.forEach(a=>a.style.transform='');const m=$('.marca',H).getBoundingClientRect(),g=$('.titulo'),q=g&&g.getBoundingClientRect(),W=document.documentElement.clientWidth,ancha=W>900;
- // sitio de cada enlace en la portada: en fila, a la derecha
- const r=enlaces.map(a=>a.getBoundingClientRect()),sep=Math.min(40,W*.028),fin=ancha?W-Math.min(104,W*.056):r[3].right;let x=fin;const dx=[];for(let i=3;i>=0;i--){x-=r[i].width;dx[i]=ancha?x-r[i].left:0;x-=sep}
+ // sitio de cada enlace en la portada: los cuatro en fila y centrados; se separan en dos grupos cuando sube el logo
+ const r=enlaces.map(a=>a.getBoundingClientRect()),sep=Math.min(40,W*.028);let x=(W-r.reduce((s,q)=>s+q.width,sep*3))/2;const dx=r.map(q=>{const d=ancha?x-q.left:0;x+=q.width+sep;return d})
  cajas={m:{x:m.left,y:m.top,k:m.width/142.1},g:g?{x:q.left,y:q.top+scrollY,k:q.width/204.24}:cajas&&cajas.g||{x:W*.27,y:innerHeight*.25,k:W*.46/204.24},dx,dy:ancha?Math.min(48,innerHeight*.045):0}}
 // tachón de marcador sobre la sección activa; cada enlace rota entre los suyos y cada vez se vuelve a trazar
 const TACHO={acerca:[5,0,9],sesiones:[7,4],programacion:[1,2],proyectos:[8,6,3]},vez={};let activa=null;
@@ -65,7 +65,7 @@ function pinta(){const{m,g,dx,dy}=cajas,e=t*t*(3-2*t)*.55+t*.45,f=suave((t-.12)/
  const u=suave(t/.62);enlaces.forEach((a,i)=>a.style.transform=`translate(${(dx[i]*(1-u)).toFixed(2)}px,${(dy*(1-u)).toFixed(2)}px)`);
  H.style.setProperty('--fondo',vista=='inicio'?suave((t-.72)/.28):suave(scrollY/90));H.classList.toggle('lista-ya',t>.9);
  const l=$('.lema'),p=$('.pescador');if(l){l.style.opacity=1-suave(t/.15);p.style.opacity=1-suave((t-.15)/.5)}}
-function anda(ahora){const dt=Math.min(.05,(ahora-antes)/1000||.016);antes=ahora;const q=meta();t=quieto.matches?q:t+(q-t)*(1-Math.exp(-dt*11));if(Math.abs(q-t)<.0004)t=q;pinta();cuadro=t==q?0:requestAnimationFrame(anda)}
+function anda(ahora){const dt=Math.min(.05,(ahora-antes)/1000||.016);antes=ahora;const q=meta();t=t+(q-t)*(1-Math.exp(-dt*11));if(Math.abs(q-t)<.0004)t=q;pinta();cuadro=t==q?0:requestAnimationFrame(anda)}
 function mueve(){if(!cuadro){antes=performance.now();cuadro=requestAnimationFrame(anda)}}
 // al terminar de dibujarse, el trazo queda sin máscara
 addEventListener('animationend',e=>{if(e.animationName=='traza-guia')document.querySelectorAll(`[mask="url(#${e.target.closest('mask').id})"]`).forEach(g=>g.removeAttribute('mask'))});
@@ -73,7 +73,7 @@ addEventListener('scroll',()=>{mueve();tacha()},{passive:true});addEventListener
 const ESPACIOS={inicio,sesiones,programacion,proyectos};let vista='',ruta='';
 // aparición de los elementos al entrar en pantalla, escalonada por columna
 // parte un párrafo en renglones para que cada uno suba desde su propia línea; al terminar vuelve a quedar como estaba
-function renglones(p){if(quieto.matches||!p.matches('.grande>p,.fila>p,.prox .texto')||p.querySelector('a'))return;const html=p.innerHTML,u=[];
+function renglones(p){if(!p.matches('.grande>p,.fila>p,.prox .texto')||p.querySelector('a'))return;const html=p.innerHTML,u=[];
  [...p.childNodes].forEach(n=>{if(n.nodeType==1)return u.push(n);const f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(w=>{if(!w.trim())return f.append(w);const s=document.createElement('span');s.textContent=w;u.push(s);f.append(s)});n.replaceWith(f)});
  const L=[];let y=null;u.forEach(e=>{const q=e.getBoundingClientRect(),c=q.top+q.height/2;if(y===null||Math.abs(c-y)>q.height*.5){L.push([]);y=c}L[L.length-1].push(e.textContent)});
  p.classList.add('partido');p.replaceChildren(...L.flatMap((l,i)=>{const s=document.createElement('span');s.className='ren';s.style.animationDelay=`calc(var(--d,0s) + ${(i*.075).toFixed(3)}s)`;s.textContent=l.join(' ');return i?[' ',s]:[s]}));
@@ -84,7 +84,7 @@ function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
-const lenis=quieto.matches?null:new Lenis({lerp:.07,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
+const lenis=new Lenis({respectReducedMotion:false,lerp:.07,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
 // si la columna del título cambia de ancho (por ejemplo, al cargar el afiche), el título se vuelve a medir
 let anl=0;const cajon=new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w!=anl){anl=w;ajusta()}});
 const sitio={};
@@ -95,7 +95,7 @@ function monta(h,a,b,v,atras){const cambia=v!=vista;
  if(cambia)revela(atras);mueve();tacha()}
 const afiche=id=>vista=='sesiones'?$(`.tarjeta[data-id="${id}"] .marco`):$('.ficha .afiche');
 function ir(h,atras){h=(h||'').replace(/^#/,'')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
- if(!de||v==de||quieto.matches||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
+ if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
  sitio[de]=scrollY;
  // entre la cuadrícula y una sesión, el afiche viaja de un sitio al otro
  const id=de=='sesiones'&&b||v=='sesiones'&&de.startsWith('sesion-')&&de.slice(7),uno=id&&afiche(id);if(uno)uno.style.viewTransitionName='afiche';
