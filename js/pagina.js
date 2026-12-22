@@ -12,9 +12,10 @@ function inicio(){return `
 <div class="papel inicio">${polvo}<section class="portada">
 <div class="centro"><h1 class="titulo" aria-label="AtarraIA">${L.titulo}</h1><p class="lema sube d2">Semillero de redes neuronales</p><div class="pescador sube d3" aria-hidden="true">${L.pescador}</div></div></section>
 <section class="carrete" id="acerca" aria-label="Acerca de"><div class="escena"><div class="cielo"></div><div class="pista">
-<article class="lamina"><div class="lienzo l1"><div class="flores"></div><h2 aria-label="¿Quiénes somos?">${window.LAMINAS.quienes}</h2><p class="t">El semillero es un punto de encuentro para las personas interesadas en las redes neuronales, el deep learning, y la inteligencia artificial. Es el esfuerzo de algunos estudiantes de los pregrados de Ciencias de la Computación, Matemáticas e Ingeniería de Sistemas para comprender la gran tecnología que hoy rige nuestro mundo: La inteligencia artificial.</p></div></article>
+<article class="lamina"><div class="lienzo l1"><svg class="flores" viewBox="-250 46 862 656" aria-hidden="true"><mask id="fl" maskUnits="userSpaceOnUse" x="-250" y="46" width="862" height="656">${[
+['M-250 380C-160 340 20 350 120 380S420 400 612 430',190,.1,1.7],['M-90 330C-20 260 60 190 120 130S210 60 260 80',190,.5,1.1],['M80 350C150 290 240 230 300 180S360 110 380 60',190,.7,1.1],['M330 370C400 320 460 260 490 170',210,1,1],['M-60 300C-120 230 -190 130 -250 50',220,.6,1.2],['M60 400C70 500 120 610 190 700',210,.9,1.1],['M250 410C270 500 260 600 270 700',200,1.1,1],['M400 430C480 490 560 560 570 620S490 690 440 690',230,1.2,1.2],['M-40 420C-120 500 -190 590 -230 700',230,.8,1.1]].map(([d,a,t0,t])=>`<path class="guia gs" pathLength="1" d="${d}" style="stroke-width:${a};--t0:${t0}s;--t:${t}s"/>`).join('')}</mask><image href="${I.flores}" x="-250" y="46" width="862" height="656" mask="url(#fl)"/></svg><h2 aria-label="¿Quiénes somos?">${window.LAMINAS.quienes}</h2><p class="t">El semillero es un punto de encuentro para las personas interesadas en las redes neuronales, el deep learning, y la inteligencia artificial. Es el esfuerzo de algunos estudiantes de los pregrados de Ciencias de la Computación, Matemáticas e Ingeniería de Sistemas para comprender la gran tecnología que hoy rige nuestro mundo: La inteligencia artificial.</p></div></article>
 <article class="lamina"><div class="lienzo l2"><canvas class="red" aria-hidden="true"></canvas><h2 aria-label="¿Qué hacemos?">${window.LAMINAS.hacemos}</h2><p class="t">A través de sesiones teóricas semanales, proyectos estudiantiles, charlas, productos de divulgación, buscamos explorar a fondo la inteligencia artificial, tanto desde la técnica como desde lo social; explorando lo que significa vivir en un mundo donde las máquinas hablan.</p></div></article>
-<article class="lamina"><div class="lienzo l3"><h2>De todos, para todos</h2><div class="izq"><p class="t">Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.</p><p class="t">Si aún no conoces de redes neuronales, este es el lugar para aprender.</p><p class="t">Si ya sabes al respecto, aquí puedes poner tus conocimientos a correr.</p></div><div class="der"><h3>Requisitos mínimos:</h3><p class="t">Ganas de aprender.</p><h3>Requisitos Recomendados:</h3><p class="t">Álgebra lineal y cálculo diferencial</p></div></div></article>
+<article class="lamina"><div class="lienzo l3"><div class="dentro"><h2>De todos, para todos</h2><div class="izq"><p class="t">Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.</p><p class="t">Si aún no conoces de redes neuronales, este es el lugar para aprender.</p><p class="t">Si ya sabes al respecto, aquí puedes poner tus conocimientos a correr.</p></div><div class="der"><h3>Requisitos mínimos:</h3><p class="t">Ganas de aprender.</p><h3>Requisitos Recomendados:</h3><p class="t">Álgebra lineal y cálculo diferencial</p></div></div></div></article>
 <article class="lamina"><div class="lienzo l4"><div class="foto"><span>foto</span></div><h2>Quienes lo hacen posible</h2></div></article>
 </div><div class="paso" role="group" aria-label="Láminas">${['¿Quiénes somos?','¿Qué hacemos?','De todos, para todos','Quienes lo hacen posible'].map((x,i)=>`<button type="button" data-lam="${i}" aria-label="${x}"></button>`).join('')}</div></div></section>
 <section class="invita" id="inscripcion"><h2 class="rot" style="font-weight:600">Inscripción</h2><div aria-label="Todos están invitados"><p class="e" style="margin-top:20px">Todos están</p><div class="capas" aria-hidden="true">${tt('g:Invitados',900)}<div class="sobre">${tt('n:invitados',900)}</div></div><p class="e">a aprender</p></div>
@@ -83,8 +84,8 @@ function pinta(){const{m,g,dx,dy}=cajas,e=t*t*(3-2*t)*.55+t*.45,f=suave((t-.12)/
 function anda(ahora){const dt=Math.min(.05,(ahora-antes)/1000||.016);antes=ahora;const q=meta();t=t+(q-t)*(1-Math.exp(-dt*11));if(Math.abs(q-t)<.0004)t=q;pinta();cuadro=t==q?0:requestAnimationFrame(anda)}
 function mueve(){if(!cuadro){antes=performance.now();cuadro=requestAnimationFrame(anda)}}
 // al terminar de dibujarse, el trazo queda sin máscara
-addEventListener('animationend',e=>{if(e.animationName=='traza-guia')document.querySelectorAll(`[mask="url(#${e.target.closest('mask').id})"]`).forEach(g=>g.removeAttribute('mask'))});
-addEventListener('scroll',()=>{mueve();tacha();lleva();asienta()},{passive:true});addEventListener('resize',()=>{mide();mueve();lleva()});document.fonts.ready.then(()=>{mide();mueve()});
+addEventListener('animationend',e=>{if(e.animationName!='traza-guia')return;const m=e.target.closest('mask');m.listos=(m.listos||0)+1;if(m.listos<m.children.length)return;document.querySelectorAll(`[mask="url(#${m.id})"]`).forEach(g=>{g.dataset.mask=g.getAttribute('mask');g.removeAttribute('mask')})});
+addEventListener('scroll',()=>{mueve();tacha();lleva();asienta()},{passive:true});addEventListener('resize',()=>{mide();mueve();centra();lleva()});document.fonts.ready.then(()=>{mide();mueve();centra()});
 const ESPACIOS={inicio,sesiones,programacion,participar};for(const id in PROYECTOS)ESPACIOS[id]=()=>proyecto(id);let vista='',ruta='';
 // aparición de los elementos al entrar en pantalla, escalonada por columna
 // parte un párrafo en renglones para que cada uno suba desde su propia línea; al terminar vuelve a quedar como estaba
@@ -99,7 +100,7 @@ function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
-const lenis=new Lenis({respectReducedMotion:false,virtualScroll:e=>engancha(e),lerp:.07,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
+const LERP=.07,lenis=new Lenis({respectReducedMotion:false,virtualScroll:e=>engancha(e),lerp:LERP,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
 // si la columna del título cambia de ancho (por ejemplo, al cargar el afiche), el título se vuelve a medir
 let anl=0;const cajon=new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w!=anl){anl=w;ajusta()}});
 // lista de Proyectos: se abre al pasar el cursor, al tocar o con el teclado
@@ -112,34 +113,47 @@ addEventListener('pointerdown',e=>{if(!menu.contains(e.target))despliega(false)}
 menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))despliega(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&menu.classList.contains('abierto')){despliega(false);abre.focus()}});
 hoja.addEventListener('click',()=>despliega(false));
-/* Carrusel de «Acerca de»: la escena queda fija y el scroll recorre las láminas.
-   Con la rueda se avanza una lámina por gesto; con el dedo o la barra, la pista sigue al scroll y se asienta en la más cercana. */
-let ocupado=0,ultimo=0,pico=0,suma=0,sentido=1,yAntes=0,reposo=0,dedo=false;
-const carrete=()=>{const c=$('.carrete');if(!c)return null;const paso=$('.escena',c).offsetHeight,ini=c.getBoundingClientRect().top+scrollY;return{c,paso,ini,fin:ini+3*paso}};
-const vuelve=x=>-(Math.cos(Math.PI*x)-1)/2;
-function va(k,dur){const q=carrete();if(!q)return;dur??=1.25;ocupado=performance.now()+dur*1000+40;pico=0;suma=0;lenis.scrollTo(q.ini+k*q.paso,{duration:dur,easing:vuelve,force:true})}
-function lleva(){const q=carrete();if(!q)return;const p=Math.max(0,Math.min(3,(scrollY-q.ini)/q.paso)),k=Math.min(2,Math.floor(p)),x=k+suave((p-k-.08)/.84),W=q.c.clientWidth;
+/* Carrusel de «Acerca de»: la escena queda fija y el scroll recorre las láminas sin bloquearse nunca.
+   Cada giro de la rueda mueve la pista al instante; al soltar, se asienta en la lámina que sigue. Un giro rápido la atraviesa y sale. */
+let iman=0,sentido=1,yAntes=0,reposo=0,dedo=false;
+const carrete=()=>{const c=$('.carrete');if(!c)return null;const paso=(c.offsetHeight-$('.escena',c).offsetHeight)/3,ini=c.getBoundingClientRect().top+scrollY;return{c,paso,ini,fin:ini+3*paso}};
+const destino=()=>lenis.isScrolling=='smooth'?lenis.targetScroll:scrollY;
+const desliza=(y,lerp=.1)=>lenis.scrollTo(y,{lerp,force:true,programmatic:false});
+function va(k){const q=carrete();if(q)desliza(q.ini+Math.max(0,Math.min(3,k))*q.paso)}
+// lámina en la que termina el movimiento: basta con avanzar un poco para pasar a la siguiente
+const cae=(p,s)=>{const k=Math.floor(p),r=p-k;return k+(s>0?r>.16:r>.84)};
+function lleva(){const q=carrete();if(!q)return;const p=Math.max(0,Math.min(3,(scrollY-q.ini)/q.paso)),k=Math.min(2,Math.floor(p)),x=k+(p-k)*.6+suave(p-k)*.4,W=q.c.clientWidth,H=innerHeight;
  $('.pista',q.c).style.transform=`translate3d(${(-x*W).toFixed(2)}px,0,0)`;$('.cielo',q.c).style.transform=`translate3d(${(-x*W*.12).toFixed(2)}px,0,0)`;$('.flores',q.c).style.translate=`${(x*W*.16).toFixed(2)}px 0`;
- const cerca=scrollY>q.ini-q.paso*.5;q.c.querySelectorAll('.lamina').forEach((l,i)=>{if(cerca&&x>i-.6&&!l.classList.contains('viva')){l.classList.add('viva');l.querySelectorAll('.t').forEach(renglones)}});
+ const cerca=scrollY>q.ini-H*.35,dentro=scrollY>q.ini-H&&scrollY<q.fin+H;
+ // los trazos se dibujan al llegar a la lámina, y otra vez cada vez que se vuelve a ella
+ q.c.querySelectorAll('.lamina').forEach((l,i)=>{const d=Math.abs(x-i),v=l.classList.contains('viva');
+  if(!v&&cerca&&d<.4){l.querySelectorAll('mask').forEach(m=>m.listos=0);l.querySelectorAll('[data-mask]').forEach(g=>g.setAttribute('mask',g.dataset.mask));l.classList.add('viva');if(i==1)RED.empieza();if(!l.dataset.vista){l.dataset.vista=1;l.querySelectorAll('.t').forEach(renglones)}}
+  else if(v&&(d>.97||!dentro))l.classList.remove('viva')});
  const a=Math.round(x);q.c.querySelectorAll('.paso button').forEach((b,i)=>i==a?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  RED.anda(cerca&&scrollY<q.fin&&x>.04&&x<1.96);
  // el grano no pasa por encima de la foto
  let r='';if(x>2){const f=$('.foto',q.c).getBoundingClientRect(),w=innerWidth,h=innerHeight,v=t=>t.toFixed(1);if(f.bottom>0&&f.top<h&&f.left<w)r=`path(evenodd,"M0 0H${w}V${h}H0ZM${v(f.left)} ${v(f.top)}H${v(f.right)}V${v(f.bottom)}H${v(f.left)}Z")`}
  document.querySelectorAll('.grano').forEach(g=>{if(g.style.clipPath!=r)g.style.clipPath=r})}
-function engancha({deltaX,deltaY:d,event:e}){if(vista!='inicio'||e.type!='wheel'||e.ctrlKey||!d||Math.abs(deltaX)>Math.abs(d))return true;
- const q=carrete(),y=scrollY,ahora=performance.now(),pausa=ahora-ultimo,m=Math.abs(d),frena=()=>{if(e.cancelable)e.preventDefault();return false};ultimo=ahora;
- if(ahora<ocupado){pico=Math.max(pico*.96,m);return frena()}
- if(y<q.ini-1.5){if(d>0&&lenis.targetScroll+d*.9>=q.ini-2){va(0,Math.min(.9,.35+(q.ini-y)/900));return frena()}return true}
- if(y>q.fin+1.5){if(d<0&&lenis.targetScroll+d*.9<=q.fin+2){va(3,Math.min(.9,.35+(y-q.fin)/900));return frena()}return true}
- // la inercia que sobra del gesto anterior no cuenta como un gesto nuevo
- if(pausa<140&&m<pico*.85)return frena();
- if(pausa>220||Math.sign(suma)!=Math.sign(d))suma=0;suma+=d;
- const p=(y-q.ini)/q.paso;if(d>0?p>2.99:p<.01){pico=0;return true}
- if(Math.abs(suma)>=24)va(d>0?Math.floor(p+.02)+1:Math.ceil(p-.02)-1);return frena()}
-function asienta(){sentido=scrollY>yAntes?1:scrollY<yAntes?-1:sentido;yAntes=scrollY;clearTimeout(reposo);reposo=setTimeout(()=>{const q=carrete();if(!q||dedo||performance.now()<ocupado)return;const p=(scrollY-q.ini)/q.paso;if(p<=0||p>=3)return;const r=p-Math.floor(p);if(r*q.paso<2||(1-r)*q.paso<2)return;va(Math.floor(p)+(sentido>0?r>.18:r>.82),.8)},170)}
-addEventListener('touchstart',()=>{dedo=true;if(performance.now()<ocupado&&carrete()){ocupado=0;lenis.scrollTo(scrollY,{immediate:true,force:true})}},{passive:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{dedo=false;asienta()},{passive:true});
+// centra en la pantalla lo que se ve de cada lámina (sin contar flores ni red)
+function centra(){document.querySelectorAll('.lamina').forEach((l,i)=>{const z=$('.lienzo',l);z.style.translate='';const par=i==2&&innerWidth>900?[...l.querySelectorAll('.izq,.der')]:[];par.forEach(e=>e.style.translate='');
+ const caja=es=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;es.forEach(e=>{let r=[e.getBoundingClientRect()];if(e.matches('p,h3')){const g=document.createRange();g.selectNodeContents(e);r=[...g.getClientRects()]}r.forEach(r=>{if(r.width){a=Math.min(a,r.left);b=Math.max(b,r.right);c=Math.min(c,r.top);d=Math.max(d,r.bottom)}})});return[a,b,c,d]};
+ const L=l.getBoundingClientRect(),[a,b,c,d]=caja([...l.querySelectorAll(['.trazo path,.t','h2>svg,.t','h2,.t,h3','h2,.foto'][i])]),alto=parseFloat(getComputedStyle(l).paddingTop),pie=parseFloat(getComputedStyle(l).paddingBottom),y=L.top+(alto+L.height-pie)/2-(c+d)/2,x=i==0&&innerWidth>900?L.left+L.width/2-(a+b)/2:0;
+ z.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;
+ if(par.length){const[a,b]=caja([...l.querySelectorAll('.izq p,.der p,.der h3')]);par.forEach(e=>e.style.translate=`${(L.left+L.width/2-(a+b)/2).toFixed(1)}px 0`)}})}
+let ultima=0,racha=0,resto=0;
+function engancha({deltaX,deltaY:d,event:e}){if(e.type!='wheel')return true;lenis.options.lerp=LERP;if(vista!='inicio'||e.ctrlKey||!d||Math.abs(deltaX)>Math.abs(d))return true;
+ const ahora=performance.now(),pausa=ahora-ultima,q=carrete(),de=destino(),para=()=>{if(e.cancelable)e.preventDefault();return false};ultima=ahora;racha=pausa<70?racha+1:0;if(pausa>160)resto=0;
+ const a=de+d*lenis.options.wheelMultiplier*(racha>4&&Math.abs(d)>50?1.8:1);clearTimeout(iman);   // girando rápido, avanza más
+ // al entrar se detiene justo en la primera lámina (o en la última, si se viene de abajo) y absorbe lo que sobre de ese giro, hasta dos pasos de rueda
+ const tope=d>0&&de<q.ini-1&&a>q.ini?q.ini:d<0&&de>q.fin+1&&a<q.fin?q.fin:null;
+ if(tope!=null){resto=200;desliza(tope);return para()}
+ if(resto>0){resto-=Math.abs(d);return para()}
+ if(de<q.ini-1||de>q.fin+1||(a<=q.ini&&de<=q.ini+1)||(a>=q.fin&&de>=q.fin-1))return true;
+ desliza(a,.12);if(a>q.ini&&a<q.fin)iman=setTimeout(()=>{const p=(destino()-q.ini)/q.paso;if(p>0&&p<3)va(cae(p,d))},90);return para()}
+function asienta(){sentido=scrollY>yAntes?1:scrollY<yAntes?-1:sentido;yAntes=scrollY;clearTimeout(reposo);reposo=setTimeout(()=>{const q=carrete();if(!q||dedo||lenis.isScrolling=='smooth')return;const p=(scrollY-q.ini)/q.paso;if(p>.004&&p<2.996&&Math.abs(p-Math.round(p))>.004)va(cae(p,sentido))},110)}
+addEventListener('touchstart',()=>{dedo=true;if(carrete()&&lenis.isScrolling=='smooth')lenis.scrollTo(scrollY,{immediate:true,force:true})},{passive:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{dedo=false;asienta()},{passive:true});
 addEventListener('keydown',e=>{if(vista!='inicio'||e.altKey||e.ctrlKey||e.metaKey||$('dialog').open||menu.classList.contains('abierto'))return;const s=/^(ArrowDown|ArrowRight|PageDown)$/.test(e.key)||e.key==' '&&!e.shiftKey?1:/^(ArrowUp|ArrowLeft|PageUp)$/.test(e.key)||e.key==' '?-1:0;if(!s||e.key==' '&&e.target.closest('a,button'))return;
- const q=carrete(),p=(scrollY-q.ini)/q.paso;if(p<-.01||p>3.01||(s>0?p>2.99:p<.01))return;e.preventDefault();if(performance.now()>=ocupado)va(s>0?Math.floor(p+.02)+1:Math.ceil(p-.02)-1)});
+ const q=carrete(),p=(destino()-q.ini)/q.paso;if(p<-.01||p>3.01||(s>0?p>2.99:p<.01))return;e.preventDefault();va(s>0?Math.floor(p+.02)+1:Math.ceil(p-.02)-1)});
 // Red neuronal detrás de «¿Qué hacemos?»: un perceptrón pequeño con pesos fijos. Cada onda es una entrada nueva y el brillo de cada conexión es |peso · activación|
 const RED=(()=>{let s=7;const az=()=>(s=(s*16807)%2147483647)/2147483647,capas=[6,5,5,6],X=[0,.35,.655,1],
  Y=[[.05,.22,.41,.6,.8,.96],[.1,.3,.52,.73,.93],[.03,.27,.46,.69,.9],[.02,.2,.39,.62,.83,.97]],
@@ -159,7 +173,7 @@ const RED=(()=>{let s=7;const az=()=>(s=(s*16807)%2147483647)/2147483647,capas=[
   nodo.forEach((f,c)=>f.forEach((n,i)=>{const sale=suave((t-c*.45+.1)/.5),r=(c%3?4.6:6.2)*esc;if(!sale)return;cx.save();cx.translate(n.px,n.py);cx.rotate(n.g*.12-.35);cx.scale(n.e,1);
    cx.globalAlpha=luz[c][i]*.8;cx.beginPath();cx.arc(0,0,r*.82,0,7);cx.fill();cx.globalAlpha=(c%3?.36:.7)*sale+luz[c][i]*.3;cx.lineWidth=1.5*esc;cx.beginPath();for(let k=0;k<=30;k++){const u=n.g+k/30*7.4*sale,R=r*(1+.13*Math.sin(u*1.7+n.g)-.012*k);k?cx.lineTo(R*Math.cos(u),R*Math.sin(u)):cx.moveTo(R*Math.cos(u),R*Math.sin(u))}cx.stroke();cx.restore()}))}
  function cuadro(ah){if(!vivo||!cv.isConnected){id=0;return}t+=Math.min(.05,(ah-ant)/1000);ant=ah;if(t>=prox){ondas.push(onda(t));prox=t+CADA}ondas=ondas.filter(o=>t-o.t0<VIAJE*4.6);dibuja();id=requestAnimationFrame(cuadro)}
- return{monta(){cv=$('.red');ondas=[];t=0;prox=.9;if(!cv)return;cx=cv.getContext('2d');mide();new ResizeObserver(()=>{if(cv&&cv.isConnected&&cv.clientWidth){mide();dibuja()}}).observe(cv)},anda(si){vivo=si&&!!cv&&$('.lamina:nth-child(2)').classList.contains('viva');if(vivo&&!id){ant=performance.now();id=requestAnimationFrame(cuadro)}}}})();
+ return{empieza(){t=0;ondas=[];prox=.9},monta(){cv=$('.red');ondas=[];t=0;prox=.9;if(!cv)return;cx=cv.getContext('2d');mide();new ResizeObserver(()=>{if(cv&&cv.isConnected&&cv.clientWidth){mide();dibuja()}}).observe(cv)},anda(si){vivo=si&&!!cv&&$('.lamina:nth-child(2)').classList.contains('viva');if(vivo&&!id){ant=performance.now();id=requestAnimationFrame(cuadro)}}}})();
 /* Grabación y presentación en movimiento, solo mientras están a la vista.
    La grabación es el reproductor de YouTube sin sonido: se deja ver cuando ya corre y repite un tramo del medio; si no arranca, queda la miniatura. */
 let rollos=null,yts=[];const TRAMO=40,PARTE=.35;
@@ -183,7 +197,7 @@ function monta(h,a,b,v,atras){const cambia=v!=vista;
  if(cambia){const s=D.find(x=>x.id==b);if(s)sem=semestre(s);app.innerHTML=a=='sesion'?detalle(b):ESPACIOS[v]();vista=v;ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);mide();if(t===null){t=meta();pinta()}document.title=(s?s.titulo+' · ':{sesiones:'Sesiones · ',programacion:'Programación · ',participar:'¿Cómo participar? · '}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre+' · ':''))+'AtarraIA'}
  const e=v=='inicio'&&a!='inicio'&&document.getElementById(a);
  if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
- if(cambia){revela(atras);RED.monta();lleva();cintas()}mueve();tacha();hoja.querySelectorAll('a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
+ if(cambia){revela(atras);RED.monta();centra();lleva();cintas()}mueve();tacha();hoja.querySelectorAll('a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
 const afiche=id=>vista=='sesiones'?$(`.tarjeta[data-id="${id}"] .marco`):$('.ficha .afiche');
 function ir(h,atras){h=(h||'').replace(/^#/,'')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
  if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
