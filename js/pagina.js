@@ -55,7 +55,7 @@ function mide(){enlaces.forEach(a=>a.style.transform='');const m=$('.marca',H).g
 // tachón de marcador sobre la sección activa; cada enlace rota entre los suyos y cada vez se vuelve a trazar
 const TACHO={acerca:[5,0,9],sesiones:[7,4],programacion:[1,2],proyectos:[8,6,3]},vez={};let activa=null;
 enlaces.forEach(a=>a.innerHTML=`<span>${a.textContent}</span>`);
-function tacha(){let q=vista=='inicio'?'':vista.replace(/^sesion-.*/,'sesiones');if(!q)for(const id of['acerca','inscripcion']){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.42)q=id}
+function tacha(){let q=vista=='inicio'?'':vista.replace(/^sesion-.*/,'sesiones');if(!q){const e=document.getElementById('acerca');if(e&&e.getBoundingClientRect().top<innerHeight*.42)q='acerca'}
  if(q===activa)return;activa=q;enlaces.forEach(a=>{const id=a.hash.slice(1),si=id==q,v=$('svg',a);if(si){a.setAttribute('aria-current',vista=='inicio'?'true':'page');const L=TACHO[id],k=vez[id]=(vez[id]??-1)+1,z=window.TACHONES[L[k%L.length]];if(v)v.remove();
   a.insertAdjacentHTML('beforeend',`<svg class="tachon" viewBox="${z.vb.join(' ')}" preserveAspectRatio="none" aria-hidden="true" style="height:${Math.min(2.5,1.3+z.vb[3]/z.vb[2]*2).toFixed(2)}em"><mask id="tm-${id}-${k}" maskUnits="userSpaceOnUse" x="${z.vb[0]-60}" y="${z.vb[1]-60}" width="${z.vb[2]+120}" height="${z.vb[3]+120}"><path class="guia g0" pathLength="1" d="${z.g}" style="stroke-width:${z.a}"/></mask><path mask="url(#tm-${id}-${k})" d="${z.d}"/></svg>`)}
   else{a.removeAttribute('aria-current');if(v){v.classList.add('sale');setTimeout(()=>v.remove(),260)}}})}
