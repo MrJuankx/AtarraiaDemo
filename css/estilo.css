@@ -373,3 +373,5 @@ main{padding-top:92px!important}main:has(.ficha){padding-top:84px!important}.lam
 .luces{-webkit-mask:none;mask:none;pointer-events:none}.luces i{position:absolute;left:0;top:0;opacity:0;border-radius:50%;background:radial-gradient(closest-side,#fff 0,#ffe9b4 16%,#ffd67bb0 30%,#ffd67b38 55%,#ffd67b00 100%);will-change:transform,opacity}
 /* zoom del grafo: los dos botones desaparecen cuando el grafo está oculto */
 [data-modo="2"] .lupa{display:none}.mandos .aro{fill:none;stroke:currentColor;stroke-width:1.5}.mandos .lupa path{stroke-width:1.5}
+/* en celular, el tipo, el tema y la fecha van arriba del flyer; en PC, junto al título */
+.arriba{display:none}@media (max-width:900px){.arriba{display:flex;margin-bottom:18px}.ficha .lado>.esquinas{display:none}.ficha .lado .lona{margin-top:0}}
