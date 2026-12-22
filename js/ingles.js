@@ -18,6 +18,8 @@ window.EN={
  "Ocultar el título": "Hide the title",
  "Poner colores al grafo": "Color the graph",
  "Ocultar el grafo": "Hide the graph",
+ "Acercar el grafo": "Zoom in on the graph",
+ "Alejar el grafo": "Zoom out of the graph",
  "Mostrar el grafo": "Show the graph",
  "Semillero de redes neuronales": "Neural networks research group",
  "¿Quiénes somos?": "Who are we?",

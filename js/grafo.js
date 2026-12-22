@@ -42,28 +42,28 @@ function monta(){const op={alpha:true,depth:false,stencil:false,antialias:(devic
 const listo=monta();
 lienzo.addEventListener('webglcontextlost',e=>{e.preventDefault();para()});lienzo.addEventListener('webglcontextrestored',()=>{if(monta())anda()});
 // estado: giro, color, brillo y la ola que recorre el grafo de vecino en vecino
-let az=.5,el=.22,vaz=0,vel=0,nace=0,reloj=0,color=0,colorM=0,luz=0,luzM=1,cerca=0,cercaM=0,id=0,antes=0,visible=false,encendido=true,agarrado=false,R9=new Float32Array(9),cam=null,elegido=-1;
+let az=.5,el=.22,vaz=0,vel=0,nace=0,reloj=0,color=0,colorM=0,luz=0,luzM=1,cerca=0,cercaM=0,zoom=1,zoomM=1,ox=0,oxM=0,oy=0,oyM=0,id=0,antes=0,visible=false,encendido=true,agarrado=false,R9=new Float32Array(9),cam=null,elegido=-1;
 const suaviza=(a,b,dt,k)=>a+(b-a)*(1-Math.exp(-dt*k));
 function mide(){const r=lienzo.getBoundingClientRect(),d=DENS();W=r.width;H=r.height;esc=d;const w=Math.max(1,Math.round(W*d)),h=Math.max(1,Math.round(H*d));if(lienzo.width!=w||lienzo.height!=h){lienzo.width=w;lienzo.height=h}gl.viewport(0,0,w,h)}
 function camara(){const alto=W<H*.9,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  // el eje más largo va acostado en pantallas anchas y de pie en las angostas
  const B=alto?[[0,1,0],[1,0,0],[0,0,-1]]:[[1,0,0],[0,0,1],[0,-1,0]],G=[[ca,0,-sa],[-sa*se,ce,-ca*se],[sa*ce,se,ca*ce]];
  for(let c=0;c<3;c++)for(let f=0;f<3;f++)R9[c*3+f]=G[f][0]*B[0][c]+G[f][1]*B[1][c]+G[f][2]*B[2][c];
- const D=3.1,z=1+.12*suaveZ(cerca),r=(alto?Math.min(W*.66,H*.43):Math.min(W*.5,H*.8))*z*D;return cam={fx:r/(W/2),fy:r/(H/2),D,L:M.L,ty:alto?.03:.0}}
+ const D=3.1,z=(1+.12*suaveZ(cerca))*zoom,r=(alto?Math.min(W*.66,H*.43):Math.min(W*.5,H*.8))*z*D;return cam={fx:r/(W/2),fy:r/(H/2),D,L:M.L,tx:ox,ty:(alto?.03:0)+oy}}
 const suaveZ=x=>x*x*(3-2*x);
 function dibuja(){const c=camara(),d=esc,k=Math.min(1.5,Math.max(.75,Math.min(W,H*1.5)/1100));gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
- const ola=nace<1.3?-1:(reloj%8.5)/8.5*2.1-.25-(nivel>3?9:0),pon=(p,t,b)=>{gl.useProgram(p.g);gl.uniformMatrix3fv(p.u.R,false,R9);gl.uniform4f(p.u.E,c.fx,c.fy,c.D,c.L);gl.uniform4f(p.u.T,t,b,0,c.ty);gl.uniform4f(p.u.U,nace,ola,color,luz)};
- const n=Math.floor(NA*LINEAS[nivel]),alfa=.21/Math.sqrt(LINEAS[nivel])*(d<1.5?.85:1);
+ const ola=nace<1.3?-1:(reloj%8.5)/8.5*2.1-.25-(nivel>3?9:0),pon=(p,t,b)=>{gl.useProgram(p.g);gl.uniformMatrix3fv(p.u.R,false,R9);gl.uniform4f(p.u.E,c.fx,c.fy,c.D,c.L);gl.uniform4f(p.u.T,t,b,c.tx,c.ty);gl.uniform4f(p.u.U,nace,ola,color,luz)};
+ const n=Math.floor(NA*LINEAS[nivel]),alfa=.21/Math.sqrt(LINEAS[nivel])*(d<1.5?.85:1)*Math.min(1.9,Math.pow(Math.max(1,zoom),.4));
  pon(P[0],0,alfa);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,cuadros);gl.drawElements(gl.LINES,n*2,gl.UNSIGNED_SHORT,0);
- pon(P[1],Math.max(1.7,(W<700?1.75:2.35)*k*d),0);gl.drawArrays(gl.POINTS,0,N)}
+ pon(P[1],Math.max(1.7,(W<700?1.75:2.35)*k*d*Math.pow(zoom,.6)),0);gl.drawArrays(gl.POINTS,0,N)}
 // si el equipo no alcanza, baja solo el nivel de detalle
 let suma=0,cuantos=0;
 function cuida(ms){if(ms>120){suma=cuantos=0;return}suma+=ms;if(++cuantos<50)return;const m=suma/cuantos;suma=cuantos=0;if(m>(nivel>2?48:23)&&nivel<4){nivel++;W=0;try{sessionStorage.setItem('atarraia-nivel',nivel)}catch{}}}
 function paso(ah){id=0;if(!visible||!encendido&&luz<.01||document.hidden)return;const ms=ah-antes;if(ms<(nivel>2?30:10.5)||nivel&&ah<bajando){id=requestAnimationFrame(paso);return}antes=ah;const dt=Math.min(.05,ms/1000);if(nace>1.3&&!agarrado)cuida(ms);else suma=cuantos=0;
- reloj+=dt;nace=Math.min(1.4,nace+dt*.62);luzM=encendido?(cercaM?1:.66):0;luz=suaviza(luz,luzM,dt,4);cerca=suaviza(cerca,cercaM,dt,3);color=suaviza(color,colorM,dt,4);if(Math.abs(color-colorM)<.002)color=colorM;
- if(!agarrado){az+=((nivel>3?0:.085)+vaz)*dt;el+=vel*dt;const f=Math.exp(-dt*2.2);vaz*=f;vel*=f;if(nivel<4)el=suaviza(el,.2+.1*Math.sin(reloj*.13),dt,.35)}el=Math.max(-1.3,Math.min(1.3,el));
+ reloj+=dt;nace=Math.min(1.4,nace+dt*.62);luzM=encendido?(cercaM?1:.66):0;luz=suaviza(luz,luzM,dt,4);cerca=suaviza(cerca,cercaM,dt,3);color=suaviza(color,colorM,dt,4);zoom=suaviza(zoom,zoomM,dt,11);ox=suaviza(ox,oxM,dt,11);oy=suaviza(oy,oyM,dt,11);if(Math.abs(color-colorM)<.002)color=colorM;
+ if(!agarrado){az+=((nivel>3?0:.085/Math.pow(Math.max(1,zoom),.8))+vaz)*dt;el+=vel*dt;const f=Math.exp(-dt*2.2);vaz*=f;vel*=f;if(nivel<4)el=suaviza(el,.2+.1*Math.sin(reloj*.13),dt,.35)}el=Math.max(-1.3,Math.min(1.3,el));
  if(!W)mide();dibuja();if(elegido>=0)coloca();
- if(nivel>3&&nace>=1.4&&!agarrado&&Math.abs(luz-luzM)<.01&&Math.abs(cerca-cercaM)<.01&&color==colorM&&Math.abs(vaz)+Math.abs(vel)<.02)return;id=requestAnimationFrame(paso)}
+ if(nivel>3&&nace>=1.4&&!agarrado&&Math.abs(luz-luzM)<.01&&Math.abs(cerca-cercaM)<.01&&Math.abs(zoom-zoomM)+Math.abs(ox-oxM)+Math.abs(oy-oyM)<.004&&color==colorM&&Math.abs(vaz)+Math.abs(vel)<.02)return;id=requestAnimationFrame(paso)}
 function anda(){if(!id&&listo&&visible&&!gl.isContextLost()){antes=performance.now()-16;id=requestAnimationFrame(paso)}}
 // mientras la página baja, en equipos modestos el grafo espera: toda la potencia es para el scroll
 let bajando=0;addEventListener('scroll',()=>{if(visible)bajando=performance.now()+120},{passive:true});
@@ -72,7 +72,7 @@ new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;suma=cuantos=0
 /* Al acercarse a un punto se ve el dígito que representa y los que tiene por vecinos */
 const muestra=document.createElement('div');muestra.className='digitos';muestra.setAttribute('aria-hidden','true');const hojas={};let casillas=[];
 const hoja=k=>hojas[k]||(hojas[k]=new Promise((si,no)=>{const i=new Image();i.onload=()=>si(i);i.onerror=no;i.src=window.DIGITOS[k]}));
-const donde=i=>{const x=(Q[i]/32767.5-1)*cam.L,y=(Q[N+i]/32767.5-1)*cam.L,z=(Q[2*N+i]/32767.5-1)*cam.L,w=cam.D-(R9[2]*x+R9[5]*y+R9[8]*z);return[(R9[0]*x+R9[3]*y+R9[6]*z)*cam.fx/w,(R9[1]*x+R9[4]*y+R9[7]*z)*cam.fy/w+cam.ty,w]};
+const donde=i=>{const x=(Q[i]/32767.5-1)*cam.L,y=(Q[N+i]/32767.5-1)*cam.L,z=(Q[2*N+i]/32767.5-1)*cam.L,w=cam.D-(R9[2]*x+R9[5]*y+R9[8]*z);return[(R9[0]*x+R9[3]*y+R9[6]*z)*cam.fx/w+cam.tx,(R9[1]*x+R9[4]*y+R9[7]*z)*cam.fy/w+cam.ty,w]};
 function busca(px,py,radio){if(!cam||!W)return -1;const x0=px/W*2-1,y0=1-py/H*2,ax=W/2/radio,ay=H/2/radio;let m=-1,mejor=1;for(let i=0;i<N;i++){const q=donde(i),a=(q[0]-x0)*ax,b=(q[1]-y0)*ay,d=a*a+b*b;if(d<1){const v=d+(q[2]-cam.D)*.35;if(v<mejor){mejor=v;m=i}}}return m}
 function pintaDigito(cv,i){const x=cv.getContext('2d');cv.width=cv.height=20;hoja(i/1000|0).then(im=>{if(!cv.isConnected)return;const k=i%1000;x.drawImage(im,k%50*20,(k/50|0)*20,20,20,0,0,20,20);const d=x.getImageData(0,0,20,20),c=colorM?COLORES[clase[i]]:CREMA;for(let j=0;j<1600;j+=4){const v=Math.max(0,d.data[j]-24)*1.1;d.data[j]=c[0]*255;d.data[j+1]=c[1]*255;d.data[j+2]=c[2]*255;d.data[j+3]=v}x.putImageData(d,0,0)},()=>{})}
 function elige(i){if(i===elegido)return;elegido=i;muestra.classList.toggle('ve',i>=0);if(i<0)return;
@@ -83,8 +83,12 @@ function elige(i){if(i===elegido)return;elegido=i;muestra.classList.toggle('ve',
  casillas=c;const el=document.createElement('canvas');el.className='yo';muestra.replaceChildren(...c.map(q=>{const l=document.createElement('i');l.style.transform=`rotate(${q.a.toFixed(3)}rad)`;return l}),...c.map(q=>{const e=document.createElement('canvas');e.style.transform=`translate(-50%,-50%) translate(${(Math.cos(q.a)*92).toFixed(1)}px,${(Math.sin(q.a)*92).toFixed(1)}px)`;q.e=e;return e}),el);
  pintaDigito(el,i);c.forEach(q=>pintaDigito(q.e,q.j));coloca()}
 function coloca(){const q=donde(elegido),m=130;muestra.style.transform=`translate(${Math.max(Math.min(m,W/2),Math.min(W-Math.min(m,W/2),(q[0]+1)*W/2)).toFixed(1)}px,${Math.max(m,Math.min(H-m,(1-q[1])*H/2)).toFixed(1)}px)`}
+const topa=v=>{const l=Math.max(0,zoomM-1)*.95;return Math.max(-l,Math.min(l,v))};
 return{listo,lienzo,muestra,
- pon(donde){donde.prepend(lienzo,muestra);W=0},
+ pon(donde){donde.prepend(lienzo,muestra);W=0;zoom=zoomM=1;ox=oxM=oy=oyM=0},
  enciende(si){encendido=si;if(!si)elige(-1);anda()},colorea(si){colorM=si?1:0;if(elegido>=0){const i=elegido;elegido=-1;elige(i)}anda()},solo(si){cercaM=si?1:0;anda()},
- toma(){agarrado=true;vaz=vel=0;anda()},gira(dx,dy,dt){const k=3.2/Math.min(W||1,H*1.4||1),a=dx*k,b=dy*k;az+=a;el+=b;if(dt>0){const s=Math.min(1,dt/60);vaz+=(a/dt*1000-vaz)*s;vel+=(b/dt*1000-vel)*s}},suelta(quieto){agarrado=false;if(quieto)vaz=vel=0;vaz=Math.max(-5,Math.min(5,vaz));vel=Math.max(-3,Math.min(3,vel))},
+ toma(){agarrado=true;vaz=vel=0;anda()},gira(dx,dy,dt){const k=3.2/Math.min(W||1,H*1.4||1)/Math.pow(Math.max(1,zoom),.7),a=dx*k,b=dy*k;az+=a;el+=b;if(dt>0){const s=Math.min(1,dt/60);vaz+=(a/dt*1000-vaz)*s;vel+=(b/dt*1000-vel)*s}},suelta(quieto){agarrado=false;if(quieto)vaz=vel=0;vaz=Math.max(-5,Math.min(5,vaz));vel=Math.max(-3,Math.min(3,vel))},
+ // zoom alrededor de un punto de la portada (o del centro); al alejarse, el grafo vuelve solo a su sitio
+ acerca(f,x,y){if(!W)return;const z=Math.max(.7,Math.min(9,zoomM*f)),r=z/zoomM,px=x==null?0:x/W*2-1,py=x==null?0:1-y/H*2;zoomM=z;oxM=topa(px-(px-oxM)*r);oyM=topa(py-(py-oyM)*r);anda()},
+ desliza(dx,dy){if(!W)return;oxM=topa(oxM+dx/W*2);oyM=topa(oyM-dy/H*2);anda()},get zoom(){return zoomM},
  mira(x,y,radio){if(!encendido||nace<1.2)return elige(-1);elige(x==null?-1:busca(x,y,radio))},get nivel(){return nivel}}})();
