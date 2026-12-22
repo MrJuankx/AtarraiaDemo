@@ -1,6 +1,5 @@
 @font-face{font-family:'Open Sans';src:url(../fuentes/open-sans.woff2) format('woff2');font-weight:300 800;font-style:normal;font-display:swap;}
 @font-face{font-family:'Open Sans';src:url(../fuentes/open-sans-italica.woff2) format('woff2');font-weight:300 800;font-style:italic;font-display:swap;}
-@font-face{font-family:'Urbanist';src:url(../fuentes/urbanist.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap;}
 @font-face{font-family:'League Gothic';src:url(../fuentes/league-gothic.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;font-stretch:75% 100%}
 @font-face{font-family:'Archivo';src:url(../fuentes/archivo.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;font-stretch:62% 125%}
 @font-face{font-family:'JetBrains Mono';src:url(../fuentes/jetbrains-mono.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;}
@@ -8,11 +7,11 @@
 @font-face{font-family:'Manufacturing Consent';src:url(../fuentes/manufacturing-consent.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Pinyon Script';src:url(../fuentes/pinyon-script.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 :root{--i-polvo:url(../img/fondo-polvo.webp?v=f346ac98);--i-rocio:url(../img/fondo-rocio.webp?v=3f0ae5ef);--i-bruma:url(../img/fondo-bruma.webp?v=1972faa6);--i-grano:url(../img/fondo-grano.webp?v=51568ed7);}:root{--noche:#000;--azul:#243e70;--oro:#fdc224;--crema:#ffd67b;--claro:#fff;--tenue:#b4c0d8;--linea:#ffd67b88;
- --texto:"Urbanist","Century Gothic",sans-serif;--ancha:"Archivo",var(--texto);--alta:"League Gothic","Oswald",Impact,sans-serif;--gotica:"Manufacturing Consent","Old English Text MT",serif;--pluma:"Pinyon Script",cursive;--m:clamp(14px,1.25vw,28px);--g:6px;--aire:clamp(72px,11vw,176px)}
+ --texto:"Open Sans",sans-serif;--ancha:"Archivo",var(--texto);--alta:"League Gothic","Oswald",Impact,sans-serif;--gotica:"Manufacturing Consent","Old English Text MT",serif;--pluma:"Pinyon Script",cursive;--m:clamp(14px,1.25vw,28px);--g:6px;--aire:clamp(72px,11vw,176px)}
 *{box-sizing:border-box;margin:0}html{background:var(--noche)}
 body{font:italic 500 19px/1.5 var(--texto);color:var(--claro);background:var(--noche);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:2px solid var(--oro);outline-offset:4px;border-radius:2px}.o{fill:var(--oro)}.b{fill:currentColor}
+:focus,:focus-visible{outline:none}.tab :is(a,button):focus-visible{color:var(--oro)}.tab .boton:focus-visible{background:#fff;color:#000a1d}.o{fill:var(--oro)}.b{fill:currentColor}
 /* papel, polvo, grano y pintura */
 .papel{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(100deg,#17264a 0,#0c1b3c 32%,#0a1838 65%,#101f42 100%)}.hondo{background:var(--noche)}
 .papel>.polvo{position:absolute;inset:0;z-index:-1;background:var(--i-polvo) 100% 100%/max(1500px,100%) auto;opacity:.6;pointer-events:none}
@@ -294,10 +293,21 @@ article .lona .tt{color:var(--crema);margin:0}article .tt .c{font-size:.5em;line
 .l1 .tx{position:absolute;left:58.9cqw;top:23.33cqw;translate:0 -50%;width:38cqw}.l1 .tx .t{position:static;translate:none;width:auto;margin:0}.l1 .tx .mas{margin-top:1em}.mas a{color:var(--crema);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}.mas a:hover{color:var(--oro)}
 @media (max-width:900px) and (orientation:portrait),(max-width:700px){.l1 .tx{position:relative;left:0;top:0;translate:none;margin:7vw 6vw 0;width:88vw}}
 /* Sesiones: cerebro al centro con una raya a cada lado; la descripción va aparte */
-.fila{display:flex;align-items:center;gap:clamp(14px,2cqw,36px);padding:0 3.62cqw;margin-top:clamp(4px,.6cqw,12px)}.fila .raya{flex:1;height:max(1.5px,.24cqw);background:#fff;transform-origin:0 0;animation:raya 1.4s cubic-bezier(.19,1,.22,1) .5s both}.fila .raya:last-child{animation-delay:1.1s}
+.fila{display:flex;align-items:center;gap:clamp(14px,2cqw,36px);padding:0 3.62cqw;margin-top:clamp(4px,.6cqw,12px)}.fila .raya{flex:1;height:max(1.5px,.24cqw);background:#fff;transform-origin:0 0;animation:raya 1.4s cubic-bezier(.19,1,.22,1) .5s both}.fila .raya:last-child{transform-origin:100% 0}
 .fila .cerebro{flex:none;width:clamp(50px,6cqw,104px);line-height:0}.fila .cerebro svg{width:100%;height:auto}.fila .cerebro.rv{transform:none;transition-delay:.45s}
-.desc{max-width:58em;margin:clamp(26px,2.6vw,52px) auto 0;font:italic 400 clamp(15.5px,1.15vw,20px)/1.65 "Open Sans",sans-serif;text-align:center;text-wrap:pretty}.desc a{color:var(--crema);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}.desc a:hover{color:var(--oro)}
+.intro{margin:clamp(26px,2.6vw,52px) 0 0;padding:0 3.62cqw;max-width:calc(56em + 7.24cqw);text-align:left;text-wrap:pretty}.intro a{color:var(--crema);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}.intro a:hover{color:var(--oro)}
 @media (min-width:901px){.prox{grid-template-columns:minmax(0,max-content) clamp(280px,27vw,470px);justify-content:center;gap:clamp(40px,5vw,110px);padding:0}.prox .texto{max-width:32em}}
-@media (max-width:700px){.desc{text-align:left}}
 .contacto-fin{margin-top:clamp(56px,6vw,120px);padding:0 20px;display:grid;justify-items:center;gap:.35em;font:400 clamp(14px,1.15vw,20px)/1.6 "JetBrains Mono",monospace}.contacto-fin h3{font:700 1em/1.6 "JetBrains Mono",monospace;margin-bottom:.3em}.contacto-fin a{color:inherit;overflow-wrap:anywhere;text-decoration:underline transparent 1px;text-underline-offset:.3em;transition:text-decoration-color .3s}.contacto-fin a:hover{text-decoration-color:currentColor}
 .cierre{width:min(64vw,560px);margin:clamp(48px,5vw,100px) auto 0;line-height:0}.cierre svg{width:100%;height:auto;overflow:visible}
+/* Escala de letra. Un solo tamaño por estilo:
+   --normal: contenido (Open Sans itálica, el tamaño del carrusel) · --chico: lo mismo en las tarjetas
+   --rotulo: títulos anchos como «Próxima sesión» · --mono: rótulos, enlaces y botones en JetBrains Mono */
+:root{--normal:clamp(16px,min(1.5vw,(100vh - 100px)*.0291),30px);--normal:clamp(16px,min(1.5vw,(100svh - 100px)*.0291),30px);--chico:clamp(14.5px,1.05vw,20px);--rotulo:clamp(17px,1.9vw,42px);--abre:.4em;--mono:clamp(14px,1.05vw,20px)}
+@media (max-width:900px) and (orientation:portrait),(max-width:700px){:root{--normal:clamp(15px,4.2vw,21px);--rotulo:clamp(13px,3.9vw,30px);--abre:.26em}}
+.lienzo .t,.lienzo.l2 .t,.l3 .t,.invita p.t,.intro,.datos-ses>.desc,.prox .texto,.grande,.grande>p,.contacto>.grande{font:italic 400 var(--normal)/1.65 "Open Sans",sans-serif}
+.lista b{font:italic 600 var(--normal)/1.4 "Open Sans",sans-serif}.datos b{font:600 var(--normal)/1.4 "Open Sans",sans-serif}.datos i{font:italic 400 var(--normal)/1.4 "Open Sans",sans-serif}
+.cita{font-size:var(--normal);line-height:1.3}.cita .hora{font-size:calc(var(--normal)*2.5)}.foto{font-size:var(--normal)}
+.l3 .der .t{max-width:16em}
+.prox h2,.anteriores h2.sob,.anteriores .sem button,.medios h2,.l3 h2,.l4 h2{font:900 var(--rotulo)/1.2 var(--ancha);font-stretch:104%;letter-spacing:var(--abre);margin-right:calc(-1*var(--abre))}.anteriores .sem button,.anteriores .sem button:last-child{letter-spacing:.16em;margin-right:-.16em}
+.tarjeta h3.sob{font:italic 600 var(--chico)/1.35 "Open Sans",sans-serif;letter-spacing:0}.tarjeta time.sob{font:italic 400 var(--chico)/1.35 "Open Sans",sans-serif;letter-spacing:0}
+.rot,.boton,.datos-ses .esquinas span,.datos-ses .rot,.contacto-fin,.contacto-fin h3{font-size:var(--mono)}
