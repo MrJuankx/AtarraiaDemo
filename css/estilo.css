@@ -335,8 +335,6 @@ article .lona .tt{color:var(--crema);margin:0}article .tt .c{font-size:.5em;line
 .cara svg{position:absolute;left:-5%;top:-5%;width:110%;height:110%;max-width:none;overflow:visible;transform:rotate(-90deg)}.cara circle{fill:none;stroke:var(--oro);stroke-width:1.5;stroke-dasharray:1.02;stroke-dashoffset:0;transition:stroke-dashoffset 1.7s cubic-bezier(.3,.05,.15,1) calc(var(--d,0s) + .25s)}.equipo .rv:not(.ve) circle{stroke-dashoffset:1.02}
 .equipo b{display:block;font:italic 600 var(--normal)/1.35 "Open Sans",sans-serif;color:var(--crema);text-wrap:balance}.equipo i{display:block;margin-top:.3em;font:italic 400 var(--chico)/1.35 "Open Sans",sans-serif;text-wrap:balance}
 @media (max-width:700px){.equipo{grid-template-columns:repeat(2,minmax(0,1fr))}.cara{width:min(34vw,150px)}}
-.datos.juegos{width:100%}.datos.juegos i{text-align:left;color:#fff}.juegos li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:.3em 2em;align-items:baseline;padding:1.1em 0;font-size:var(--normal);transition:color .3s}.juegos b{transition:color .3s}.juegos a:hover b{color:var(--crema)}
-@media (max-width:700px){.juegos li a{grid-template-columns:minmax(0,1fr)}}
 /* carrusel: 560 px por lámina */
 .carrete{height:calc(100vh + 1680px);height:calc(100svh + 1680px)}.escena{touch-action:pan-y pinch-zoom}
 /* menú de celular */
@@ -356,3 +354,8 @@ article .lona .tt{color:var(--crema);margin:0}article .tt .c{font-size:.5em;line
 .sub a{display:block;padding:10px 0 10px 18px;color:#fff;font:600 17px/1.4 "Open Sans",sans-serif}.sub a:last-child{margin-bottom:12px}.sub a[aria-current]{color:var(--oro)}
 main{padding-top:92px!important}main:has(.ficha){padding-top:84px!important}.lam{padding-top:92px}}
 @media (max-width:900px) and (orientation:portrait),(max-width:700px){.lamina{padding-top:76px}}
+/* catálogo de playgrounds */
+.pg main{width:100%}.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(40px,4vw,80px) clamp(16px,2vw,36px);margin:clamp(34px,4vw,76px) 0 clamp(20px,2vw,40px)}.catalogo section{min-width:0;position:relative;z-index:6}
+.catalogo .pres{aspect-ratio:16/9;background:#000}.catalogo h2{font:italic 600 var(--normal)/1.35 "Open Sans",sans-serif;color:var(--crema);margin-top:.9em}.catalogo p{font:italic 400 var(--normal)/1.5 "Open Sans",sans-serif;margin-top:.35em;text-wrap:pretty}
+/* celular: «¿Qué hacemos?» sin los trazos de los lados */
+@media (max-width:900px) and (orientation:portrait),(max-width:700px){.l2 .ta,.l2 .tb{display:none}.red{top:-36vw;height:calc(100% + 72vw)}}
