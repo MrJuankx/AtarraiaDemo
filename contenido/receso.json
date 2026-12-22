@@ -1,0 +1,23 @@
+{
+ "semestre": {
+  "hora": "10:00AM",
+  "dia": {"es": "Todos los|lunes", "en": "Every|Monday"},
+  "lugar": {"es": "A partir del|próximo semestre", "en": "Starting|next semester"},
+  "texto": {
+   "es": "Terminamos el semestre de lenguaje y LLMs: de los tokens y los n-gramas a los embeddings, la atención y los transformers. No se necesita ningún prerrequisito, ni haber asistido antes.",
+   "en": "We have finished the semester on language and LLMs: from tokens and n-grams to embeddings, attention and transformers. There are no prerequisites, and you don't need to have come before."
+  },
+  "flyer": "vf0btx",
+  "alt": {
+   "es": "Volveremos muy pronto, todos los lunes a partir del próximo semestre",
+   "en": "We'll be back very soon, every Monday starting next semester"
+  }
+ },
+ "semana": {
+  "texto": {
+   "es": "Muy pronto anunciaremos el tema de esta sesión. No se necesita ningún prerrequisito, ni haber asistido antes.",
+   "en": "We will announce the topic of this session very soon. There are no prerequisites, and you don't need to have come before."
+  },
+  "tarjeta": {"es": "c:Muy|g:Pronto", "en": "c:Very|g:Soon"}
+ }
+}

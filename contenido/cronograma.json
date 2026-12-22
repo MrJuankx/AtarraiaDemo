@@ -1,0 +1,37 @@
+{
+ "semestre": "2027-1",
+ "intro": {
+  "es": "El objetivo de este semestre es entender a profundidad cómo modelar el lenguaje de manera matemática y computacional. En específico, nos enfocaremos en modelos conocidos como LLMs (Grandes Modelos de Lenguaje), los cuales son modelos de lenguaje modernos que se apoyan sobre el paradigma del Deep Learning. No se necesita ningún prerrequisito para asistir, ni tampoco haber asistido el semestre anterior.",
+  "en": "The goal of this semester is to understand in depth how to model language mathematically and computationally. We will focus on the models known as LLMs (Large Language Models), modern language models built on the deep learning paradigm. There are no prerequisites to attend, and you don't need to have come last semester."
+ },
+ "guia": {
+  "texto": {"es": "Clic aquí para acceder al texto guía de este semestre", "en": "Click here for this semester's textbook"},
+  "url": "https://web.stanford.edu/~jurafsky/slp3/"
+ },
+ "horario": {
+  "dia": {"es": "Todos los|lunes", "en": "Every|Monday"},
+  "hora": "10:00AM",
+  "lugar": {
+   "es": "Aula 43-110, Universidad Nacional|de Colombia, Campus el Volador",
+   "en": "Room 43-110, Universidad Nacional|de Colombia, El Volador campus"
+  },
+  "inicio": {"es": "A partir del próximo semestre", "en": "Starting next semester"}
+ },
+ "hoja": "https://docs.google.com/spreadsheets/d/1eosmXTDAsBMHL3bpT-_GoqDiT-bLCEr47ngbs_K0CyA/edit?usp=sharing#gid=333864661",
+ "filas": [
+  {"n": 1, "fecha": "2026-09-07", "tema": {"es": "Tenemos que hablar: Seminario de Lenguaje y LLMs", "en": "We need to talk: Language and LLM seminar"}, "tipo": "Teórica", "expone": "Joan Salazar", "sesion": "tenemos-que-hablar"},
+  {"n": 2, "fecha": "2026-09-14", "tema": {"es": "Tokenización", "en": "Tokenization"}, "tipo": "Teórica", "expone": "Joan Salazar", "sesion": "tokenizacion"},
+  {"n": 3, "fecha": "2026-09-21", "tema": {"es": "Información, entropía y lenguaje", "en": "Information, entropy and language"}, "tipo": "Teórica", "expone": "Juan Camilo Castaño", "sesion": "informacion-entropia-lenguaje"},
+  {"n": 4, "fecha": "2026-09-28", "tema": {"es": "N-gramas", "en": "N-grams"}, "tipo": "Teórica", "expone": "Santiago Salcedo, Juan Camilo Castaño", "sesion": "n-gramas"},
+  {"n": 5, "fecha": "2026-10-05", "tema": {"es": "El futuro de las matemáticas", "en": "The future of mathematics"}, "tipo": "Conversatorio", "expone": "David Blázquez Sanz, Camilo Arias Abad, Óscar Iván Agudelo", "sesion": "futuro-de-las-matematicas"},
+  {"n": "", "fecha": "2026-10-12", "festivo": true},
+  {"n": 7, "fecha": "2026-10-26", "tema": {"es": "Embeddings", "en": "Embeddings"}, "tipo": "Teórica", "expone": "Joan Salazar", "sesion": "embeddings"},
+  {"n": 8, "fecha": "2026-11-02", "festivo": true},
+  {"n": 9, "fecha": "2026-11-09", "tema": {"es": "Redes neuronales", "en": "Neural networks"}, "tipo": "Teórica", "expone": "Joan Salazar", "sesion": "redes-neuronales"},
+  {"n": 10, "fecha": "2026-11-16", "festivo": true},
+  {"n": 11, "fecha": "2026-11-23", "tema": {"es": "Embeddings II", "en": "Embeddings II"}, "tipo": "Teórica", "expone": "Juan Camilo Castaño, Andrés Felipe García", "sesion": "embeddings-geometria"},
+  {"n": 12, "fecha": "2026-11-30", "tema": {"es": "Transformers y atención I", "en": "Transformers and attention I"}, "tipo": "Teórica", "expone": "Santiago Salcedo", "sesion": "atencion-1"},
+  {"n": 13, "fecha": "2026-12-07", "tema": {"es": "Transformers y atención II", "en": "Transformers and attention II"}, "tipo": "Teórica", "expone": "Joan Salazar", "sesion": "atencion-2"},
+  {"n": 14, "fecha": "2026-12-14", "tema": {"es": "Transformers y atención III", "en": "Transformers and attention III"}, "tipo": "Teórica", "expone": "Por definir", "sesion": ""}
+ ]
+}

@@ -4,19 +4,25 @@ let ingles=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==
 if(!window.EN)ingles=false;
 const tr=x=>ingles&&window.EN[x]||x,dib=k=>ingles&&window.TITULOS_EN[k]||window[k];
 const MESES=['January','February','March','April','May','June','July','August','September','October','November','December'],DIAS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-function traduce(x){const k=x.replace(/\s+/g,' ');if(window.EN[k]!=null)return window.EN[k];let m;
+function traduce(x){const k=x.replace(/\s+/g,' ');if(window.EN[k]!=null)return window.EN[k];if(DIA.includes(k))return DIAS[DIA.indexOf(k)];let m;
  if(m=k.match(/^(?:([A-ZÁÉ][a-zé\u00e1]+) )?(\d+) de ([a-z]+)(?: de (\d{4}))?$/)){const i=MES.indexOf(m[3]);if(i>=0)return (m[1]?DIAS[DIA.indexOf(m[1])]+', ':'')+MESES[i]+' '+m[2]+(m[4]?', '+m[4]:'')}
  if(m=k.match(/^Lámina (\d+)$/))return 'Slide '+m[1];if(m=k.match(/^Afiche de la sesión (.+)$/))return 'Poster for the session '+(window.EN[m[1]]||m[1]);return x}
 // traduce los textos y las etiquetas de un trozo de HTML
 const P=h=>ingles?h.replace(/(>|(?:aria-label|alt|title)=")(\s*)([^<>"\s](?:[^<>"]*[^<>"\s])?)/g,(m,a,e,x)=>a+e+traduce(x)):h;
 const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),DIA='Domingo Lunes Martes Miércoles Jueves Viernes Sábado'.split(' ');
 const fecha=f=>{const[a,m,d]=f.split('-').map(Number);return `${DIA[new Date(a,m-1,d).getDay()]} ${d} de ${MES[m-1]}`};
-const semestre=s=>s.fecha<'2026-08'?'2026-1':'2026-2';let sem='2026-2';
+// qué sesiones ya pasaron: cada una es la «Próxima sesión» hasta tres horas después de empezar (hora de Colombia, UTC-5) y luego
+// pasa sola a «Sesiones anteriores». Para ver la página como estará otro día: ?hoy=2027-02-15 o ?hoy=2027-02-15T14:00
+const ahora=()=>{const q=new URLSearchParams(location.search).get('hoy');return /^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(q)?(q+'T00:00').slice(0,16):new Date(Date.now()-5*36e5).toISOString().slice(0,16)};
+const termina=s=>{const m=/^(\d+):(\d\d)([AP])M$/.exec(s.hora);return s.fecha+'T'+(m?String(Math.min(23,m[1]%12+(m[3]=='P'?12:0)+3)).padStart(2,'0')+':'+m[2]:'23:59')};
+const pasadas=()=>{const a=ahora();return D.filter(s=>termina(s)<a)},proxima=()=>{const a=ahora();return D.filter(s=>termina(s)>=a).at(-1)};
+const semestre=s=>s.fecha.slice(0,4)+(s.fecha.slice(5,7)<'08'?'-1':'-2'),semestres=()=>[...new Set(pasadas().map(semestre))];let sem=semestres()[0];
 
-const n=s=>D.indexOf(s)%4+1,rom=k=>['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv'][k]+'.';
+// fondo de las tarjetas sin flyer: se cuenta desde la más antigua, para que no cambie al agregar sesiones
+const n=s=>((D.indexOf(s)-D.length+1)%4+4)%4+1,rom=k=>['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv'][k]+'.';
 const may=t=>t.toUpperCase().replace(/CNNS/g,'CNNs').replace(/GANS/g,'GANs').replace(/LLMS/g,'LLMs');
 const tt=(lin,max=400)=>`<span class="tt" data-max="${max}" aria-hidden="true">${tr(lin).split('|').map(l=>`<i class="${l[0]}"><s>${/[gE]/i.test(l[0])||l[0]=='e'?may(l.slice(2).split('~')[0]):l.slice(2).split('~')[0]}${l.includes('~')?`<em>${l.split('~')[1]}</em>`:''}</s></i>`).join('')}</span>`;
-const losa=s=>`<span class="losa v${n(s)}" style="background-image:url(${I['losa'+n(s)]})">${tt(T[s.id],230)}</span>`;
+const fondoLosa=(k,lin)=>`<span class="losa v${k}" style="background-image:url(${I['losa'+k]})">${tt(lin,230)}</span>`,losa=s=>fondoLosa(n(s),T[s.id]);
 // los afiches tienen una copia de 540 px para las tarjetas; el navegador elige según la pantalla
 const MINI=window.MINIS||{},fuentes=(k,sizes)=>MINI[k]?`src="${MINI[k]}" srcset="${MINI[k]} 540w, ${I[k]} 1000w" sizes="${sizes}"`:`src="${I[k]}"`;
 const polvo='<div class="polvo"></div>';
@@ -33,29 +39,18 @@ function inicio(){return `
 <section class="invita" id="inscripcion"><h2 aria-label="Y tú... ¿qué harás en la era de las máquinas que hablan?"><span class="e" aria-hidden="true">Y tú...</span><span class="e" aria-hidden="true">¿qué harás en la era de las</span>${(ingles?innerWidth>700?['Machines that talk?']:['Machines','that talk?']:innerWidth>700?['Máquinas que hablan?']:['Máquinas','que hablan?']).map(x=>`<span class="capas" aria-hidden="true"><span class="tt" data-max="900"><i class="g">${x.split(' ').map(q=>`<span class="par">${may(q)}<b>${q.toLowerCase()}</b></span>`).join(' ')}</i></span></span>`).join('')}</h2>
 <p class="t">Yo haré lo posible por entenderlas. Por eso me <span class="junto">uno a <span class="placa" role="img" aria-label="AtarraIA">${window.LOGOS.marca}</span></span></p><div class="barca" aria-hidden="true">${negro(L.pescador)}</div><div class="redes">${[['Canal de YouTube',...red('YouTube')],['Instagram',...red('Instagram')],['Grupo de WhatsApp','https://chat.whatsapp.com/Dd8RnPsMGdg22x3H3s6vIa',WHATSAPP]].map(([x,u,d])=>`<a class="boton tinta" href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${x}</a>`).join('')}</div></section></div>`}
 const corta=f=>fecha(f).replace(/^\S+ /,'').replace(' de ',' ');
-// [número, tema, fecha, tipo, expositor, página de la sesión]. Sin tipo: festivo
-const CALENDARIO=[
-[1,'Tenemos que hablar: Seminario de Lenguaje y LLMs','7 de septiembre','Teórica','Joan Salazar','tenemos-que-hablar'],
-[2,'Tokenización','14 de septiembre','Teórica','Joan Salazar','tokenizacion'],
-[3,'Información, entropía y lenguaje','21 de septiembre','Teórica','Juan Camilo Castaño','informacion-entropia-lenguaje'],
-[4,'N-gramas','28 de septiembre','Teórica','Santiago Salcedo, Juan Camilo Castaño','n-gramas'],
-[5,'El futuro de las matemáticas','5 de octubre','Conversatorio','David Blázquez Sanz, Camilo Arias Abad, Óscar Iván Agudelo','futuro-de-las-matematicas'],
-['','Festivo','12 de octubre'],
-[7,'Embeddings','26 de octubre','Teórica','Joan Salazar','embeddings'],
-[8,'Festivo','2 de noviembre'],
-[9,'Redes neuronales','9 de noviembre','Teórica','Joan Salazar','redes-neuronales'],
-[10,'Festivo','16 de noviembre'],
-[11,'Embeddings II','23 de noviembre','Teórica','Juan Camilo Castaño, Andrés Felipe García','embeddings-geometria'],
-[12,'Transformers y atención I','30 de noviembre','Teórica','Santiago Salcedo','atencion-1'],
-[13,'Transformers y atención II','7 de diciembre','Teórica','Joan Salazar','atencion-2'],
-[14,'Transformers y atención III','14 de diciembre','Teórica','Por definir']];
+// textos de contenido/ con «|» donde cambian de renglón, y palabras con guion que no se parten
+const br=x=>tr(x).replace(/\|/g,' <br>'),junta=x=>x.replace(/[^\s<>]+-[^\s<>]+/g,'<span style="white-space:nowrap">$&</span>');
+const CAL=window.CALENDARIO;
+// hora, día y lugar en una línea; lo que falte no deja espacio
+const cita=x=>`<div class="cita">${x.hora?`<p class="hora">${x.hora}</p>`:''}<p class="dia">${br(x.dia)}</p>${x.lugar?`<p class="lugar">${br(x.lugar)}</p>`:''}</div>`;
 function cronograma(){const fuera=(u,x)=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`;return `<div class="papel ses">${polvo}
 <main style="padding:clamp(34px,4vw,60px) var(--m) var(--aire)"><div class="enc crono"><h1 aria-label="Cronograma">${dib('CRONOGRAMA')}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div>
-<h2 class="semestre">2027-1</h2>
-<p class="intro">El objetivo de este semestre es entender a profundidad cómo modelar el lenguaje de manera matemática y computacional. En específico, nos enfocaremos en modelos conocidos como LLMs (Grandes Modelos de Lenguaje), los cuales son modelos de lenguaje modernos que se apoyan sobre el paradigma del Deep Learning. No se necesita ningún prerrequisito para asistir, ni tampoco haber asistido el semestre anterior. ${fuera('https://web.stanford.edu/~jurafsky/slp3/','Clic aquí para acceder al texto guía de este semestre')}.</p>
-<p class="intro">Las sesiones serán</p><div class="cita"><p class="hora">10:00AM</p><p class="dia">Todos los<br>lunes</p><p class="lugar">Aula 43-110, Universidad Nacional <br>de Colombia, Campus el Volador</p></div>
-<p class="intro">El cronograma es tentativo y podrá estar sujeto a cambios según lo consideremos necesario. También puedes consultarlo en la ${fuera('https://docs.google.com/spreadsheets/d/1eosmXTDAsBMHL3bpT-_GoqDiT-bLCEr47ngbs_K0CyA/edit?usp=sharing#gid=333864661','hoja de cálculo del cronograma')}.</p>
-<table class="tabla"><thead><tr><th>Sesión</th><th>Fecha</th><th>Tipo</th><th>Expositor</th></tr></thead><tbody>${CALENDARIO.map(([n,tema,f,tipo,ex,id])=>`<tr${tipo?'':' class="festivo"'}><td class="tema"><span class="n">${n}</span>${id?`<a href="#sesion-${id}">${tema}</a>`:`<span>${tema}</span>`}</td><td class="cuando">${f}</td><td class="tipo">${tipo||'—'}</td><td class="quien">${ex||'—'}</td></tr>`).join('')}</tbody></table></div></main></div>`}
+<h2 class="semestre">${CAL.semestre}</h2>
+<p class="intro">${CAL.intro}${CAL.guia?` ${fuera(CAL.guia[1],CAL.guia[0])}.`:''}</p>
+<p class="intro">Las sesiones serán</p>${cita(CAL)}
+<p class="intro">El cronograma es tentativo y podrá estar sujeto a cambios según lo consideremos necesario. También puedes consultarlo en la ${fuera(CAL.hoja,'hoja de cálculo del cronograma')}.</p>
+<table class="tabla"><thead><tr><th>Sesión</th><th>Fecha</th><th>Tipo</th><th>Expositor</th></tr></thead><tbody>${CAL.filas.map(([n,tema,f,tipo,ex,id])=>`<tr${tipo?'':' class="festivo"'}><td class="tema"><span class="n">${n}</span>${id?`<a href="#sesion-${id}">${tema}</a>`:`<span>${tema}</span>`}</td><td class="cuando">${fecha(f).replace(/^\S+ /,'')}</td><td class="tipo">${tipo||'—'}</td><td class="quien">${ex||'—'}</td></tr>`).join('')}</tbody></table></div></main></div>`}
 // un espacio por proyecto. Sin descripción todavía: texto en null
 const PROYECTOS={
 'proyecto-rag':{nombre:'RAG',titulo:'g:RAG',texto:['¿Alguna vez has tenido una duda administrativa en la U y no has sabido cómo resolverla? ¿Preguntas por los grupos de WhatsApp y nadie te responde? ¿Buscas la información en las páginas de la U y no la encuentras?','En el semillero estamos diseñando una solución a estos problemas: un RAG, un sistema que tiene el contexto de todas las cosas de la universidad que son de interés para la comunidad, y al cual le puedes hacer preguntas, como a un chatbot. A continuación encuentras a los miembros del semillero que están trabajando en este proyecto:'],
@@ -70,29 +65,36 @@ ${(p.texto||['Muy pronto contaremos aquí de qué trata este proyecto.']).map(x=
 function participar(){return `<main class="papel espacio proy">${polvo}
 <div class="lona"><h1 aria-label="¿Cómo participar?">${tt('g:¿Cómo|c:participar?',430)}</h1></div>
 <div class="contacto"><p class="grande">No se necesita ningún prerrequisito para asistir, solo ganas de aprender.</p>
-<ul class="datos"><li><span class="rot oro">Sesiones</span><b>Todos los lunes, 10:00AM</b><i>A partir del próximo semestre</i></li>
+<ul class="datos"><li><span class="rot oro">Sesiones</span><b>${tr(CAL.dia).replace('|',' ')}, ${CAL.hora}</b>${CAL.inicio?`<i>${CAL.inicio}</i>`:''}</li>
 <li><span class="rot oro">Lugar</span><b>Universidad Nacional de Colombia</b><i>Sede Medellín</i></li>
 <li><a href="https://chat.whatsapp.com/Dd8RnPsMGdg22x3H3s6vIa" target="_blank" rel="noopener"><span class="rot oro">WhatsApp</span><b>Grupo del semillero</b><i>Entrar</i></a></li>
 <li><a href="https://www.instagram.com/atarraia_unmed/" target="_blank" rel="noopener"><span class="rot oro">Instagram</span><b>@atarraia_unmed</b><i>Abrir</i></a></li></ul></div></main>`}
-// playgrounds: clave (imagen y video), nombre, descripción, enlace y la sesión en la que se usó
-const JUEGOS=[['cf','Filtros convolucionales','Explora de forma interactiva cómo los filtros convolucionales transforman imágenes.','https://atarraia.github.io/convolutional-filters-playground/','filtros-convolucionales'],['ff','Redes neuronales feedforward','Visualiza cómo las redes neuronales feedforward transforman el espacio.','https://atarraia.github.io/feedforwardnn-playground/','visualizacion-redes'],['fv','Visualización de características','Recorre el atlas de InceptionV1: qué imagen activa cada canal de la red y qué fotos de ImageNet lo activan más.','https://atarraia.github.io/feature-visualization-playground/','redes-neuronales']];
-const juego=([k,,,u])=>`<a class="pres" href="${u}" target="_blank" rel="noopener"><video muted loop playsinline preload="none" poster="${I['j-'+k]}" src="${window.VIDEOS['j-'+k]}"></video><span class="boton">Abrir el playground</span></a>`;
+const JUEGOS=window.JUEGOS;
+// muestra de unas diapositivas o de un playground: el video, si lo hay, o solo la imagen
+const muestra=(img,vid)=>window.VIDEOS[vid]?`<video muted loop playsinline preload="none" poster="${I[img]}" src="${window.VIDEOS[vid]}"></video>`:I[img]?`<img src="${I[img]}" alt="" loading="lazy" decoding="async">`:'';
+const juego=([k,,,u])=>`<a class="pres" href="${u}" target="_blank" rel="noopener">${muestra('j-'+k,'j-'+k)}<span class="boton">Abrir el playground</span></a>`;
 function playgrounds(){return `<div class="papel espacio ses pg">${polvo}
 <main style="padding:clamp(34px,4vw,60px) 0 0"><header class="enc"><h1 aria-label="Playgrounds">${window.TITULO_JUEGOS}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div><p class="intro">A lo largo de la creación de las sesiones también son desarrolladas experiencias que ayudan a entender de manera didáctica los conceptos vistos, o se crean maneras de interactuar con los resultados de los productos creados. Aquí podrás encontrar distintos patios de juego que han resultado de estos esfuerzos.</p></header>
 <div class="catalogo">${JUEGOS.map(j=>`<section>${juego(j)}<h2>${j[1]}</h2><p>${j[2]}</p></section>`).join('')}</div></main></div>`}
-function rejilla(){return D.filter(s=>semestre(s)==sem).map(s=>`<a class="tarjeta" href="#sesion-${s.id}" data-id="${s.id}"><div class="marco">${s.canvas.length?`<img loading="lazy" decoding="async" ${fuentes(s.canvas[0],'(max-width:700px) 40vw,(max-width:1100px) 32vw,25vw')} alt="">`:losa(s)}</div><time class="sob" datetime="${s.fecha}">${fecha(s.fecha)}</time><h3 class="sob">${s.titulo}</h3></a>`).join('')}
+function rejilla(){return pasadas().filter(s=>semestre(s)==sem).map(s=>`<a class="tarjeta" href="#sesion-${s.id}" data-id="${s.id}"><div class="marco">${s.canvas.length?`<img loading="lazy" decoding="async" ${fuentes(s.canvas[0],'(max-width:700px) 40vw,(max-width:1100px) 32vw,25vw')} alt="">`:losa(s)}</div><time class="sob" datetime="${s.fecha}">${fecha(s.fecha)}</time><h3 class="sob">${s.titulo}</h3></a>`).join('')}
+// la sesión que viene o, si no hay ninguna programada, el aviso de contenido/receso.json: «semana» si el cronograma va en curso
+// (con la fecha de su siguiente fila) y «semestre» si no
+function bloqueProxima(){const s=proxima(),R=window.RECESO.semestre,hoy=ahora().slice(0,10),filas=CAL.filas.filter(f=>f[3]),sigue=filas.some(f=>f[2]<hoy)&&filas.find(f=>f[2]>=hoy),tam='(max-width:900px) 60vw,27vw';let x=R,af=`<img decoding="async" ${fuentes(R.flyer,tam)} alt="${R.alt}">`;
+if(s){x={hora:s.hora,dia:fecha(s.fecha).replace(' ','|'),lugar:tr(s.lugar).replace(', ',',|'),texto:s.desc};af=`<a href="#sesion-${s.id}" data-id="${s.id}" aria-label="${s.titulo}">${s.canvas.length?`<img decoding="async" ${fuentes(s.canvas[0],tam)} alt="Afiche de la sesión ${s.titulo}">`:losa(s)}</a>`}
+else if(sigue){const S=window.RECESO.semana;x={hora:CAL.hora,dia:fecha(sigue[2]).replace(' ','|'),lugar:CAL.lugar,texto:S.texto};af=`<div class="hueco">${fondoLosa(1,S.tarjeta)}</div>`}
+return `<section class="prox"><div class="prox-t"><h2>Próxima sesión</h2>${cita(x)}${x.texto?`<p class="texto">${junta(tr(x.texto))}</p>`:''}</div>${af}</section>`}
 function sesiones(){return `<div class="papel ses">${polvo}
 <main style="padding:clamp(34px,4vw,60px) var(--m) var(--aire)"><header class="enc"><h1 aria-label="Sesiones">${dib('ENCABEZADO')}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div><p class="intro">Semanalmente nos reunimos para aprender sobre deep learning y redes neuronales, en sesiones lideradas por estudiantes que nos cuentan lo que ellos mismos han aprendido en este proceso. Se preparan diapositivas interactivas, demostraciones de código y visualizaciones que son mostradas en las sesiones. Luego estas sesiones son grabadas y publicadas en nuestro <a href="https://www.youtube.com/@AtarraIAredesneuronales" target="_blank" rel="noopener">canal de YouTube</a>. Para cada sesión, un flyer único es preparado. Algunas sesiones también tienen su propio <a href="#playgrounds">playground</a>, una página interactiva para experimentar con lo visto. Aquí puedes encontrar los flyers, diapositivas, grabaciones y playgrounds de todas nuestras sesiones.</p><p class="intro">También encontrarás registros de charlas, eventos y experiencias especiales organizadas por el semillero.</p></header>
-<section class="prox"><div class="prox-t"><h2>Próxima sesión</h2><div class="cita"><p class="hora">10:00AM</p><p class="dia">Todos los<br>lunes</p><p class="lugar">A partir del<br>próximo semestre</p></div><p class="texto">Terminamos el semestre de lenguaje y LLMs: de los tokens y los <span style="white-space:nowrap">n-gramas</span> a los embeddings, la atención y los transformers. No se necesita ningún prerrequisito, ni haber asistido antes.</p></div><img decoding="async" ${fuentes('vf0btx','(max-width:900px) 60vw,27vw')} alt="Volveremos muy pronto, todos los lunes a partir del próximo semestre"></section>
-<div class="anteriores"><h2 class="sob">Sesiones anteriores</h2><div class="sem" role="group" aria-label="Semestre">${['2026-2','2026-1'].map(x=>`<button data-sem="${x}" aria-pressed="${x==sem}">${x}</button>`).join('')}</div></div><div class="rejilla" id="sesiones-lista">${rejilla()}</div></main></div>`}
+${bloqueProxima()}
+<div class="anteriores"><h2 class="sob">Sesiones anteriores</h2><div class="sem" role="group" aria-label="Semestre">${semestres().map(x=>`<button data-sem="${x}" aria-pressed="${x==sem}">${x}</button>`).join('')}</div></div><div class="rejilla" id="sesiones-lista">${rejilla()}</div></main></div>`}
 function detalle(id){const s=D.find(x=>x.id==id);if(!s)return sesiones();const k=D.indexOf(s),sig=D[k-1],ant=D[k+1],c=s.canvas;
 const rot=`<div class="esquinas mono"><span>${s.tipo}</span>${![s.tipo,s.tipo+'s',s.tipo+'es'].includes(s.seccion)?`<span>${s.seccion}</span>`:''}<span>${fecha(s.fecha)} de ${s.fecha.slice(0,4)}</span></div>`,
 titulo=`<div class="lona"><h1 aria-label="${s.titulo}">${tt(window.TITULOS_SESION[s.id],innerWidth<900?400:360)}</h1></div>`,
 // el enlace de las sesiones virtuales y el nombre de quien expone solo aparecen si existen
 texto=`<div class="datos-ses">${s.desc?`<p class="desc">${s.desc}</p>`:''}${s.enlace?`<p class="mono"><a href="${s.enlace}" target="_blank" rel="noopener">${s.enlace.replace(/^https?:\/\//,'')}</a></p>`:''}${s.expo?`<p class="mono">${s.expo.replace(/, ([^,]*)$/,ingles?' and $1':' y $1')}</p>`:''}</div>`,
 grab=s.youtube&&`<section><h2>Grabación</h2><div class="video" data-yt="${s.youtube}" style="background-image:url(${I['losa'+[4,1,2,1][n(s)-1]]})"><img class="quieta" alt=""><a href="https://www.youtube.com/watch?v=${s.youtube}" target="_blank" rel="noopener" aria-label="Ver la grabación en YouTube"><span class="boton">Ver en YouTube</span></a></div></section>`,
-pres=s.html&&`<section><h2>Presentación</h2><a class="pres" href="${s.html}" target="_blank" rel="noopener"><video muted loop playsinline preload="none" poster="${I['p-'+s.prev]}" src="${window.VIDEOS[s.prev]}"></video><span class="boton">Abrir la presentación</span></a></section>`,
-jg=JUEGOS.filter(j=>j[4]==s.id).map(j=>`<section><h2>Playground</h2>${juego(j)}</section>`).join(''),cuantos=!!grab+!!pres+!!jg;
+pres=s.html&&`<section><h2>Presentación</h2><a class="pres"${s.prev?'':` style="background-image:url(${I['losa'+n(s)]})"`} href="${s.html}" target="_blank" rel="noopener">${muestra('p-'+s.prev,s.prev)}<span class="boton">Abrir la presentación</span></a></section>`,
+jg=s.juegos.map(k=>JUEGOS.find(j=>j[0]==k)).map(j=>`<section><h2>Playground</h2>${juego(j)}</section>`).join(''),cuantos=!!grab+!!pres+!!jg;
 return `<div class="papel">${polvo}
 <main style="padding:0 var(--m) var(--aire)"><a class="volver" href="#sesiones" aria-label="Volver a Sesiones"><svg viewBox="0 0 64 30" aria-hidden="true"><path pathLength="1" d="M61 14.2C45 16.6 24 13 4 15.4"/><path pathLength="1" d="M17.5 3.2C13 8 8.6 12 3.6 15.4C9.4 18.4 14.6 22 19 26.8"/></svg></a><article>
 ${c.length?`<div class="ficha"><div>${rot.replace('esquinas','esquinas arriba')}<button class="afiche" aria-label="Ampliar el afiche"><img id="af" src="${I[c[0]]}" alt="Afiche de la sesión ${s.titulo}"></button>${c.length>1?`<div class="tira">${c.map((x,i)=>`<button data-af="${x}" aria-pressed="${!i}" aria-label="Lámina ${i+1}"><img loading="lazy" decoding="async" src="${MINI[x]||I[x]}" alt=""></button>`).join('')}</div>`:''}</div><div class="lado">${rot}${titulo}${texto}</div></div>`:`<div class="sin-afiche">${rot}${titulo}${texto}</div>`}
@@ -160,7 +162,7 @@ function renglones(p){if(!p.matches('.grande>p,.prox .texto')||p.querySelector('
  setTimeout(()=>{p.innerHTML=html;p.classList.remove('partido')},2000+L.length*75)}
 const ojo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ojo.unobserve(e.target);if(e.target.matches('.tt')){for(const i of e.target.children)i.classList.add('ve');setTimeout(()=>{for(const i of e.target.children)i.classList.add('ya')},2600)}else{renglones(e.target);e.target.classList.add('ve')}}}),{rootMargin:'99999px 0px -7% 0px'});
 function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
- document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.equipo li,.proy .accion,.catalogo section,.contacto>.grande,.invita .barca,.datos li,.enc .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
+ document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.equipo li,.proy .accion,.catalogo section,.contacto>.grande,.invita .barca,.datos li,.enc .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.prox>a,.hueco,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
@@ -321,11 +323,11 @@ const sitio={};
 function monta(h,a,b,v,atras){const cambia=v!=vista,dl=$('dialog');
  // al cambiar de página se cierra el afiche ampliado y el scroll queda siempre libre
  if(dl.open)dl.close();lenis.start();
- if(cambia){const s=D.find(x=>x.id==b);if(s)sem=semestre(s);app.innerHTML=P(a=='sesion'?detalle(b):ESPACIOS[v]());if(a!='sesion'&&v!='inicio')app.firstElementChild.insertAdjacentHTML('beforeend',P(pie()));vista=v;app.querySelectorAll('svg:has(.guia)').forEach(x=>{x.classList.add('con-trazo');TRAZO.lee(x)});ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);tantea();mide();if(t===null){t=meta();pinta()}app.querySelectorAll('.enc h1>svg').forEach(x=>{suben(x);TRAZO.dibuja(x)});document.title=(x=>x?tr(x)+' · ':'')(s?s.titulo:{sesiones:'Sesiones',cronograma:'Cronograma',participar:'¿Cómo participar?',playgrounds:'Playgrounds'}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre:''))+'AtarraIA'}
+ if(cambia){const s=D.find(x=>x.id==b);if(s&&semestres().includes(semestre(s)))sem=semestre(s);app.innerHTML=P(a=='sesion'?detalle(b):ESPACIOS[v]());if(a!='sesion'&&v!='inicio')app.firstElementChild.insertAdjacentHTML('beforeend',P(pie()));vista=v;app.querySelectorAll('svg:has(.guia)').forEach(x=>{x.classList.add('con-trazo');TRAZO.lee(x)});ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);tantea();mide();if(t===null){t=meta();pinta()}app.querySelectorAll('.enc h1>svg').forEach(x=>{suben(x);TRAZO.dibuja(x)});document.title=(x=>x?tr(x)+' · ':'')(s?s.titulo:{sesiones:'Sesiones',cronograma:'Cronograma',participar:'¿Cómo participar?',playgrounds:'Playgrounds'}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre:''))+'AtarraIA'}
  const e=v=='inicio'&&a!='inicio'&&document.getElementById(a);
  if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
  if(cambia){revela(atras);montaCarrusel();cintas();if(v=='inicio')montaPortada();else if(window.GRAFO&&GRAFO.listo)GRAFO.mira(null)}mueve();tacha();H.querySelectorAll('.hoja a,.sub a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
-const afiche=id=>vista=='sesiones'?$(`.tarjeta[data-id="${id}"] .marco`):$('.ficha .afiche');
+const afiche=id=>vista=='sesiones'?$(`.tarjeta[data-id="${id}"] .marco,.prox>a[data-id="${id}"]`):$('.ficha .afiche');
 function ir(h,atras){h=(h||'').replace(/^#/,'').replace(/^programacion$/,'cronograma')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
  if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
  sitio[de]=scrollY;

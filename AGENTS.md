@@ -1,0 +1,271 @@
+# Cómo actualizar las sesiones de la página de AtarraIA
+
+Esta guía es para quien actualiza la página cada semana, persona o agente, aunque nunca haya visto el proyecto. Con seguirla en orden alcanza.
+
+AtarraIA es el semillero de redes neuronales de la Universidad Nacional de Colombia, sede Medellín. Esta es su página: estática, sin instalación, en español e inglés. Se ve en <https://mrjuankx.github.io/AtarraiaDemo/> apenas se sube un cambio a la rama `main`.
+
+> **Alcance.** Este repositorio es la demo del rediseño. El sitio oficial es <https://atarraia.github.io/> y vive en otro repositorio: no publiques nada allá si no te lo piden de forma expresa.
+
+## La idea en un minuto
+
+1. El contenido está en la carpeta `contenido/`. **Es lo único que se escribe a mano.**
+2. `python3 herramientas/actualizar.py` lo revisa y lo pone en la página. Si algo falta o rompe el estilo, lo dice y no cambia nada.
+3. El diseño (tamaños, colores, letras, animaciones, traducción de fechas, orden, semestres) sale solo. No hay que tocar HTML, CSS ni JavaScript.
+
+Lo que la página hace por su cuenta:
+
+- **La próxima sesión pasa sola a «Sesiones anteriores»** tres horas después de su hora de inicio (hora de Colombia). No hay que moverla ni borrarla.
+- «Próxima sesión» muestra la más cercana que no haya pasado. Si hay varias programadas, las demás esperan su turno.
+- Si no hay ninguna programada, a mitad de semestre muestra la fecha que sigue en el cronograma con un «Muy pronto»; entre un semestre y otro, el aviso «Volveremos». Los dos textos están en `contenido/receso.json`.
+- Los botones de semestre (2026-1, 2026-2…) aparecen cuando hay sesiones de ese semestre. Enero a julio es `-1`; agosto a diciembre, `-2`.
+- La fila del cronograma se enlaza sola con la sesión de su misma fecha.
+
+## Qué hay que tener a mano
+
+Pide lo que falte, todo en un solo mensaje. **No inventes datos**: si algo no existe todavía, omite ese campo y dilo al terminar. La página no deja huecos.
+
+| Dato | Para anunciar la sesión | Cuando ya pasó |
+|---|---|---|
+| Título, fecha, hora y lugar | sí | |
+| Quién la hace | sí | |
+| Tipo y tema (el texto pequeño de arriba) | sí | |
+| Descripción | sí | se ajusta si la sesión cambió |
+| Flyer (imagen 1080×1350) | sí | |
+| Video de YouTube | | sí |
+| Diapositivas (dirección web) | | sí |
+| Playground (dirección web), si lo hay | | sí |
+
+## Cada semana
+
+Son dos cosas y normalmente se hacen juntas: **completar** la sesión que acaba de pasar (pasos 5 a 7) y **anunciar** la que viene (pasos 1 a 4).
+
+Antes de empezar: `git pull`. Se necesita Python 3.9 o más reciente, `pip install pillow` para los flyers y `ffmpeg` para los videos. En Windows el comando es `python` en lugar de `python3`.
+
+### 1. Convertir el flyer
+
+Se diseña en Canva y se exporta en PNG o JPG a 1080×1350 (vertical, 4:5), completo, sin recortarlo ni retocarlo.
+
+```
+python3 herramientas/actualizar.py flyer redes-recurrentes ~/Descargas/flyer.png
+```
+
+`redes-recurrentes` es el `id` de la sesión: corto, en minúsculas, sin tildes, con guiones. Es parte de la dirección de la página (`#sesion-redes-recurrentes`), así que no se cambia después. Si el flyer tiene varias láminas, pásalas en orden en el mismo comando.
+
+### 2. Agregar la sesión
+
+En `contenido/sesiones.json`, pega esto **al principio de la lista**, justo después del `[`, y cambia los valores:
+
+```json
+ {
+  "id": "redes-recurrentes",
+  "fecha": "2027-02-15",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-110, UNAL, Campus El Volador", "en": "Room 43-110, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Redes neuronales recurrentes", "en": "Recurrent neural networks"},
+  "dibujo": {"es": "c:Redes neuronales|g:Recurrentes", "en": "c:Recurrent|g:Neural|g:networks"},
+  "descripcion": {
+   "es": "Cómo una red puede recordar lo que ya leyó: el estado oculto, el despliegue en el tiempo y por qué los gradientes se desvanecen en secuencias largas.",
+   "en": "How a network can remember what it has already read: the hidden state, unrolling through time, and why gradients vanish in long sequences."
+  },
+  "expone": ["Ana Pérez", "Luis Díaz"],
+  "flyer": ["redes-recurrentes"]
+ },
+```
+
+Todos los campos están explicados en [Los campos de una sesión](#los-campos-de-una-sesión).
+
+### 3. Poner la sesión en el cronograma
+
+En `contenido/cronograma.json`, busca la fila de esa fecha en `"filas"` y confirma que el tema, el tipo y quien expone coincidan con la sesión. Si no hay fila, agrégala en orden de fecha:
+
+```json
+  {"n": 2, "fecha": "2027-02-15", "tema": {"es": "Redes neuronales recurrentes", "en": "Recurrent neural networks"}, "tipo": "Teórica", "expone": "Ana Pérez, Luis Díaz"},
+```
+
+Una charla o un evento fuera del curso no necesita fila.
+
+### 4. Armar, mirar y subir
+
+Ve a [Armar la página](#armar-la-página), [Revisar con los ojos](#revisar-con-los-ojos) y [Subir](#subir).
+
+### 5. Completar la sesión que ya pasó: video y diapositivas
+
+En la sesión, dentro de `contenido/sesiones.json`, agrega lo que ya exista:
+
+```json
+  "video": "dQw4w9WgXcQ",
+  "diapositivas": "https://atarraia.github.io/lenguaje/redes-recurrentes.html",
+  "vista": "redes-recurrentes",
+```
+
+- `video`: el código del video en el [canal de YouTube](https://www.youtube.com/@AtarraIAredesneuronales) o su dirección completa. Tiene que ser público o no listado, y permitir que se inserte en otras páginas.
+- `diapositivas`: la dirección de la presentación.
+- `vista`: el video corto, sin sonido, que se mueve en el recuadro «Presentación». Se crea en el paso 6.
+
+### 6. Crear la vista previa de las diapositivas
+
+Todas las presentaciones tienen una, así que esta también debe tenerla. Consigue el video en este orden:
+
+1. El del sitio oficial, si la presentación ya se publicó allá: `https://raw.githubusercontent.com/AtarraIA/AtarraIA.github.io/main/lenguaje/previews/<nombre>.mp4`
+2. Una grabación automática: `node herramientas/grabar.js <dirección de las diapositivas> grabacion.webm` (necesita Playwright). Mírala antes de usarla.
+3. Una captura de pantalla horizontal (16:9) de una lámina llamativa. Queda quieta, pero encaja igual.
+
+Luego conviértela; la herramienta la deja en el tamaño y peso de las demás:
+
+```
+python3 herramientas/actualizar.py vista redes-recurrentes grabacion.webm
+```
+
+Lo ideal es que dure entre 8 y 15 segundos, muestre lo más visual de la sesión y no comience en blanco.
+
+### 7. Registrar un playground
+
+Solo si la sesión tuvo uno. Primero la vista previa, igual que en el paso 6 (`node herramientas/grabar.js` o una captura):
+
+```
+python3 herramientas/actualizar.py playground memoria grabacion.webm
+```
+
+Luego agrégalo al final de `contenido/playgrounds.json`:
+
+```json
+ {
+  "clave": "memoria",
+  "nombre": {"es": "Memoria de una red recurrente", "en": "Memory of a recurrent network"},
+  "descripcion": {
+   "es": "Escribe una frase y mira qué recuerda la red después de cada palabra.",
+   "en": "Type a sentence and see what the network remembers after each word."
+  },
+  "url": "https://atarraia.github.io/rnn-playground/"
+ }
+```
+
+Y nómbralo en la sesión: `"playgrounds": ["memoria"]`. Así sale en la pestaña Playgrounds y también dentro de la sesión.
+
+## Los campos de una sesión
+
+Los textos van siempre en los dos idiomas: `{"es": "…", "en": "…"}`. Lo que no exista se omite; no se deja vacío.
+
+| Campo | | Qué es |
+|---|---|---|
+| `id` | obligatorio | Nombre corto para la dirección: minúsculas, sin tildes, con guiones |
+| `fecha` | obligatorio | `AAAA-MM-DD`. El día de la semana, el año y la traducción salen solos |
+| `tipo` | obligatorio | `Teórica`, `Práctica`, `Teórico-práctica`, `Charla`, `Conversatorio`, `Taller` o `Evento` |
+| `tema` | obligatorio | A qué parte del semillero pertenece: `Lenguaje y LLMs`, `Redes convolucionales`, `Charlas`… |
+| `titulo` | obligatorio | El título normal, como se escribe en una frase |
+| `dibujo` | obligatorio | El mismo título repartido en renglones con su letra ([abajo](#el-título-dibujado)) |
+| `descripcion` | casi siempre | De qué trata ([abajo](#la-descripción)) |
+| `hora`, `lugar` | para anunciarla | `10:00AM`. El lugar: `Aula 43-110, UNAL, Campus El Volador` o `Sesión virtual` |
+| `expone` | si se sabe | Lista con un nombre por elemento: `["Ana Pérez", "Luis Díaz"]` |
+| `flyer` | casi siempre | Lo que imprime el paso 1 |
+| `tarjeta` | solo sin flyer | Título dibujado para la tarjeta ([abajo](#si-no-hay-flyer)) |
+| `video` | después | Código de YouTube |
+| `diapositivas`, `vista` | después | Dirección de la presentación y nombre de su vista previa |
+| `playgrounds` | si hay | Claves de `contenido/playgrounds.json` |
+| `enlace` | si fue virtual | Dirección de la reunión, si quieren que quede visible |
+
+**El texto pequeño de arriba** (en JetBrains Mono, sobre el título de la sesión) se arma con `tipo`, `tema` y `fecha`: «Teórica · Lenguaje y LLMs · Lunes 15 de febrero de 2027». Si el tema es el plural del tipo (`Charla` y `Charlas`), se escribe una sola vez. Los tipos y temas permitidos están en `contenido/temas.json`. Usa los que ya hay; si comienza un tema nuevo, agrégalo allí con su traducción.
+
+### El título dibujado
+
+En la página de la sesión, el título siempre es igual: **primero un renglón en cursiva (`c:`) y luego uno o dos en condensada (`g:`)**. Los renglones se separan con `|`. Cada uno se estira solo hasta el ancho de su caja.
+
+```
+Geometría de la información        "c:Geometría de la|g:Información"
+Embeddings: geometría y búsqueda   "c:Embeddings:|g:Geometría|g:y búsqueda"
+Tokenización (una sola palabra)    "g:Tokenización"
+```
+
+- En condensada va la palabra importante. No dejes sola en un renglón una palabra como «de» o «y».
+- Hasta 30 letras en `c:` y 18 en `g:`. Con más, el renglón queda pequeño y la herramienta avisa.
+- Escribe normal, con mayúscula solo al comienzo: la página pone las mayúsculas de la condensada.
+- La traducción se reparte de nuevo, según cómo se lea en inglés; no tiene que tener los mismos cortes.
+
+### La descripción
+
+Una o dos frases que cuentan qué se ve en la sesión, en tono sencillo, entre 60 y 300 letras. Ejemplo:
+
+> Cómo se parte un texto en tokens: morfemas, caracteres, ASCII, Unicode, UTF-8 y el algoritmo BPE, y por qué a un LLM le cuesta contar las r de strawberry.
+
+- Empieza directo por el tema. No escribas «En esta sesión…», ni invitaciones («¡No te la pierdas!»), ni emojis, ni etiquetas.
+- No repitas fecha, hora, lugar ni nombres: ya salen en otra parte.
+- Comillas « », nunca `"`. Sin HTML. Termina en punto.
+- Los nombres técnicos (embeddings, transformers, playground) se dejan en inglés.
+- Si solo tienes el flyer o las diapositivas, resúmelos; no agregues temas que no estén ahí.
+
+### Si no hay flyer
+
+Quita `flyer` y pon `tarjeta`: el título dibujado que ocupa su lugar en la cuadrícula. Aquí se puede usar cualquier orden de letras: `g:` condensada, `c:` cursiva, `n:` gótica, `e:` condensada pequeña y espaciada, y `~ii.` para un número pequeño al final.
+
+```json
+  "tarjeta": {"es": "g:Entropía|c:cruzada", "en": "g:Cross|c:entropy"},
+```
+
+Usa una o dos letras distintas, como mucho tres renglones y la gótica solo en una palabra corta. Cuando llegue el flyer, borra `tarjeta` y agrega `flyer`.
+
+## Armar la página
+
+```
+python3 herramientas/actualizar.py
+```
+
+- `ERROR`: hay algo por corregir y la página no cambió. El mensaje dice en qué sesión y cómo se arregla.
+- `AVISO`: la página se armó, pero algo se puede ver mal. Corrígelo, a menos que haya una buena razón.
+- Al final dice cuál quedó como «Próxima sesión», cuál es la primera de «Sesiones anteriores» y qué le falta. Confirma que sea lo que esperabas.
+
+## Revisar con los ojos
+
+```
+node herramientas/ver.js redes-recurrentes
+```
+
+Guarda 12 fotos (necesita Playwright) de Sesiones, de Sesiones al día siguiente y de la página de la sesión, en español e inglés, en computador y celular. Ábrelas y mira:
+
+- **Próxima sesión**: hora, día, lugar, descripción y flyer correctos.
+- **Al día siguiente**: la sesión es la primera de «Sesiones anteriores», con el mismo tamaño que las demás.
+- **La página de la sesión**: título repartido con equilibrio, texto pequeño de arriba, descripción, quien expone, y los recuadros de Grabación, Presentación y Playground que correspondan.
+- **En inglés** no queda nada en español, salvo los nombres y lo que está dentro del flyer.
+- Nada se corta, se monta ni queda más grande o más pequeño que en las otras sesiones. Compárala con [una que ya está bien](https://mrjuankx.github.io/AtarraiaDemo/#sesion-n-gramas).
+
+Sin Playwright: `python3 -m http.server 8000` y abre `http://localhost:8000/#sesiones`. Con `?lang=en` se ve en inglés y con `?hoy=2027-02-16` se ve como estará ese día: `http://localhost:8000/?lang=en&hoy=2027-02-16#sesiones`. Mira también con la ventana angosta (390 px).
+
+En una foto de página completa que tomes por tu cuenta puede haber zonas vacías: los elementos aparecen al bajar. No es un error.
+
+## Subir
+
+```
+git add -A
+git status
+git commit -m "Sesión: Redes neuronales recurrentes (15 de febrero)"
+git push origin main
+```
+
+En `git status` solo deben salir `contenido/`, `img/`, `video/`, `js/datos.js`, `js/ingles.js` e `index.html`. Si sale algo más, revisa por qué antes de subir. No subas las grabaciones ni las fotos de prueba.
+
+La página tarda uno o dos minutos en cambiar. Ábrela, confirma que la sesión está y dile a quien te lo pidió qué quedó y qué falta (por ejemplo, «falta el video de la sesión del 8»).
+
+## Cuando cambia el semestre
+
+- **Termina**: en `contenido/receso.json`, cambia el bloque `semestre` (texto, días, hora e imagen), que se ve desde que pasa la última fila del cronograma. Para una imagen nueva: `python3 herramientas/actualizar.py flyer receso-2027-2 <imagen>` y `"flyer": "receso-2027-2"`. El bloque `semana` no cambia.
+- **Empieza**: en `contenido/cronograma.json` cambia `semestre`, `intro`, `guia`, `horario`, `hoja` y todas las `filas`. Los festivos van así: `{"n": 6, "fecha": "2027-03-22", "festivo": true}`. En `horario`, la barra `|` marca el cambio de renglón, e `inicio` es la nota que sale en «¿Cómo participar?» («A partir del próximo semestre»); bórrala cuando ya no aplique.
+- Las sesiones viejas nunca se borran: quedan en el botón de su semestre.
+
+## Lo que no se toca
+
+- `js/datos.js` y la parte final de `js/ingles.js`: los escribe la herramienta y se pierde lo que cambies ahí.
+- `css/`, `js/pagina.js`, `js/dibujos.js`, `js/grafo.js`, `fuentes/`: son el diseño. Agregar una sesión nunca necesita cambiarlos. Si sientes que sí, casi seguro el dato se puede escribir de otra forma; vuelve a leer esta guía o pregunta.
+- Los tamaños de letra, colores y espacios son los mismos en toda la página a propósito. No agregues estilos para una sola sesión.
+- Imágenes y videos entran solo con la herramienta, nunca copiados a mano: ella les da el nombre, el tamaño y el peso correctos.
+
+## Si algo sale mal
+
+| Qué pasa | Qué hacer |
+|---|---|
+| «el JSON está mal escrito» | Falta o sobra una coma cerca de esa línea. Entre sesiones va `},` y después de la última, solo `}` |
+| «ya está traducido como…» | Ese mismo texto en español aparece en otra parte: usa la misma traducción |
+| La sesión nueva no sale en «Próxima sesión» | Hay otra más cercana, o la fecha ya pasó. Mira el resumen de la herramienta |
+| El video de YouTube no se ve | Tiene que ser público o no listado y permitir la inserción |
+| La página publicada no cambia | Espera dos minutos y recarga. Si sigue igual, revisa que `git push` haya llegado a `main` |
+| Quieres deshacer todo | `git checkout .` antes de subir, o `git revert <commit>` después |

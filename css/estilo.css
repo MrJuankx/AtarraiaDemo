@@ -173,7 +173,7 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:700px){.enc{margin-top:26px}}
 /* próxima sesión: datos a la izquierda y afiche a la derecha, como en el PDF */
 .prox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.81fr);gap:clamp(32px,5.8vw,120px);align-items:start;padding:0 calc(clamp(20px,5.6vw,104px) - var(--m));margin:clamp(70px,9vw,170px) 0 clamp(80px,10vw,190px)}
-.prox>img{width:100%;height:auto}.prox h2{font:900 clamp(21px,2.6vw,50px)/1 var(--ancha);font-stretch:104%;letter-spacing:.4em;text-transform:uppercase;white-space:nowrap;color:#fff}
+.prox>img,.prox>a>img{width:100%;height:auto}.prox>a,.hueco{display:block;position:relative;aspect-ratio:.8;overflow:hidden;border-radius:2px}.prox h2{font:900 clamp(21px,2.6vw,50px)/1 var(--ancha);font-stretch:104%;letter-spacing:.4em;text-transform:uppercase;white-space:nowrap;color:#fff}
 .cita{display:flex;align-items:center;gap:clamp(12px,1.75vw,34px);margin:clamp(26px,3.6vw,70px) 0 clamp(24px,3.4vw,66px);font:700 clamp(15px,1.95vw,37px)/1.22 "Open Sans",sans-serif;font-stretch:100%}
 .cita .hora{font-size:clamp(46px,5.5vw,106px);line-height:.8;margin:0}.cita .dia{text-align:right}.cita .lugar{font-style:italic;color:var(--crema);border-left:max(3px,.36vw) solid var(--crema);padding:.25em 0 .25em .75em}
 .prox .texto{font:italic 400 clamp(17px,1.93vw,37px)/1.43 "Open Sans",sans-serif}.prox .texto.rv{transform:none}
@@ -185,7 +185,7 @@ html.lenis,html.lenis body{height:auto}
 .cita{margin:auto 0 clamp(18px,1.7vw,30px);gap:clamp(12px,1.15vw,20px);font-size:clamp(14.5px,1.15vw,20px);line-height:1.3}.cita .hora{font-size:clamp(44px,3.7vw,66px)}.cita .lugar{border-left-width:3px}
 .prox .texto{font-size:clamp(15.5px,1.15vw,20px);line-height:1.6;max-width:36em}
 .tarjeta h3.sob{font-size:clamp(15px,1.1vw,18px)}
-@media (max-width:900px){.prox{grid-template-columns:minmax(0,1fr);gap:28px}.prox h2{font-size:16px;letter-spacing:.36em}.cita{margin-top:22px}.prox>img{max-width:440px}}
+@media (max-width:900px){.prox{grid-template-columns:minmax(0,1fr);gap:28px}.prox h2{font-size:16px;letter-spacing:.36em}.cita{margin-top:22px}.prox>img,.prox>a,.hueco{max-width:440px}}
 @media (min-width:701px){.enc{margin-top:clamp(0px,.6vw,14px);max-width:170svh}}
 /* rótulos de Sesiones: el mismo estilo en «Próxima sesión», «Sesiones anteriores» y los semestres */
 .prox h2,.anteriores h2.sob,.anteriores .sem button{font:900 clamp(17px,1.6vw,29px)/1.2 var(--ancha);font-stretch:104%;letter-spacing:.4em;text-transform:uppercase;color:#fff;white-space:nowrap}
@@ -375,3 +375,9 @@ main{padding-top:92px!important}main:has(.ficha){padding-top:84px!important}.lam
 [data-modo="2"] .lupa{display:none}.mandos .aro{fill:none;stroke:currentColor;stroke-width:1.5}.mandos .lupa path{stroke-width:1.5}
 /* en celular, el tipo, el tema y la fecha van arriba del flyer; en PC, junto al título */
 .arriba{display:none}@media (max-width:900px){.arriba{display:flex;margin-bottom:18px}.ficha .lado>.esquinas{display:none}.ficha .lado .lona{margin-top:0}}
+.cita .dia{white-space:nowrap}
+/* muchos semestres: los botones pasan a otra línea. Diapositivas o playground sin video: imagen quieta */
+.anteriores .sem{flex-wrap:wrap}.pres>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prox>a>img{display:block;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}.prox>a:hover>img{transform:scale(1.03)}
+/* tres recuadros (grabación, presentación y playground): el que queda solo en su fila va centrado, del mismo ancho */
+@media (min-width:901px){.medios{row-gap:clamp(56px,5.6vw,104px)}.medios>section:last-child:nth-child(odd):not(:first-child){grid-column:1/-1;justify-self:center;width:calc(50% - clamp(16px,2vw,36px)/2)}}

@@ -1,0 +1,22 @@
+{
+ "tipos": {
+  "Teórica": "Theory",
+  "Práctica": "Hands-on",
+  "Teórico-práctica": "Theory and practice",
+  "Charla": "Talk",
+  "Conversatorio": "Panel discussion",
+  "Taller": "Workshop",
+  "Evento": "Event"
+ },
+ "temas": {
+  "Introducción": "Introduction",
+  "Redes feedforward": "Feedforward networks",
+  "Redes convolucionales": "Convolutional networks",
+  "Redes generativas": "Generative networks",
+  "Transformers": "Transformers",
+  "Lenguaje y LLMs": "Language and LLMs",
+  "Charlas": "Talks",
+  "Talleres": "Workshops",
+  "Eventos": "Events"
+ }
+}

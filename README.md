@@ -1,15 +1,26 @@
 # AtarraIA, demo del rediseño
 
-Demo de la nueva página del semillero. No es el sitio oficial, que sigue en https://atarraia.github.io/.
+Demo de la nueva página del semillero: https://mrjuankx.github.io/AtarraiaDemo/. No es el sitio oficial, que sigue en https://atarraia.github.io/.
 
 Es una página estática, sin instalación: abre `index.html` en el navegador.
 
-- `js/datos.js`: las sesiones (fecha, título, descripción, enlaces) y los títulos.
-- `js/pagina.js`: los espacios de la página y las animaciones.
-- `js/dibujos.js`: logos, tachones del menú y encabezado de Sesiones.
-- `js/grafo.js`: el grafo de MNIST de la portada (WebGL); se carga cuando la página ya está lista.
-- `js/ingles.js`: la traducción al inglés (botón EN, o `?lang=en` en la dirección).
-- `css/estilo.css`: colores, tipografías y disposición.
+## Agregar o actualizar una sesión
+
+**Sigue [AGENTS.md](AGENTS.md)**: es la guía paso a paso, para personas y para agentes. En resumen:
+
+1. El contenido se escribe en `contenido/` (sesiones, cronograma, playgrounds).
+2. `python3 herramientas/actualizar.py` lo revisa y lo pone en la página.
+3. Se sube a `main`.
+
+La próxima sesión pasa sola a «Sesiones anteriores» cuando termina.
+
+## Qué hay en cada carpeta
+
+- `contenido/`: lo único que se edita cada semana.
+- `herramientas/`: `actualizar.py` arma la página y convierte flyers y videos; `ver.js` toma fotos para revisarla; `grabar.js` graba la vista previa de unas diapositivas.
+- `img/`, `video/`: flyers (`afiche-*` y su copia pequeña `mini-*`), vistas previas y fondos.
+- `js/datos.js`: el contenido, generado por la herramienta. `js/ingles.js`: la traducción al inglés (botón EN, o `?lang=en` en la dirección).
+- `js/pagina.js`, `js/dibujos.js`, `js/grafo.js`, `css/`, `fuentes/`: el diseño.
 
 ## Tipografías
 

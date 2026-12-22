@@ -1,0 +1,29 @@
+[
+ {
+  "clave": "cf",
+  "nombre": {"es": "Filtros convolucionales", "en": "Convolutional filters"},
+  "descripcion": {
+   "es": "Explora de forma interactiva cómo los filtros convolucionales transforman imágenes.",
+   "en": "Explore interactively how convolutional filters transform images."
+  },
+  "url": "https://atarraia.github.io/convolutional-filters-playground/"
+ },
+ {
+  "clave": "ff",
+  "nombre": {"es": "Redes neuronales feedforward", "en": "Feedforward neural networks"},
+  "descripcion": {
+   "es": "Visualiza cómo las redes neuronales feedforward transforman el espacio.",
+   "en": "See how feedforward neural networks transform space."
+  },
+  "url": "https://atarraia.github.io/feedforwardnn-playground/"
+ },
+ {
+  "clave": "fv",
+  "nombre": {"es": "Visualización de características", "en": "Feature visualization"},
+  "descripcion": {
+   "es": "Recorre el atlas de InceptionV1: qué imagen activa cada canal de la red y qué fotos de ImageNet lo activan más.",
+   "en": "Browse the InceptionV1 atlas: which image activates each channel of the network and which ImageNet photos activate it most."
+  },
+  "url": "https://atarraia.github.io/feature-visualization-playground/"
+ }
+]

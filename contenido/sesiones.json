@@ -1,0 +1,665 @@
+[
+ {
+  "id": "lean",
+  "fecha": "2026-12-14",
+  "hora": "2:00PM",
+  "lugar": {"es": "Sesión virtual", "en": "Online session"},
+  "tipo": "Taller",
+  "tema": "Talleres",
+  "titulo": {"es": "LEAN", "en": "LEAN"},
+  "dibujo": {"es": "g:Lean", "en": "g:Lean"},
+  "descripcion": {
+   "es": "Un taller sobre verificación formal a través de asistentes de pruebas.",
+   "en": "A workshop on formal verification with proof assistants."
+  },
+  "flyer": ["3z1qbz"],
+  "video": "80N_9TBKSwc"
+ },
+ {
+  "id": "atencion-2",
+  "fecha": "2026-12-07",
+  "hora": "10:00AM",
+  "lugar": {"es": "Sesión virtual", "en": "Online session"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Transformers y atención II", "en": "Transformers and attention II"},
+  "dibujo": {"es": "c:Transformers y|g:Atención II", "en": "c:Transformers and|g:Attention II"},
+  "descripcion": {
+   "es": "Cómo una palabra cambia de vector según su contexto: coeficientes de atención, la analogía de query, key y value, autoatención escalada, varios cabezales, la capa de transformer y la codificación posicional sinusoidal, con las dimensiones reales de GPT-3.",
+   "en": "How a word changes its vector depending on its context: attention coefficients, the query, key and value analogy, scaled self-attention, multiple heads, the transformer layer and sinusoidal positional encoding, with GPT-3's real dimensions."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["6lakpk"],
+  "video": "d94BVdd93m0",
+  "diapositivas": "https://atarraia.github.io/lenguaje/multi-head-self-attention.html",
+  "vista": "multi-head-self-attention"
+ },
+ {
+  "id": "atencion-1",
+  "fecha": "2026-11-30",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-110, UNAL, Campus El Volador", "en": "Room 43-110, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Transformers y atención I", "en": "Transformers and attention I"},
+  "dibujo": {"es": "c:Transformers y|g:Atención I", "en": "c:Transformers and|g:Attention I"},
+  "descripcion": {
+   "es": "Cómo una palabra cambia de vector según su contexto: coeficientes de atención, la analogía de query, key y value, autoatención escalada, varios cabezales, la capa de transformer y la codificación posicional sinusoidal, con las dimensiones reales de GPT-3.",
+   "en": "How a word changes its vector depending on its context: attention coefficients, the query, key and value analogy, scaled self-attention, multiple heads, the transformer layer and sinusoidal positional encoding, with GPT-3's real dimensions."
+  },
+  "expone": ["Santiago Salcedo"],
+  "flyer": ["ktamx3"],
+  "diapositivas": "https://atarraia.github.io/lenguaje/multi-head-self-attention.html",
+  "vista": "multi-head-self-attention"
+ },
+ {
+  "id": "geometria-de-la-informacion",
+  "fecha": "2026-11-27",
+  "hora": "4:00PM",
+  "lugar": {"es": "Aula 43-305, UNAL, Campus El Volador", "en": "Room 43-305, UNAL, El Volador campus"},
+  "tipo": "Charla",
+  "tema": "Charlas",
+  "titulo": {"es": "Geometría de la información", "en": "Information geometry"},
+  "dibujo": {"es": "c:Geometría de la|g:Información", "en": "c:Information|g:Geometry"},
+  "descripcion": {
+   "es": "Fundamentos estadísticos y geométricos para el análisis del aprendizaje automático.",
+   "en": "Statistical and geometric foundations for the analysis of machine learning."
+  },
+  "flyer": ["ea1840"]
+ },
+ {
+  "id": "embeddings-geometria",
+  "fecha": "2026-11-23",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-110, UNAL, Campus El Volador", "en": "Room 43-110, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Embeddings: geometría y búsqueda", "en": "Embeddings: geometry and search"},
+  "dibujo": {"es": "c:Embeddings:|g:Geometría|g:y búsqueda", "en": "c:Embeddings:|g:Geometry|g:and search"},
+  "descripcion": {
+   "es": "Por qué caben más conceptos que dimensiones: ángulos entre vectores al azar, choques y capacidad. Luego un modelo de lenguaje del Quijote que corre en el navegador con sus pesos reales: cortarlo por capas, mirar sus neuronas y medir la dimensionalidad de cada token.",
+   "en": "Why more concepts than dimensions fit: angles between random vectors, collisions and capacity. Then a language model of Don Quixote that runs in the browser with its real weights: cutting it layer by layer, looking at its neurons and measuring the dimensionality of each token."
+  },
+  "expone": ["Juan Camilo Castaño", "Andrés Felipe García"],
+  "flyer": ["din212"],
+  "diapositivas": "https://atarraia.github.io/lenguaje/geometria-busqueda.html",
+  "vista": "geometria-busqueda"
+ },
+ {
+  "id": "redes-neuronales",
+  "fecha": "2026-11-09",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-110, UNAL, Campus El Volador", "en": "Room 43-110, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Redes neuronales", "en": "Neural networks"},
+  "dibujo": {"es": "c:Redes|g:Neuronales", "en": "c:Neural|g:Networks"},
+  "descripcion": {
+   "es": "De una neurona a una red: MNIST, entrenamiento, XOR, cómo la red transforma el espacio, autoencoders, representaciones y las visualizaciones de InceptionV1.",
+   "en": "From one neuron to a network: MNIST, training, XOR, how a network transforms space, autoencoders, representations and InceptionV1's feature visualizations."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["ze2rtv"],
+  "diapositivas": "https://atarraia.github.io/redes-neuronales/index.html",
+  "vista": "redes-neuronales",
+  "playgrounds": ["fv"]
+ },
+ {
+  "id": "embeddings",
+  "fecha": "2026-10-26",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-110, UNAL, Campus El Volador", "en": "Room 43-110, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Embeddings", "en": "Embeddings"},
+  "dibujo": {"es": "g:Embeddings", "en": "g:Embeddings"},
+  "descripcion": {
+   "es": "Embeddings contando vecinos: el vocabulario de un corpus real (chats de la UNAL, Wikipedia, subtítulos, Reddit y literatura colombiana), la matriz de coocurrencia columna a columna, la similitud coseno entre dos palabras y las columnas proyectadas con PCA y UMAP.",
+   "en": "Embeddings by counting neighbors: the vocabulary of a real corpus (UNAL chats, Wikipedia, subtitles, Reddit and Colombian literature), the co-occurrence matrix column by column, the cosine similarity between two words, and the columns projected with PCA and UMAP."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["4n4mmn"],
+  "diapositivas": "https://atarraia.github.io/lenguaje/coocurrencias.html",
+  "vista": "coocurrencias"
+ },
+ {
+  "id": "futuro-de-las-matematicas",
+  "fecha": "2026-10-05",
+  "hora": "2:00PM",
+  "lugar": {"es": "Auditorio Gerardo Molina, UNAL, Campus El Volador", "en": "Gerardo Molina Auditorium, UNAL, El Volador campus"},
+  "tipo": "Conversatorio",
+  "tema": "Charlas",
+  "titulo": {"es": "El futuro de las matemáticas", "en": "The future of mathematics"},
+  "dibujo": {"es": "c:El futuro de las|g:Matemáticas", "en": "c:The future of|g:Mathematics"},
+  "descripcion": {
+   "es": "Tres profesores conversan sobre el futuro del quehacer matemático, en el marco de las noticias recientes del impacto de la IA en el área.",
+   "en": "Three professors discuss the future of doing mathematics, in light of recent news about the impact of AI on the field."
+  },
+  "expone": ["David Blázquez Sanz", "Camilo Arias Abad", "Óscar Iván Agudelo Rico"],
+  "flyer": ["rcc5dd"],
+  "video": "6Rl9ZSZAtvk"
+ },
+ {
+  "id": "n-gramas",
+  "fecha": "2026-09-28",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-110, UNAL, Campus El Volador", "en": "Room 43-110, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "N-gramas", "en": "N-grams"},
+  "dibujo": {"es": "g:N-gramas", "en": "g:N-grams"},
+  "descripcion": {
+   "es": "Modelos de lenguaje de N-gramas: el lenguaje como proceso estocástico, la asunción de Markov, cómo estimar probabilidades contando, la perplejidad y el suavizado, con un playground de bigramas y un laboratorio para generar texto.",
+   "en": "N-gram language models: language as a stochastic process, the Markov assumption, estimating probabilities by counting, perplexity and smoothing, with a bigram playground and a lab for generating text."
+  },
+  "expone": ["Santiago Salcedo", "Juan Camilo Castaño"],
+  "flyer": ["4ppd4g"],
+  "video": "dACnRl-ewws",
+  "diapositivas": "https://atarraia.github.io/lenguaje/ngramas.html",
+  "vista": "ngramas"
+ },
+ {
+  "id": "informacion-entropia-lenguaje",
+  "fecha": "2026-09-21",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-110, UNAL, Campus El Volador", "en": "Room 43-110, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Información, entropía y lenguaje", "en": "Information, entropy and language"},
+  "dibujo": {"es": "c:Información,|g:Entropía|g:& Lenguaje", "en": "c:Information,|g:Entropy|g:& Language"},
+  "descripcion": {
+   "es": "Del Disco de Oro del Voyager y el mensaje de Arecibo a la ley de Zipf y los órdenes entrópicos de Shannon: cómo medir si un púlsar, una ráfaga de radio o el canto de una ballena tienen la estructura de un lenguaje.",
+   "en": "From the Voyager Golden Record and the Arecibo message to Zipf's law and Shannon's entropy orders: how to tell whether a pulsar, a radio burst or a whale song has the structure of a language."
+  },
+  "expone": ["Juan Camilo Castaño"],
+  "flyer": ["y3nfjc"],
+  "diapositivas": "https://atarraia.github.io/lenguaje/informacion-entropia-lenguaje.html",
+  "vista": "informacion-entropia-lenguaje"
+ },
+ {
+  "id": "tokenizacion",
+  "fecha": "2026-09-14",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-302, UNAL, Campus El Volador", "en": "Room 43-302, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Tokenización", "en": "Tokenization"},
+  "dibujo": {"es": "g:Tokenización", "en": "g:Tokenization"},
+  "descripcion": {
+   "es": "Cómo se parte un texto en tokens: morfemas, caracteres, ASCII, Unicode, UTF-8 y el algoritmo BPE, y por qué a un LLM le cuesta contar las r de strawberry.",
+   "en": "How text is split into tokens: morphemes, characters, ASCII, Unicode, UTF-8 and the BPE algorithm, and why an LLM struggles to count the r's in strawberry."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["146wfj"],
+  "diapositivas": "https://atarraia.github.io/lenguaje/tokenizacion.html",
+  "vista": "tokenizacion"
+ },
+ {
+  "id": "tenemos-que-hablar",
+  "fecha": "2026-09-07",
+  "hora": "10:00AM",
+  "lugar": {"es": "Aula 43-302, UNAL, Campus El Volador", "en": "Room 43-302, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Lenguaje y LLMs",
+  "titulo": {"es": "Tenemos que hablar", "en": "We need to talk"},
+  "dibujo": {"es": "c:Tenemos|g:que hablar", "en": "c:We need|g:to talk"},
+  "descripcion": {
+   "es": "Seminario de Lenguaje y LLMs: de ELIZA a los agentes, con animaciones para cada idea.",
+   "en": "Language and LLM seminar: from ELIZA to agents, with an animation for each idea."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["bja930"],
+  "diapositivas": "https://atarraia.github.io/lenguaje/tenemos-que-hablar.html",
+  "vista": "tenemos-que-hablar"
+ },
+ {
+  "id": "bptt-2",
+  "fecha": "2026-07-17",
+  "tipo": "Teórico-práctica",
+  "tema": "Transformers",
+  "titulo": {"es": "Backpropagation a través del tiempo II", "en": "Backpropagation through time II"},
+  "dibujo": {"es": "c:Backpropagation|g:a través|g:del tiempo II", "en": "c:Backpropagation|g:through|g:time II"},
+  "tarjeta": {"es": "g:Backpropagation|c:a través del tiempo~ii.", "en": "g:Backpropagation|c:through time~ii."},
+  "expone": ["Juan Camilo Misas"]
+ },
+ {
+  "id": "bptt-1",
+  "fecha": "2026-07-17",
+  "tipo": "Teórico-práctica",
+  "tema": "Transformers",
+  "titulo": {"es": "Backpropagation a través del tiempo I", "en": "Backpropagation through time I"},
+  "dibujo": {"es": "c:Backpropagation|g:a través|g:del tiempo I", "en": "c:Backpropagation|g:through|g:time I"},
+  "tarjeta": {"es": "g:Backpropagation|c:a través del tiempo~i.", "en": "g:Backpropagation|c:through time~i."},
+  "expone": ["Juan Camilo Misas"]
+ },
+ {
+  "id": "python-medellin-2",
+  "fecha": "2026-06-30",
+  "hora": "6:30PM",
+  "lugar": {"es": "Auditorio 12-301, UNAL, Campus El Volador", "en": "Auditorium 12-301, UNAL, El Volador campus"},
+  "tipo": "Evento",
+  "tema": "Eventos",
+  "titulo": {"es": "Meetup Python Medellín", "en": "Python Medellín meetup"},
+  "dibujo": {"es": "c:Meetup|g:Python|g:Medellín", "en": "c:Meetup|g:Python|g:Medellín"},
+  "descripcion": {
+   "es": "Dos charlas: «Crea tu DJ personal con agentes en Python y Open source» y «Desmitificando el fine tuning de LLMs con Python y Unsloth».",
+   "en": "Two talks: “Build your personal DJ with agents in Python and open source” and “Demystifying LLM fine-tuning with Python and Unsloth”."
+  },
+  "expone": ["Hazel Sáenz", "Andrés Vásquez Restrepo"],
+  "flyer": ["v6r8gv"]
+ },
+ {
+  "id": "modelos-secuenciales",
+  "fecha": "2026-06-19",
+  "tipo": "Teórico-práctica",
+  "tema": "Transformers",
+  "titulo": {"es": "Modelos secuenciales", "en": "Sequence models"},
+  "dibujo": {"es": "c:Modelos|g:Secuenciales", "en": "c:Sequence|g:Models"},
+  "tarjeta": {"es": "g:Modelos|c:secuenciales", "en": "g:Sequence|c:models"},
+  "expone": ["Andrés Felipe García", "Juan Camilo Misas"]
+ },
+ {
+  "id": "singularidad",
+  "fecha": "2026-06-12",
+  "tipo": "Conversatorio",
+  "tema": "Charlas",
+  "titulo": {"es": "Conversatorio sobre singularidad", "en": "A conversation about the singularity"},
+  "dibujo": {"es": "c:Conversatorio sobre|g:Singularidad", "en": "c:A conversation about the|g:Singularity"},
+  "expone": ["Jorge William Montoya"],
+  "flyer": ["0qauh7"]
+ },
+ {
+  "id": "transferencia-de-estilo",
+  "fecha": "2026-05-29",
+  "hora": "4:00PM",
+  "lugar": {"es": "Aula 43-111, UNAL, Campus El Volador", "en": "Room 43-111, UNAL, El Volador campus"},
+  "tipo": "Teórico-práctica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "Transferencia de estilo", "en": "Style transfer"},
+  "dibujo": {"es": "c:Transferencia|g:de estilo", "en": "c:Style|g:Transfer"},
+  "expone": ["Juan Camilo Chavarriaga"],
+  "flyer": ["alxv7q"]
+ },
+ {
+  "id": "cnn-multicapa",
+  "fecha": "2026-05-25",
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "CNNs III: tensores y convoluciones multicapa", "en": "CNNs III: tensors and multilayer convolutions"},
+  "dibujo": {"es": "c:CNNs III: tensores y|g:Convoluciones|g:multicapa", "en": "c:CNNs III: tensors and|g:Multilayer|g:convolutions"},
+  "tarjeta": {"es": "g:CNNs multicapa|c:tensores y convoluciones~iii.", "en": "g:Multilayer CNNs|c:tensors and convolutions~iii."},
+  "expone": ["Joan Salazar"],
+  "video": "n0DOd_WKne8"
+ },
+ {
+  "id": "gans",
+  "fecha": "2026-05-22",
+  "tipo": "Teórica",
+  "tema": "Redes generativas",
+  "titulo": {"es": "Redes generativas adversariales (GANs)", "en": "Generative adversarial networks (GANs)"},
+  "dibujo": {"es": "c:Redes generativas|g:Adversariales", "en": "c:Generative|g:Adversarial|g:networks"},
+  "tarjeta": {"es": "g:Redes generativas|c:adversariales", "en": "g:Generative|c:adversarial networks"},
+  "expone": ["Manuela Bastidas"]
+ },
+ {
+  "id": "convolucion",
+  "fecha": "2026-05-18",
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "CNNs II: convoluciones y feature maps", "en": "CNNs II: convolutions and feature maps"},
+  "dibujo": {"es": "c:CNNs II: convoluciones|g:y feature maps", "en": "c:CNNs II: convolutions|g:and feature maps"},
+  "tarjeta": {"es": "g:Convoluciones|c:y feature maps~ii.", "en": "g:Convolutions|c:and feature maps~ii."},
+  "descripcion": {
+   "es": "Cómo un kernel se desliza sobre una imagen: el producto punto en una ventana, el mapa de características y los filtros Sobel-X y Sobel-Y aplicados a una foto real.",
+   "en": "How a kernel slides over an image: the dot product in a window, the feature map, and the Sobel-X and Sobel-Y filters applied to a real photo."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "KLDT4l1uAXs",
+  "diapositivas": "https://atarraia.github.io/convolucion/index.html",
+  "vista": "convolucion"
+ },
+ {
+  "id": "deteccion-de-objetos",
+  "fecha": "2026-05-15",
+  "hora": "4:00PM",
+  "lugar": {"es": "Aula 11-203, UNAL, Campus El Volador", "en": "Room 11-203, UNAL, El Volador campus"},
+  "tipo": "Teórico-práctica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "Detección de objetos y segmentación de imágenes", "en": "Object detection and image segmentation"},
+  "dibujo": {"es": "c:Detección de objetos|g:y segmentación|g:de imágenes", "en": "c:Object detection|g:and image|g:segmentation"},
+  "descripcion": {
+   "es": "Detección y segmentación de objetos con redes neuronales: cómo los modelos identifican y comprenden elementos en imágenes y video en tiempo real.",
+   "en": "Object detection and segmentation with neural networks: how models identify and understand elements in images and video in real time."
+  },
+  "expone": ["Santiago Salcedo"],
+  "flyer": ["my9keg"]
+ },
+ {
+  "id": "cnn-motivacion",
+  "fecha": "2026-05-11",
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "CNNs I: motivación", "en": "CNNs I: motivation"},
+  "dibujo": {"es": "c:CNNs I:|g:Motivación", "en": "c:CNNs I:|g:Motivation"},
+  "tarjeta": {"es": "g:CNNs|c:motivación~i.", "en": "g:CNNs|c:motivation~i."},
+  "descripcion": {
+   "es": "Las redes convolucionales motivadas a partir de cinco ideas: representaciones, simetrías, jerarquías, conectividad dispersa y parámetros compartidos.",
+   "en": "Convolutional networks motivated by five ideas: representations, symmetries, hierarchies, sparse connectivity and shared parameters."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "TDckGhgUgr4"
+ },
+ {
+  "id": "interpretabilidad",
+  "fecha": "2026-05-08",
+  "hora": "4:00PM",
+  "lugar": {"es": "Aula 11-203, UNAL, Campus El Volador", "en": "Room 11-203, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "Interpretabilidad", "en": "Interpretability"},
+  "dibujo": {"es": "g:Interpretabilidad", "en": "g:Interpretability"},
+  "descripcion": {
+   "es": "¿Qué es exactamente lo que aprende un modelo una vez ha sido entrenado? Los pesos no dan ningún indicio a simple vista: técnicas para abrir la caja negra y entender qué ha aprendido.",
+   "en": "What exactly has a model learned once it has been trained? Its weights give no clue at first sight: techniques to open the black box and understand what it has learned."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["67pm4t"]
+ },
+ {
+  "id": "autoencoders-convolucionales",
+  "fecha": "2026-05-04",
+  "tipo": "Práctica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "Autoencoders convolucionales", "en": "Convolutional autoencoders"},
+  "dibujo": {"es": "c:Autoencoders|g:Convolucionales", "en": "c:Convolutional|g:Autoencoders"},
+  "tarjeta": {"es": "g:Autoencoders|c:convolucionales", "en": "g:Convolutional|c:autoencoders"},
+  "descripcion": {"es": "Una nueva arquitectura: los autoencoders convolucionales.", "en": "A new architecture: convolutional autoencoders."},
+  "expone": ["Joan Salazar"],
+  "video": "90lh2dZZcc4"
+ },
+ {
+  "id": "fundamentos-convoluciones",
+  "fecha": "2026-05-01",
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "Fundamentos matemáticos de las convoluciones", "en": "Mathematical foundations of convolutions"},
+  "dibujo": {"es": "c:Fundamentos matemáticos|g:de las|g:convoluciones", "en": "c:Mathematical foundations|g:of|g:convolutions"},
+  "tarjeta": {"es": "g:Fundamentos|g:matemáticos|c:de las convoluciones", "en": "g:Mathematical|g:foundations|c:of convolutions"},
+  "descripcion": {"es": "Las convoluciones y las diferentes formas de verlas.", "en": "Convolutions and the different ways of looking at them."},
+  "expone": ["Juan Camilo Chavarriaga"],
+  "video": "kX3QDwvJYaM"
+ },
+ {
+  "id": "gatos",
+  "fecha": "2026-04-27",
+  "tipo": "Práctica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "Clasificar imágenes de gatos con CNNs", "en": "Classifying cat images with CNNs"},
+  "dibujo": {"es": "c:Clasificar imágenes|g:de gatos|g:con CNNs", "en": "c:Classifying|g:cat images|g:with CNNs"},
+  "tarjeta": {"es": "g:Clasificar|g:imágenes|c:de gatos", "en": "g:Classifying|g:cat images|c:with CNNs"},
+  "descripcion": {
+   "es": "Cómo hacer un programa que clasifique imágenes de gatos con una red neuronal convolucional, junto a otros ejemplos.",
+   "en": "How to write a program that classifies cat images with a convolutional neural network, along with other examples."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "bQgWEIZRhLk"
+ },
+ {
+  "id": "cnn-strides",
+  "fecha": "2026-04-24",
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "CNNs: strides, pooling, padding y tensores", "en": "CNNs: strides, pooling, padding and tensors"},
+  "dibujo": {"es": "c:CNNs: strides, pooling,|g:Padding|g:y tensores", "en": "c:CNNs: strides, pooling,|g:Padding|g:and tensors"},
+  "tarjeta": {"es": "g:CNNs: strides,|g:pooling, padding|c:y tensores", "en": "g:CNNs: strides,|g:pooling, padding|c:and tensors"},
+  "expone": ["Joan Salazar"]
+ },
+ {
+  "id": "filtros-convolucionales",
+  "fecha": "2026-04-20",
+  "tipo": "Práctica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "Visualización interactiva de filtros convolucionales", "en": "Interactive visualization of convolutional filters"},
+  "dibujo": {
+   "es": "c:Visualización interactiva de|g:Filtros|g:convolucionales",
+   "en": "c:Interactive visualization of|g:Convolutional|g:filters"
+  },
+  "tarjeta": {
+   "es": "g:Visualización|g:interactiva|c:de filtros convolucionales",
+   "en": "g:Interactive|g:visualization|c:of convolutional filters"
+  },
+  "descripcion": {
+   "es": "Los efectos de aplicar varias operaciones sobre las imágenes, en particular filtros convolucionales y pooling.",
+   "en": "The effects of applying several operations to images, in particular convolutional filters and pooling."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "zAeL-FDhpOo",
+  "playgrounds": ["cf"]
+ },
+ {
+  "id": "cnn-representaciones",
+  "fecha": "2026-04-17",
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "CNNs: representaciones, simetrías y kernels", "en": "CNNs: representations, symmetries and kernels"},
+  "dibujo": {"es": "c:CNNs: representaciones,|g:Simetrías|g:y kernels", "en": "c:CNNs: representations,|g:Symmetries|g:and kernels"},
+  "tarjeta": {"es": "g:CNNs:|g:representaciones,|c:simetrías y kernels", "en": "g:CNNs:|g:representations,|c:symmetries and kernels"},
+  "expone": ["Joan Salazar"]
+ },
+ {
+  "id": "vision",
+  "fecha": "2026-04-10",
+  "hora": "4:00PM",
+  "lugar": {"es": "Aula 11-203, UNAL, Campus El Volador", "en": "Room 11-203, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "A ver yo miro: introducción a la visión", "en": "Let me see: an introduction to vision"},
+  "dibujo": {"es": "c:A ver yo miro:|g:Introducción|g:a la visión", "en": "c:Let me see:|g:An introduction|g:to vision"},
+  "descripcion": {
+   "es": "El mundo se nos mete por los ojos, y llamamos a esta capacidad visión. Cómo hacer que las máquinas puedan mirar el mundo también, y qué es una red neuronal convolucional.",
+   "en": "The world comes in through our eyes, and we call this ability vision. How to make machines able to look at the world too, and what a convolutional neural network is."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["fr84vy", "gh2wek"],
+  "video": "SsEehL4oF6A"
+ },
+ {
+  "id": "optimizacion-descenso",
+  "fecha": "2026-04-06",
+  "tipo": "Teórica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Optimización de descenso del gradiente", "en": "Gradient descent optimization"},
+  "dibujo": {"es": "c:Optimización de|g:Descenso|g:del gradiente", "en": "c:Optimization of|g:Gradient|g:descent"},
+  "tarjeta": {"es": "g:Optimización|c:de descenso del gradiente", "en": "g:Optimization|c:of gradient descent"},
+  "descripcion": {
+   "es": "Técnicas para optimizar el descenso del gradiente: por batches, estocástico, Momentum, AdaGrad, RMSProp y Adam.",
+   "en": "Techniques to optimize gradient descent: batch, stochastic, Momentum, AdaGrad, RMSProp and Adam."
+  },
+  "expone": ["Santiago Salcedo"],
+  "video": "xwDMF0uTp1c"
+ },
+ {
+  "id": "entropia-cruzada",
+  "fecha": "2026-03-27",
+  "tipo": "Teórica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Entropía cruzada", "en": "Cross-entropy"},
+  "dibujo": {"es": "c:Entropía|g:Cruzada", "en": "c:Cross|g:Entropy"},
+  "tarjeta": {"es": "g:Entropía|c:cruzada", "en": "g:Cross|c:entropy"},
+  "expone": ["Juan Camilo Chavarriaga"]
+ },
+ {
+  "id": "cotas-de-lipschitz",
+  "fecha": "2026-03-20",
+  "hora": "4:00PM",
+  "lugar": {"es": "Reunión virtual", "en": "Online meeting"},
+  "tipo": "Charla",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Regularización con cotas de Lipschitz", "en": "Regularization with Lipschitz bounds"},
+  "dibujo": {"es": "c:Regularización con|g:Cotas de|g:Lipschitz", "en": "c:Regularization with|g:Lipschitz|g:bounds"},
+  "descripcion": {
+   "es": "Una técnica de regularización de redes neuronales con cotas de Lipschitz para reducir el sobreajuste. Al final, la relación entre las redes residuales y las ecuaciones diferenciales ordinarias.",
+   "en": "A neural network regularization technique that uses Lipschitz bounds to reduce overfitting. At the end, the relationship between residual networks and ordinary differential equations."
+  },
+  "expone": ["Manuela Viviana Chacón Chamorro"],
+  "flyer": ["s7y9yr", "83hdw2"],
+  "video": "itjtBoaCKcA"
+ },
+ {
+  "id": "practica-regularizacion",
+  "fecha": "2026-03-16",
+  "tipo": "Práctica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Práctica de regularización", "en": "Regularization in practice"},
+  "dibujo": {"es": "c:Práctica de|g:Regularización", "en": "c:Practical|g:Regularization"},
+  "tarjeta": {"es": "g:Práctica|c:de regularización", "en": "g:Practical|c:regularization"},
+  "descripcion": {
+   "es": "Cuatro técnicas de regularización sobre MNIST y CIFAR-10: data augmentation, dropout, regularización L2 y L1, y early stopping. Al final, otro ejemplo con un autoencoder para grafos.",
+   "en": "Four regularization techniques on MNIST and CIFAR-10: data augmentation, dropout, L2 and L1 regularization, and early stopping. At the end, another example with a graph autoencoder."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "qJP_ABIz7yk"
+ },
+ {
+  "id": "regularizacion",
+  "fecha": "2026-03-13",
+  "tipo": "Teórica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Regularización", "en": "Regularization"},
+  "dibujo": {"es": "g:Regularización", "en": "g:Regularization"},
+  "tarjeta": {"es": "g:Regularización", "en": "g:Regularization"},
+  "descripcion": {
+   "es": "El modelo de regresión lineal, la ingeniería de características y la regularización L2.",
+   "en": "The linear regression model, feature engineering and L2 regularization."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "2ltYhOBzcb4"
+ },
+ {
+  "id": "que-es-una-red-neuronal",
+  "fecha": "2026-03-09",
+  "hora": "6:00PM",
+  "lugar": {"es": "Reunión virtual", "en": "Online meeting"},
+  "tipo": "Teórica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "¿Qué es una red neuronal? Formalmente hablando", "en": "What is a neural network? Formally speaking"},
+  "dibujo": {"es": "c:¿Qué es una red neuronal?|g:Formalmente|g:hablando", "en": "c:What is a neural network?|g:Formally|g:speaking"},
+  "descripcion": {
+   "es": "Cómo se formaliza matemáticamente este concepto que ha revolucionado al mundo, construyendo la definición desde cero con álgebra lineal y mucho ingenio.",
+   "en": "How to formalize mathematically this concept that has revolutionized the world, building the definition from scratch with linear algebra and plenty of ingenuity."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["vqzf9i"],
+  "video": "IyluVTwB0O4"
+ },
+ {
+  "id": "backpropagation",
+  "fecha": "2026-03-06",
+  "tipo": "Teórica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Backpropagation", "en": "Backpropagation"},
+  "dibujo": {"es": "g:Backpropagation", "en": "g:Backpropagation"},
+  "tarjeta": {"es": "g:Backpropagation", "en": "g:Backpropagation"},
+  "descripcion": {
+   "es": "El algoritmo de backpropagation a través de una red neuronal sencilla, y la intuición para redes más complejas.",
+   "en": "The backpropagation algorithm through a simple neural network, and the intuition for more complex ones."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "bHTN0q9G18g"
+ },
+ {
+  "id": "autoencoders-pytorch",
+  "fecha": "2026-03-02",
+  "tipo": "Práctica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Autoencoders en PyTorch", "en": "Autoencoders in PyTorch"},
+  "dibujo": {"es": "c:Autoencoders|g:en PyTorch", "en": "c:Autoencoders|g:in PyTorch"},
+  "tarjeta": {"es": "g:Autoencoders|c:en PyTorch", "en": "g:Autoencoders|c:in PyTorch"},
+  "descripcion": {
+   "es": "Entrenamos un autoencoder con los dígitos de MNIST y experimentamos con las neuronas de la capa del medio.",
+   "en": "We train an autoencoder on the MNIST digits and experiment with the neurons in its middle layer."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "44oA7IfHQUs"
+ },
+ {
+  "id": "descenso-del-gradiente",
+  "fecha": "2026-02-27",
+  "tipo": "Teórica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Descenso del gradiente", "en": "Gradient descent"},
+  "dibujo": {"es": "c:Descenso|g:del gradiente", "en": "c:Gradient|g:Descent"},
+  "descripcion": {
+   "es": "¿Cómo entrenar una red neuronal? Medir el éxito con una función de costo, alcanzarlo siguiendo la dirección contraria al gradiente y ver qué dificultades aparecen en el camino.",
+   "en": "How do you train a neural network? Measure success with a cost function, reach it by moving against the gradient, and see what difficulties come up along the way."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["urafry", "93ct0j", "rwizub", "cc271c", "ktvdor", "aiqyrr", "dbt8h0", "dbgssc", "5yqo0g", "h1g44c"],
+  "video": "2yHKPqzx9Ys"
+ },
+ {
+  "id": "python-medellin-1",
+  "fecha": "2026-02-24",
+  "tipo": "Evento",
+  "tema": "Eventos",
+  "titulo": {"es": "Python Medellín", "en": "Python Medellín"},
+  "dibujo": {"es": "c:Python|g:Medellín", "en": "c:Python|g:Medellín"},
+  "tarjeta": {"es": "g:Python|c:Medellín", "en": "g:Python|c:Medellín"},
+  "expone": ["Juan Pablo Robledo Mesa", "Hernán Darío Vanegas Madrigal"]
+ },
+ {
+  "id": "visualizacion-redes",
+  "fecha": "2026-02-23",
+  "tipo": "Práctica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Visualización interactiva de redes neuronales", "en": "Interactive visualization of neural networks"},
+  "dibujo": {"es": "c:Visualización interactiva|g:de redes|g:neuronales", "en": "c:Interactive visualization|g:of neural|g:networks"},
+  "tarjeta": {"es": "g:Visualización|g:interactiva|c:de redes neuronales", "en": "g:Interactive|g:visualization|c:of neural networks"},
+  "descripcion": {
+   "es": "Un ejemplo teórico de una red neuronal que computa la función XOR y un playground para ver la superficie que determina una red. Al final, la red se entrena sobre una imagen.",
+   "en": "A theoretical example of a neural network that computes the XOR function, and a playground to see the surface a network defines. At the end, the network is trained on an image."
+  },
+  "expone": ["Joan Salazar"],
+  "video": "cg9TaveslzA",
+  "playgrounds": ["ff"]
+ },
+ {
+  "id": "definicion-feedforward",
+  "fecha": "2026-02-20",
+  "tipo": "Teórica",
+  "tema": "Redes feedforward",
+  "titulo": {"es": "Definición de redes neuronales feedforward", "en": "Definition of feedforward neural networks"},
+  "dibujo": {"es": "c:Definición de redes neuronales|g:Feedforward", "en": "c:Definition of neural networks|g:Feedforward"},
+  "tarjeta": {"es": "g:Definición de|g:redes neuronales|c:feedforward", "en": "g:Defining|g:neural networks|c:feedforward"},
+  "expone": ["Joan Salazar"]
+ },
+ {
+  "id": "modelos-pre-entrenados",
+  "fecha": "2026-02-16",
+  "tipo": "Práctica",
+  "tema": "Introducción",
+  "titulo": {"es": "Modelos pre-entrenados", "en": "Pretrained models"},
+  "dibujo": {"es": "c:Modelos|g:Pre-entrenados", "en": "c:Pretrained|g:Models"},
+  "tarjeta": {"es": "g:Modelos|c:pre-entrenados", "en": "g:Pretrained|c:models"},
+  "expone": ["Joan Salazar"],
+  "video": "t3XvifG8iSE"
+ },
+ {
+  "id": "welcome-to-the-machine",
+  "fecha": "2026-02-13",
+  "hora": "4:00PM",
+  "lugar": {"es": "Aula 11-203, UNAL, Campus El Volador", "en": "Room 11-203, UNAL, El Volador campus"},
+  "tipo": "Teórica",
+  "tema": "Introducción",
+  "titulo": {"es": "Welcome to the Machine: presentación del semillero", "en": "Welcome to the Machine: introducing the group"},
+  "dibujo": {"es": "c:Welcome to the Machine:|g:Presentación|g:del semillero", "en": "c:Welcome to the Machine:|g:Introducing|g:the group"},
+  "descripcion": {
+   "es": "Qué es AtarraIA: el cambio de paradigma de las redes neuronales, sus aplicaciones, nuestras sesiones y eventos.",
+   "en": "What AtarraIA is: the paradigm shift of neural networks, their applications, our sessions and events."
+  },
+  "expone": ["Joan Salazar"],
+  "flyer": ["f1te2o"],
+  "diapositivas": "https://atarraia.github.io/intro-semillero/index.html",
+  "vista": "intro-semillero"
+ }
+]
