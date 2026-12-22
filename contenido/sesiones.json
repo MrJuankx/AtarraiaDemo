@@ -102,7 +102,7 @@
   "flyer": ["ze2rtv"],
   "diapositivas": "https://atarraia.github.io/redes-neuronales/index.html",
   "vista": "redes-neuronales",
-  "playgrounds": ["fv"]
+  "playgrounds": ["fv", "rostros", "numero"]
  },
  {
   "id": "embeddings",
@@ -156,7 +156,8 @@
   "flyer": ["4ppd4g"],
   "video": "dACnRl-ewws",
   "diapositivas": "https://atarraia.github.io/lenguaje/ngramas.html",
-  "vista": "ngramas"
+  "vista": "ngramas",
+  "playgrounds": ["texto"]
  },
  {
   "id": "informacion-entropia-lenguaje",

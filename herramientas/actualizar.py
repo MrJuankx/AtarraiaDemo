@@ -234,6 +234,13 @@ def revisa_sesiones(lista, temas, playgrounds, medios, T):
     return salida
 
 
+def version_de(carpeta):
+    """Versión de un playground propio: cambia si cambia cualquiera de sus archivos."""
+    partes = [f'{p.relative_to(RAIZ).as_posix()} {huella(p)}' for p in sorted((RAIZ / carpeta).rglob('*'))
+              if p.is_file() and p.name != 'index.html']
+    return hashlib.md5('\n'.join(partes).encode()).hexdigest()[:8]
+
+
 def revisa_playgrounds(lista, medios, T):
     r = []
     for o in lista:
@@ -244,7 +251,15 @@ def revisa_playgrounds(lista, medios, T):
         if k not in medios['playground']:
             errores.append(f'{donde}: no está img/playground-{k}.jpg. Créala con: '
                            f'python3 herramientas/actualizar.py playground {k} <video o imagen>')
-        r.append([k, bilingue(o, 'nombre', donde, T), parrafo(o, 'descripcion', donde, T), enlace_de(o.get('url'), donde, 'url')])
+        url = o.get('url', '')
+        # los playgrounds propios están en este repositorio: "playgrounds/<clave>/"
+        propio = url == f'playgrounds/{k}/' and (RAIZ / url / 'juego.js').exists() and (RAIZ / url / 'index.html').exists()
+        if not propio:
+            url = enlace_de(url, donde, 'url')
+            if o.get('hogar'):
+                errores.append(f'{donde}: «hogar» es solo para los playgrounds de este repositorio, con su carpeta playgrounds/{k}/.')
+        r.append([k, bilingue(o, 'nombre', donde, T), parrafo(o, 'descripcion', donde, T), url] +
+                 ([bool(o.get('hogar')), version_de(url)] if propio else []))
     return r
 
 
@@ -333,7 +348,7 @@ window.TITULOS={js({s['id']: s['tarjeta'] for s in sesiones if s['tarjeta']}, Tr
 window.TITULOS_SESION={js({s['id']: s['dibujo'] for s in sesiones}, True)};
 // Lo que se ve en «Próxima sesión» cuando no hay ninguna programada
 window.RECESO={js(receso)};
-// Playgrounds: clave (imagen y video), nombre, descripción y enlace
+// Playgrounds: clave (imagen y video), nombre, descripción y enlace; los propios, además, si van en Hogar y su versión
 window.JUEGOS={js(juegos, True)};
 // Cronograma. Filas: número, tema, fecha, tipo, expositor y sesión que enlaza
 window.CALENDARIO={js(cronograma)};
@@ -354,6 +369,11 @@ def escribe(nuevos):
     html = re.sub(r'((?:css|js)/[\w.]+\.(?:css|js))(\?v=\w+)?"', lambda m: f'{m[1]}?v={huella(RAIZ / m[1])}"', texto_de(indice))
     with open(indice, 'w', encoding='utf-8', newline='\n') as f:
         f.write(html)
+    for pagina in (RAIZ / 'playgrounds').glob('*/index.html'):
+        v = version_de(pagina.parent.relative_to(RAIZ))
+        html = re.sub(r'src="juego\.js(\?v=\w+)?"', f'src="juego.js?v={v}"', texto_de(pagina))
+        with open(pagina, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(html)
 
 
 def termina(s):

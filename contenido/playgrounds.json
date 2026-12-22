@@ -25,5 +25,35 @@
    "en": "Browse the InceptionV1 atlas: which image activates each channel of the network and which ImageNet photos activate it most."
   },
   "url": "https://atarraia.github.io/feature-visualization-playground/"
+ },
+ {
+  "clave": "texto",
+  "nombre": {"es": "Generando texto desde un libro", "en": "Generating text from a book"},
+  "descripcion": {
+   "es": "Un modelo de N-gramas lee Don Quijote o La Regenta y escribe texto nuevo, palabra por palabra. Cambia cuánto recuerda y mira qué opciones tuvo en cada paso.",
+   "en": "An N-gram model reads Don Quijote or La Regenta and writes new text, word by word. Change how much it remembers and see what options it had at each step."
+  },
+  "url": "playgrounds/texto/",
+  "hogar": true
+ },
+ {
+  "clave": "rostros",
+  "nombre": {"es": "Explorando el espacio de rostros", "en": "Exploring the space of faces"},
+  "descripcion": {
+   "es": "Un mapa de 10 000 fotos acomodadas según lo que una red neuronal vio en ellas. Acércate y descubre en qué se fijó.",
+   "en": "A map of 10,000 photos arranged by what a neural network saw in them. Zoom in and find out what it paid attention to."
+  },
+  "url": "playgrounds/rostros/",
+  "hogar": true
+ },
+ {
+  "clave": "numero",
+  "nombre": {"es": "¿Qué número es este?", "en": "What digit is this?"},
+  "descripcion": {
+   "es": "Dibuja un número y mira, en vivo, cómo una red neuronal lo reconoce capa por capa.",
+   "en": "Draw a digit and watch, live, how a neural network recognizes it layer by layer."
+  },
+  "url": "playgrounds/numero/",
+  "hogar": true
  }
 ]

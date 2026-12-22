@@ -36,8 +36,11 @@ function inicio(){return `
 <article class="lamina"><div class="lienzo l3"><div class="dentro"><h2>De todos, para todos</h2><div class="izq"><p class="t">Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.</p><p class="t">Si aún no conoces de redes neuronales, este es el lugar para aprender.</p><p class="t">Si ya sabes al respecto, aquí puedes poner tus conocimientos a correr.</p></div><div class="der"><h3>Requisitos mínimos:</h3><p class="t">Ganas de aprender.</p><h3>Requisitos recomendados:</h3><p class="t">Álgebra lineal y cálculo diferencial.</p></div></div></div></article>
 <article class="lamina"><div class="lienzo l4"><div class="foto"><span>foto</span></div><h2>Quienes lo hacen posible</h2></div></article>
 </div><div class="paso" role="group" aria-label="Láminas">${['¿Quiénes somos?','¿Qué hacemos?','De todos, para todos','Quienes lo hacen posible'].map((x,i)=>`<button type="button" data-lam="${i}" aria-label="${x}"></button>`).join('')}</div></div></section>
+<div class="abajo"><i class="cielo" aria-hidden="true"></i><div class="cerca">${bloqueProxima()}</div>${cositas()}</div>
 <section class="invita" id="inscripcion"><h2 aria-label="Y tú... ¿qué harás en la era de las máquinas que hablan?"><span class="e" aria-hidden="true">Y tú...</span><span class="e" aria-hidden="true">¿qué harás en la era de las</span>${(ingles?innerWidth>700?['Machines that talk?']:['Machines','that talk?']:innerWidth>700?['Máquinas que hablan?']:['Máquinas','que hablan?']).map(x=>`<span class="capas" aria-hidden="true"><span class="tt" data-max="900"><i class="g">${x.split(' ').map(q=>`<span class="par">${may(q)}<b>${q.toLowerCase()}</b></span>`).join(' ')}</i></span></span>`).join('')}</h2>
 <p class="t">Yo haré lo posible por entenderlas. Por eso me <span class="junto">uno a <span class="placa" role="img" aria-label="AtarraIA">${window.LOGOS.marca}</span></span></p><div class="barca" aria-hidden="true">${negro(L.pescador)}</div><div class="redes">${[['Canal de YouTube',...red('YouTube')],['Instagram',...red('Instagram')],['Grupo de WhatsApp','https://chat.whatsapp.com/Dd8RnPsMGdg22x3H3s6vIa',WHATSAPP]].map(([x,u,d])=>`<a class="boton tinta" href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${x}</a>`).join('')}</div></section></div>`}
+// miniespacio de la portada: a la izquierda los nombres, a la derecha el playground elegido y debajo su explicación
+function cositas(){const J=window.JUEGOS.filter(j=>j[4]);return J.length?`<section class="cositas" id="cositas"><h2>Algunas cositas que<br>hemos hecho</h2><div class="elige" role="group" aria-label="Playgrounds">${J.map(j=>`<button type="button" data-juego="${j[0]}" aria-pressed="false"><span>${j[1]}</span></button>`).join('')}</div><div class="mesa"></div><div class="cuentan">${J.map(j=>`<div data-cuenta="${j[0]}"></div>`).join('')}</div></section>`:''}
 const corta=f=>fecha(f).replace(/^\S+ /,'').replace(' de ',' ');
 // textos de contenido/ con «|» donde cambian de renglón, y palabras con guion que no se parten
 const br=x=>tr(x).replace(/\|/g,' <br>'),junta=x=>x.replace(/[^\s<>]+-[^\s<>]+/g,'<span style="white-space:nowrap">$&</span>');
@@ -72,7 +75,9 @@ function participar(){return `<main class="papel espacio proy">${polvo}
 const JUEGOS=window.JUEGOS;
 // muestra de unas diapositivas o de un playground: el video, si lo hay, o solo la imagen
 const muestra=(img,vid)=>window.VIDEOS[vid]?`<video muted loop playsinline preload="none" poster="${I[img]}" src="${window.VIDEOS[vid]}"></video>`:I[img]?`<img src="${I[img]}" alt="" loading="lazy" decoding="async">`:'';
-const juego=([k,,,u])=>`<a class="pres" href="${u}" target="_blank" rel="noopener">${muestra('j-'+k,'j-'+k)}<span class="boton">Abrir el playground</span></a>`;
+// los playgrounds propios viven en playgrounds/<clave>/: se abren en su página y, los que llevan "hogar", también corren dentro de la portada
+const CASA=window.CASA||'',propio=u=>!/^https?:/.test(u),abreJuego=u=>propio(u)?CASA+u+(ingles?'?lang=en':''):u;
+const juego=([k,,,u])=>`<a class="pres" href="${abreJuego(u)}" target="_blank" rel="noopener">${muestra('j-'+k,'j-'+k)}<span class="boton">Abrir el playground</span></a>`;
 function playgrounds(){return `<div class="papel espacio ses pg">${polvo}
 <main style="padding:clamp(34px,4vw,60px) 0 0"><header class="enc"><h1 aria-label="Playgrounds">${window.TITULO_JUEGOS}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div><p class="intro">A lo largo de la creación de las sesiones también son desarrolladas experiencias que ayudan a entender de manera didáctica los conceptos vistos, o se crean maneras de interactuar con los resultados de los productos creados. Aquí podrás encontrar distintos patios de juego que han resultado de estos esfuerzos.</p></header>
 <div class="catalogo">${JUEGOS.map(j=>`<section>${juego(j)}<h2>${j[1]}</h2><p>${j[2]}</p></section>`).join('')}</div></main></div>`}
@@ -162,7 +167,7 @@ function renglones(p){if(!p.matches('.grande>p,.prox .texto')||p.querySelector('
  setTimeout(()=>{p.innerHTML=html;p.classList.remove('partido')},2000+L.length*75)}
 const ojo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ojo.unobserve(e.target);if(e.target.matches('.tt')){for(const i of e.target.children)i.classList.add('ve');setTimeout(()=>{for(const i of e.target.children)i.classList.add('ya')},2600)}else{renglones(e.target);e.target.classList.add('ve')}}}),{rootMargin:'99999px 0px -7% 0px'});
 function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
- document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.equipo li,.proy .accion,.catalogo section,.contacto>.grande,.invita .barca,.datos li,.enc .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.prox>a,.hueco,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
+ document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.equipo li,.proy .accion,.catalogo section,.contacto>.grande,.invita .barca,.datos li,.enc .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.prox>a,.hueco,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.cositas>*,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
@@ -301,6 +306,16 @@ app.addEventListener('pointerdown',e=>{const G=libre(e);if(!G||e.button)return;g
 addEventListener('pointermove',e=>{const G=window.GRAFO;if(g&&e.pointerId==g.id){const dx=e.clientX-g.x,dy=e.clientY-g.y;G.gira(dx,g.dedo?0:dy,e.timeStamp-g.t);g.x=e.clientX;g.y=e.clientY;g.t=e.timeStamp;g.n+=Math.abs(dx)+Math.abs(dy);return}
  if(e.pointerType!='mouse'||vista!='inicio'||!solo)return;ult=e;if(!cola)cola=requestAnimationFrame(()=>{cola=0;const G=window.GRAFO;if(!G||!G.listo||g)return;const f=solo&&libre(ult)&&!ult.target.closest('.titulo,.lema,.pescador');f?G.mira(ult.pageX,ult.pageY,16):G.mira(null)})},{passive:true});
 for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{if(!g||e.pointerId!=g.id)return;const G=window.GRAFO,q=g;g=null;G.suelta(e.timeStamp-q.t>90);$('.portada')?.classList.remove('girando');if(n=='pointerup'&&q.n<8&&q.dedo&&solo)G.mira(e.pageX,e.pageY,34)})}
+/* Playgrounds de la portada: cada uno se carga cuando este espacio está por verse y solo corre mientras está a la vista */
+let mesa=null;const juegosJs=new Map(),traeJuego=j=>juegosJs.get(j[0])||juegosJs.set(j[0],new Promise((si,no)=>{const e=document.createElement('script');e.src=(window.JUEGOS_DE||'')+j[3]+'juego.js?v='+j[5];e.onload=()=>si(window.PLAYGROUNDS[j[0]]);e.onerror=()=>{juegosJs.delete(j[0]);no()};document.head.append(e)})).get(j[0]);
+function pon(k){const M=mesa;if(!M||M.k==k)return;M.k=k;M.caja.querySelectorAll('[data-juego]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.juego==k));M.caja.querySelectorAll('[data-cuenta]').forEach(e=>e.classList.toggle('si',e.dataset.cuenta==k));
+ const viejo=M.vivo,base=$('.mesa',M.caja),hoja=document.createElement('div');M.vivo=null;hoja.className='puesto';base.append(hoja);if(viejo){viejo.hoja.classList.remove('si');viejo.api?.mira(false);setTimeout(()=>{viejo.api?.quita();viejo.hoja.remove()},380)}
+ const yo=M.vivo={hoja,api:null};traeJuego(M.J.find(j=>j[0]==k)).then(p=>{if(M.vivo!=yo)return;yo.api=p.monta(hoja,{ingles});yo.api.mira(M.ve&&!document.hidden)},()=>{if(M.vivo==yo)hoja.innerHTML=`<p>${tr('No se pudo cargar. Revisa tu conexión y vuelve a intentarlo.')}</p>`});hoja.offsetWidth;hoja.classList.add('si')}
+function montaCositas(){if(mesa){mesa.ojos.forEach(o=>o.disconnect());mesa.vivo?.api?.quita();mesa=null}const caja=$('.cositas');if(!caja)return;const M=mesa={caja,J:window.JUEGOS.filter(j=>j[4]),ve:false,ojos:[]};
+ // antes de que se vea, trae los tres programas (son livianos: los datos los pide cada uno al abrirse) y escribe las explicaciones
+ const cerca=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;cerca.disconnect();M.J.forEach(j=>traeJuego(j).then(p=>{const d=$(`[data-cuenta="${j[0]}"]`,caja);d.innerHTML=p.explica[ingles?'en':'es'].map(x=>`<p>${x}</p>`).join('')+`<p class="mono"><a href="${abreJuego(j[3])}" target="_blank" rel="noopener">${tr('Abrir en grande')}</a></p>`},()=>{}));pon(M.J[0][0])},{rootMargin:'900px 0px'});
+ const vista=new IntersectionObserver(([e])=>{M.ve=e.isIntersecting;M.vivo?.api?.mira(M.ve&&!document.hidden)},{threshold:.15});cerca.observe(caja);vista.observe($('.mesa',caja));M.ojos=[cerca,vista]}
+document.addEventListener('visibilitychange',()=>mesa?.vivo?.api?.mira(mesa.ve&&!document.hidden));
 /* Grabación y presentación en movimiento, solo mientras están a la vista.
    La grabación es el reproductor de YouTube sin sonido: se deja ver cuando ya corre y repite un tramo del medio; si no arranca, queda la miniatura. */
 const LIGERO=(navigator.deviceMemory||8)<=2||navigator.connection?.saveData;   // equipos con muy poca memoria: solo la miniatura
@@ -333,13 +348,13 @@ function monta(h,a,b,v,atras){cierraNota();const cambia=v!=vista,dl=$('dialog');
  if(cambia){const s=D.find(x=>x.id==b);if(s&&semestres().includes(semestre(s)))sem=semestre(s);app.innerHTML=P(a=='sesion'?detalle(b):ESPACIOS[v]());if(a!='sesion'&&v!='inicio')app.firstElementChild.insertAdjacentHTML('beforeend',P(pie()));vista=v;app.querySelectorAll('svg:has(.guia)').forEach(x=>{x.classList.add('con-trazo');TRAZO.lee(x)});ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);tantea();mide();if(t===null){t=meta();pinta()}app.querySelectorAll('.enc h1>svg').forEach(x=>{suben(x);TRAZO.dibuja(x)});document.title=(x=>x?tr(x)+' · ':'')(s?s.titulo:{sesiones:'Sesiones',cronograma:'Cronograma',participar:'¿Cómo participar?',playgrounds:'Playgrounds'}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre:''))+'AtarraIA'}
  const e=v=='inicio'&&a!='inicio'&&document.getElementById(a);
  if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
- if(cambia){revela(atras);montaCarrusel();cintas();if(v=='inicio')montaPortada();else if(window.GRAFO&&GRAFO.listo)GRAFO.mira(null)}mueve();tacha();H.querySelectorAll('.hoja a,.sub a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
-const afiche=id=>vista=='sesiones'?$(`.tarjeta[data-id="${id}"] .marco,.prox>a[data-id="${id}"]`):$('.ficha .afiche');
+ if(cambia){revela(atras);montaCarrusel();cintas();montaCositas();if(v=='inicio')montaPortada();else if(window.GRAFO&&GRAFO.listo)GRAFO.mira(null)}mueve();tacha();H.querySelectorAll('.hoja a,.sub a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
+const afiche=id=>vista=='sesiones'||vista=='inicio'?$(`.tarjeta[data-id="${id}"] .marco,.prox>a[data-id="${id}"]`):$('.ficha .afiche');
 function ir(h,atras){h=(h||'').replace(/^#/,'').replace(/^programacion$/,'cronograma')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
  if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
  sitio[de]=scrollY;
  // entre la cuadrícula y una sesión, el afiche viaja de un sitio al otro
- const id=de=='sesiones'&&b||v=='sesiones'&&de.startsWith('sesion-')&&de.slice(7),uno=id&&afiche(id);if(uno)uno.style.viewTransitionName='afiche';
+ const lista=x=>x=='sesiones'||x=='inicio',id=lista(de)&&b||lista(v)&&de.startsWith('sesion-')&&de.slice(7),uno=id&&afiche(id);if(uno)uno.style.viewTransitionName='afiche';
  let dos;const vt=document.startViewTransition(async()=>{monta(h,a,b,v,atras);const im=$('#af');if(im){await Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,400))]);ajusta()}dos=uno&&afiche(id);if(dos){dos.closest('.rv')?.classList.add('ve','ya');dos.style.viewTransitionName='afiche'}});
  vt.finished.finally(()=>{if(dos)dos.style.viewTransitionName=''});vt.ready.catch(()=>{})}
 let clic=false;
@@ -351,10 +366,11 @@ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target
  else if(e.target.closest('#que-es'))nota?cierraNota():abreNota(e.target.closest('#que-es'))
  else if(e.target.closest('#ver-grafo')){modo=(modo+1)%3;recuerda('atarraia-grafo',modo);aplicaPortada()}
  else if(lm)va(+lm.dataset.lam)
+ else if(e.target.closest('[data-juego]'))pon(e.target.closest('[data-juego]').dataset.juego)
  else if(z){dl.innerHTML=P(`<img src="${$('#af').src}" alt="Afiche ampliado">`);dl.showModal();lenis&&lenis.stop()}else if(e.target.closest('dialog'))dl.close()});$('dialog').addEventListener('close',()=>lenis&&lenis.start());
 history.scrollRestoration='manual';addEventListener('hashchange',()=>{const atras=!clic;clic=false;ir(location.hash,atras)});ir(location.hash);
 // el foco solo se señala (con color, sin recuadro) cuando se navega con la tecla Tab
 addEventListener('keydown',e=>{if(e.key=='Tab')document.documentElement.classList.add('tab')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('tab'));
 // seguro contra bloqueos: si se gira la rueda y la página no se mueve pudiendo hacerlo, se libera el scroll y se avanza
 let vigia=0;addEventListener('wheel',e=>{if(e.ctrlKey||vigia||!e.deltaY||$('dialog').open)return;const y=scrollY,s=Math.sign(e.deltaY),q=carrete();if(q&&y>q.ini-innerHeight&&y<q.fin+innerHeight)return;
- vigia=setTimeout(()=>{vigia=0;const m=document.documentElement.scrollHeight-innerHeight;if(scrollY!=y||(s>0?m-y<2:y<2)||$('dialog').open)return;lenis.stop();lenis.start();lenis.resize();lenis.scrollTo(Math.max(0,Math.min(m,y+s*120)),{lerp:LERP,force:true,programmatic:false})},350)},{passive:true,capture:true});
+ vigia=setTimeout(()=>{vigia=0;if(e.defaultPrevented)return;const m=document.documentElement.scrollHeight-innerHeight;if(scrollY!=y||(s>0?m-y<2:y<2)||$('dialog').open)return;lenis.stop();lenis.start();lenis.resize();lenis.scrollTo(Math.max(0,Math.min(m,y+s*120)),{lerp:LERP,force:true,programmatic:false})},350)},{passive:true,capture:true});

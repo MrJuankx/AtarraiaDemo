@@ -18,6 +18,7 @@ Lo que la página hace por su cuenta:
 - «Próxima sesión» muestra la más cercana que no haya pasado. Si hay varias programadas, las demás esperan su turno.
 - Si no hay ninguna programada, a mitad de semestre muestra la fecha que sigue en el cronograma con un «Muy pronto»; entre un semestre y otro, el aviso «Volveremos». Los dos textos están en `contenido/receso.json`.
 - Los botones de semestre (2026-1, 2026-2…) aparecen cuando hay sesiones de ese semestre. Enero a julio es `-1`; agosto a diciembre, `-2`.
+- **«Próxima sesión» sale en Hogar y en Sesiones, y es el mismo bloque**: se cambia una vez, en `contenido/`, y cambia en los dos lados.
 - La fila del cronograma se enlaza sola con la sesión de su misma fecha.
 
 ## Qué hay que tener a mano
@@ -144,6 +145,8 @@ Luego agrégalo al final de `contenido/playgrounds.json`:
 
 Y nómbralo en la sesión: `"playgrounds": ["memoria"]`. Así sale en la pestaña Playgrounds y también dentro de la sesión.
 
+Tres playgrounds viven en este mismo repositorio, cada uno en su carpeta: `playgrounds/texto/`, `playgrounds/rostros/` y `playgrounds/numero/`. Cada carpeta funciona sola (`index.html` es su página y `juego.js` el programa, con sus textos en español e inglés). En `contenido/playgrounds.json` su `url` es `"playgrounds/<clave>/"`, y los que llevan `"hogar": true` también se pueden usar dentro de Hogar, en «Algunas cositas que hemos hecho», en el orden de la lista. Ese espacio está pensado para tres.
+
 ## Los campos de una sesión
 
 Los textos van siempre en los dos idiomas: `{"es": "…", "en": "…"}`. Lo que no exista se omite; no se deja vacío.
@@ -255,7 +258,7 @@ La página tarda uno o dos minutos en cambiar. Ábrela, confirma que la sesión 
 ## Lo que no se toca
 
 - `js/datos.js` y la parte final de `js/ingles.js`: los escribe la herramienta y se pierde lo que cambies ahí.
-- `css/`, `js/pagina.js`, `js/dibujos.js`, `js/grafo.js`, `fuentes/`: son el diseño. Agregar una sesión nunca necesita cambiarlos. Si sientes que sí, casi seguro el dato se puede escribir de otra forma; vuelve a leer esta guía o pregunta.
+- `css/`, `js/pagina.js`, `js/dibujos.js`, `js/grafo.js`, `fuentes/`, `playgrounds/`: son el diseño. Agregar una sesión nunca necesita cambiarlos. Si sientes que sí, casi seguro el dato se puede escribir de otra forma; vuelve a leer esta guía o pregunta.
 - Los tamaños de letra, colores y espacios son los mismos en toda la página a propósito. No agregues estilos para una sola sesión.
 - Imágenes y videos entran solo con la herramienta, nunca copiados a mano: ella les da el nombre, el tamaño y el peso correctos.
 
