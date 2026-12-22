@@ -285,3 +285,7 @@ article .lona .tt{color:var(--crema);margin:0}article .tt .c{font-size:.5em;line
 .video .quieta,.video iframe{opacity:0;transition:opacity .9s ease}.video .ve{opacity:1}.video iframe{pointer-events:none;height:128%;top:-14%}.video>a{position:absolute;inset:0}.video .boton,.pres .boton{position:absolute;left:0;bottom:0;margin:0}
 @media (max-width:900px){.medios{grid-template-columns:minmax(0,1fr);gap:48px}.medios h2{font-size:16.5px;letter-spacing:.3em;margin-right:-.3em}}
 .barra::before{pointer-events:none}.volver{position:relative;z-index:7}
+/* rótulos y botones en JetBrains Mono, en lugar de la ancha espaciada; los títulos de sesión se encienden en el amarillo claro */
+.rot{font:300 clamp(13px,.98vw,17px)/1.6 "JetBrains Mono",monospace;font-stretch:100%;letter-spacing:-.01em;text-transform:none}
+.boton{font:700 14px/1.4 "JetBrains Mono",monospace;font-stretch:100%;letter-spacing:-.01em;text-transform:none}
+.vecinas{align-items:start}.vecinas a{grid-row:1;margin-top:0;transform:none}.vecinas a:hover b,.tarjeta:hover h3.sob,.lista a:hover b{color:var(--crema)}.lista a:hover{color:inherit}
