@@ -69,9 +69,9 @@ function mide(){enlaces.forEach(a=>a.style.transform='');const m=$('.marca',H).g
  const r=enlaces.map(a=>a.getBoundingClientRect()),sep=Math.min(40,W*.028);let x=(W-r.reduce((s,q)=>s+q.width,sep*3))/2;const dx=r.map(q=>{const d=ancha?x-q.left:0;x+=q.width+sep;return d})
  cajas={m:{x:m.left,y:m.top,k:m.width/142.1},g:g?{x:q.left,y:q.top+scrollY,k:q.width/204.24}:cajas&&cajas.g||{x:W*.27,y:innerHeight*.25,k:W*.46/204.24},dx,dy:ancha?Math.min(48,innerHeight*.045):0}}
 // tachón de marcador sobre la sección activa; cada enlace rota entre los suyos y cada vez se vuelve a trazar
-const TACHO={acerca:[5,0,9],sesiones:[7,4],programacion:[1,2],proyectos:[8,6,3]},vez={};let activa=null;
+const TACHO={inicio:[5,0,9],sesiones:[7,4],programacion:[1,2],proyectos:[8,6,3]},vez={};let activa=null;
 enlaces.map(rotulo).forEach(a=>a.innerHTML=`<span>${a.textContent}</span>`);
-function tacha(){let q=vista=='inicio'?'':vista.replace(/^sesion-.*/,'sesiones').replace(/^(proyecto-.*|participar)$/,'proyectos');if(!q){const e=document.getElementById('acerca');if(e&&e.getBoundingClientRect().top<innerHeight*.42)q='acerca'}
+function tacha(){let q=vista=='inicio'?'':vista.replace(/^sesion-.*/,'sesiones').replace(/^(proyecto-.*|participar)$/,'proyectos');if(!q){const e=document.getElementById('acerca');if(e&&e.getBoundingClientRect().top<innerHeight*.42)q='inicio'}
  if(q===activa)return;activa=q;enlaces.map(rotulo).forEach(a=>{const id=a.dataset.id||a.hash.slice(1),si=id==q,v=$('svg',a);if(si){a.setAttribute('aria-current',vista=='inicio'?'true':'page');const L=TACHO[id],k=vez[id]=(vez[id]??-1)+1,z=window.TACHONES[L[k%L.length]];if(v)v.remove();
   a.insertAdjacentHTML('beforeend',`<svg class="tachon" viewBox="${z.vb.join(' ')}" preserveAspectRatio="none" aria-hidden="true" style="height:${Math.min(2.5,1.3+z.vb[3]/z.vb[2]*2).toFixed(2)}em"><mask id="tm-${id}-${k}" maskUnits="userSpaceOnUse" x="${z.vb[0]-60}" y="${z.vb[1]-60}" width="${z.vb[2]+120}" height="${z.vb[3]+120}"><path class="guia g0" pathLength="1" d="${z.g}" style="stroke-width:${z.a}"/></mask><path mask="url(#tm-${id}-${k})" d="${z.d}"/></svg>`)}
   else{a.removeAttribute('aria-current');if(v){v.classList.add('sale');setTimeout(()=>v.remove(),260)}}})}
@@ -100,7 +100,7 @@ function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
-const LERP=.07,lenis=new Lenis({respectReducedMotion:false,virtualScroll:e=>engancha(e),lerp:LERP,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
+const LERP=.07,lenis=new Lenis({respectReducedMotion:false,naiveDimensions:true,virtualScroll:e=>engancha(e),lerp:LERP,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
 // si la columna del título cambia de ancho (por ejemplo, al cargar el afiche), el título se vuelve a medir
 let anl=0;const cajon=new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w!=anl){anl=w;ajusta()}});
 // lista de Proyectos: se abre al pasar el cursor, al tocar o con el teclado
@@ -193,7 +193,9 @@ addEventListener('message',m=>{if(m.origin!='https://www.youtube.com')return;con
  if(y.ini!=null&&i.currentTime!=null){const t=i.currentTime;if(y.estado==1&&t>=y.ini+.5&&t<y.ini+TRAMO&&!y.listo){y.listo=true;setTimeout(()=>y.f.classList.add('ve'),2600)}
   if(t>y.ini+TRAMO||y.estado===0){orden(y,'seekTo',y.ini,true);if(y.estado===0)orden(y,'playVideo')}}});
 const sitio={};
-function monta(h,a,b,v,atras){const cambia=v!=vista;
+function monta(h,a,b,v,atras){const cambia=v!=vista,dl=$('dialog');
+ // al cambiar de página se cierra el afiche ampliado y el scroll queda siempre libre
+ if(dl.open)dl.close();lenis.start();
  if(cambia){const s=D.find(x=>x.id==b);if(s)sem=semestre(s);app.innerHTML=a=='sesion'?detalle(b):ESPACIOS[v]();vista=v;ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);mide();if(t===null){t=meta();pinta()}document.title=(s?s.titulo+' · ':{sesiones:'Sesiones · ',programacion:'Programación · ',participar:'¿Cómo participar? · '}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre+' · ':''))+'AtarraIA'}
  const e=v=='inicio'&&a!='inicio'&&document.getElementById(a);
  if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
@@ -216,3 +218,6 @@ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target
 history.scrollRestoration='manual';addEventListener('hashchange',()=>{const atras=!clic;clic=false;ir(location.hash,atras)});ir(location.hash);
 // el foco solo se señala (con color, sin recuadro) cuando se navega con la tecla Tab
 addEventListener('keydown',e=>{if(e.key=='Tab')document.documentElement.classList.add('tab')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('tab'));
+// seguro contra bloqueos: si se gira la rueda y la página no se mueve pudiendo hacerlo, se libera el scroll y se avanza
+let vigia=0;addEventListener('wheel',e=>{if(e.ctrlKey||vigia||!e.deltaY||$('dialog').open)return;const y=scrollY,s=Math.sign(e.deltaY),q=carrete();if(q&&y>q.ini-innerHeight&&y<q.fin+innerHeight)return;
+ vigia=setTimeout(()=>{vigia=0;const m=document.documentElement.scrollHeight-innerHeight;if(scrollY!=y||(s>0?m-y<2:y<2)||$('dialog').open)return;lenis.stop();lenis.start();lenis.resize();lenis.scrollTo(Math.max(0,Math.min(m,y+s*120)),{lerp:LERP,force:true,programmatic:false})},350)},{passive:true,capture:true});
