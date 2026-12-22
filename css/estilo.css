@@ -1,13 +1,12 @@
 @font-face{font-family:'Open Sans';src:url(../fuentes/open-sans.woff2) format('woff2');font-weight:300 800;font-style:normal;font-display:swap;}
 @font-face{font-family:'Open Sans';src:url(../fuentes/open-sans-italica.woff2) format('woff2');font-weight:300 800;font-style:italic;font-display:swap;}
 @font-face{font-family:'Urbanist';src:url(../fuentes/urbanist.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap;}
+@font-face{font-family:'League Gothic';src:url(../fuentes/league-gothic.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;font-stretch:75% 100%}
 @font-face{font-family:'Archivo';src:url(../fuentes/archivo.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;font-stretch:62% 125%}
-@font-face{font-family:'Heading Now';src:local('Heading Now 36 Bold'),local('HeadingNow-36Bold'),local('Heading Now Trial 36 Bold'),local('HeadingNowTrial-36Bold');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20-2F,U+3A-7E,U+A1-A9,U+AB-B1,U+B4-B8,U+BB,U+BF-FF,U+2013-2014,U+2018-201A,U+201C-201D,U+2026}
-@font-face{font-family:'League Gothic';src:url(../fuentes/league-gothic.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Manufacturing Consent';src:url(../fuentes/manufacturing-consent.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Pinyon Script';src:url(../fuentes/pinyon-script.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 :root{--i-polvo:url(../img/fondo-polvo.webp);--i-rocio:url(../img/fondo-rocio.webp);--i-grano:url(../img/fondo-grano.webp);}:root{--noche:#000;--azul:#243e70;--oro:#fdc224;--crema:#ffd67b;--claro:#fff;--tenue:#b4c0d8;--linea:#ffd67b88;
- --texto:"Urbanist","Century Gothic",sans-serif;--ancha:"Archivo",var(--texto);--alta:"Heading Now","League Gothic","Oswald",Impact,sans-serif;--gotica:"Manufacturing Consent","Old English Text MT",serif;--pluma:"Pinyon Script",cursive;--m:clamp(14px,1.25vw,28px);--g:6px;--aire:clamp(72px,11vw,176px)}
+ --texto:"Urbanist","Century Gothic",sans-serif;--ancha:"Archivo",var(--texto);--alta:"League Gothic","Oswald",Impact,sans-serif;--gotica:"Manufacturing Consent","Old English Text MT",serif;--pluma:"Pinyon Script",cursive;--m:clamp(14px,1.25vw,28px);--g:6px;--aire:clamp(72px,11vw,176px)}
 *{box-sizing:border-box;margin:0}html{background:var(--noche)}
 body{font:italic 500 19px/1.5 var(--texto);color:var(--claro);background:var(--noche);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -99,7 +98,7 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 @media (max-width:900px){.barra{grid-template-columns:auto auto;justify-content:center;gap:12px clamp(12px,3.6vw,32px);padding:14px 16px 16px}.barra nav{gap:clamp(12px,3.6vw,32px);font-size:clamp(12px,3.7vw,15.5px);margin:0!important}.barra .marca{grid-row:2;grid-column:1/3;justify-self:center;order:0;width:170px}.lam{padding-top:120px}main{padding-top:124px!important}}
 /* sección activa: tachada con marcador */
 .barra nav a{position:relative;border:0;padding:8px 0}.barra nav a span{transition:opacity .35s,color .2s}.barra nav a:hover span{color:var(--oro)}.barra nav a[aria-current] span{opacity:.42}
-.tachon{position:absolute;left:-7%;top:50%;width:114%;max-width:none;translate:0 -46%;fill:#fff;fill-rule:evenodd;overflow:visible;pointer-events:none;animation:traza .55s cubic-bezier(.3,.1,.2,1) both}.tachon.sale{animation:borra .25s ease-in both}
+.tachon{position:absolute;left:-7%;top:50%;width:114%;max-width:none;translate:0 -46%;fill:#fff;fill-rule:evenodd;overflow:visible;pointer-events:none;}.tachon.sale{animation:borra .25s ease-in both}
 @keyframes traza{from{clip-path:polygon(-5% -10%,-5% -10%,-25% 110%,-5% 110%)}to{clip-path:polygon(-5% -10%,130% -10%,110% 110%,-5% 110%)}}@keyframes borra{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.tachon{animation:none}}
 .espacio{min-height:100vh;min-height:100svh;padding-left:var(--m);padding-right:var(--m);padding-bottom:var(--aire)}.prog.espacio{padding-top:clamp(140px,14vw,200px)!important}
@@ -157,11 +156,9 @@ html.lenis,html.lenis body{height:auto}
 .grande>p.rv{transform:none;transition:opacity .7s cubic-bezier(.39,.575,.565,1) var(--d,0s)}
 .ren{display:block;white-space:nowrap;animation:renglon 1.35s cubic-bezier(.19,1,.22,1) both}
 @keyframes renglon{from{transform:translateY(125%);clip-path:inset(-25% -5% 100% -5%)}to{transform:none;clip-path:inset(-25% -5% -25% -5%)}}
-/* menú: enlaces hacia adentro, como en la primera versión */
-@media(min-width:901px){.barra{padding-left:clamp(20px,5.6vw,104px);padding-right:clamp(20px,5.6vw,104px)}}
+/* menú: los enlaces acompañan al logo en el centro (hasta 1080 px de ancho en total) */
+@media(min-width:901px){.barra{padding-left:max(8.8vw,50vw - 540px);padding-right:max(8.8vw,50vw - 540px)}}
 .ficha .afiche>img{aspect-ratio:auto 1080/1350}
-/* la versión de prueba de Heading Now no trae números: la hora va completa en League Gothic */
-.hora{font-family:"League Gothic",Impact,sans-serif;-webkit-text-stroke:.011em currentColor}
 /* fondo: azul noche casi negro que en cada espacio se funde por completo a negro */
 .papel{--f:#000a1d 0,#000a1d 42%,#000 82%;background:linear-gradient(180deg,var(--f))}
 .papel.inicio{--f:#000a1d 0,#000a1d 62vh,#000 138vh}
@@ -171,8 +168,6 @@ html.lenis,html.lenis body{height:auto}
 .papel.ses>.polvo{-webkit-mask:linear-gradient(#000 max(500px,80vw),#0004 max(1000px,126vw));mask:linear-gradient(#000 max(500px,80vw),#0004 max(1000px,126vw))}
 /* logos: nunca se recortan por su recuadro */
 .cerebro svg,.pescador svg{overflow:visible}.tras>.cerebro.rv{transform:none}
-/* sin Heading Now se usa League Gothic, un poco más delgada: se refuerza el trazo */
-.sin-hn .tt .g{-webkit-text-stroke:.011em currentColor}
 /* encabezado de Sesiones: medidas tomadas del diseño (lienzo de 1258 de ancho) */
 .enc{container-type:inline-size;width:calc(100% + 2*var(--m));max-width:178svh;margin:clamp(34px,4.6vw,86px) auto clamp(20px,4vw,60px) 50%;translate:-50% 0}
 .enc h1{line-height:0}.enc h1 svg{width:100%;height:auto;max-width:none;overflow:visible}.enc .letras{fill:var(--crema);overflow:hidden!important}.enc .trazo{fill:var(--oro);fill-rule:evenodd}
@@ -190,3 +185,30 @@ html.lenis,html.lenis body{height:auto}
 .cita .hora{font-size:clamp(46px,5.5vw,106px);line-height:.8;margin:0}.cita .dia{text-align:right}.cita .lugar{font-style:italic;color:var(--crema);border-left:max(3px,.36vw) solid var(--crema);padding:.25em 0 .25em .75em}
 .prox .texto{font:italic 400 clamp(17px,1.93vw,37px)/1.43 "Open Sans",sans-serif}.prox .texto.rv{transform:none}
 @media (max-width:900px){.prox{grid-template-columns:minmax(0,1fr);padding:0}.prox h2{letter-spacing:.26em;font-size:clamp(20px,5.6vw,40px)}.cita{gap:12px}}
+/* Sesiones: solo el título es grande; lo demás va a tamaño de lectura */
+@media (min-width:701px){.enc{margin-bottom:0}.fila{height:clamp(64px,6cqw,104px)}.fila .cerebro{left:30.4cqw;top:-.7cqw;width:clamp(50px,5cqw,84px)}.fila>p{left:max(37.4cqw,calc(30.4cqw + 72px));top:.95cqw;width:min(54cqw,31em);font-size:clamp(14.5px,1.12cqw,19px);line-height:1.5}}
+@media (max-width:700px){.fila .cerebro{width:13cqw}.fila>p{font-size:15.5px}}
+.prox{grid-template-columns:minmax(0,1fr) clamp(280px,27vw,470px);align-items:stretch;margin:clamp(64px,6.4vw,120px) 0 clamp(72px,7.5vw,140px)}
+.prox-t{display:flex;flex-direction:column}.prox h2{font-size:clamp(15px,1.3vw,23px);letter-spacing:.42em}
+.cita{margin:auto 0 clamp(18px,1.7vw,30px);gap:clamp(12px,1.15vw,20px);font-size:clamp(14.5px,1.15vw,20px);line-height:1.3}.cita .hora{font-size:clamp(44px,3.7vw,66px)}.cita .lugar{border-left-width:3px}
+.prox .texto{font-size:clamp(15.5px,1.15vw,20px);line-height:1.6;max-width:36em}
+.tarjeta h3.sob{font-size:clamp(15px,1.1vw,18px)}
+@media (max-width:900px){.prox{grid-template-columns:minmax(0,1fr);gap:28px}.prox h2{font-size:16px;letter-spacing:.36em}.cita{margin-top:22px}.prox>img{max-width:440px}}
+@media (min-width:701px){.enc{margin-top:clamp(0px,.6vw,14px);max-width:170svh}}
+/* rótulos de Sesiones: el mismo estilo en «Próxima sesión», «Sesiones anteriores» y los semestres */
+.prox h2,.anteriores h2.sob,.anteriores .sem button{font:900 clamp(17px,1.6vw,29px)/1.2 var(--ancha);font-stretch:104%;letter-spacing:.4em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.anteriores{align-items:center;margin-bottom:clamp(18px,1.7vw,30px)}.anteriores .sem{gap:clamp(16px,2vw,38px)}.anteriores .sem button{letter-spacing:.16em;opacity:.42;padding:6px 0}.anteriores .sem button:hover{opacity:.8}.anteriores .sem button[aria-pressed=true]{color:var(--oro);opacity:1}.anteriores .sem button:last-child{margin-right:-.16em}
+@media (max-width:700px){.prox h2,.anteriores h2.sob{font-size:16.5px;letter-spacing:.3em}.anteriores{flex-wrap:wrap;gap:10px 20px}.anteriores .sem button{font-size:16.5px}}
+/* todo trazo y toda línea se dibuja de una punta a la otra */
+.guia{animation-timing-function:cubic-bezier(.45,.05,.3,1);animation-duration:1.5s;animation-delay:.7s}.guia.g2{animation-duration:2s;animation-delay:1.25s}.guia.g0{animation-duration:1.1s;animation-delay:.12s}
+.firma,.vecinas{border-top:0;position:relative}.firma::before,.vecinas::before,.cita .lugar::before{content:"";position:absolute;left:0;top:0;background:currentColor;transform-origin:0 0;transition:transform 1.5s cubic-bezier(.3,.05,.15,1) calc(var(--d,0s) + .2s)}
+.firma::before,.vecinas::before{width:100%;height:1.5px}.vecinas::before{background:var(--linea)}.firma.rv:not(.ve)::before,.vecinas.rv:not(.ve)::before{transform:scaleX(0)}
+.cita .lugar{border-left:0;position:relative}.cita .lugar::before{width:3px;height:100%}.cita.rv:not(.ve) .lugar::before{transform:scaleY(0)}
+.lista::before{transform-origin:0 0;animation:baja 1.9s cubic-bezier(.4,.05,.2,1) .35s both}.lista::after{animation:asoma .4s ease 2.05s both}@keyframes baja{from{transform:scaleY(0)}}@keyframes asoma{from{opacity:0}}
+.ya::before,.ya .lugar::before{transition:none!important}
+@media (prefers-reduced-motion:reduce){.lista::before,.lista::after,.guia{animation:none!important}[mask]{mask:none!important}.firma::before,.vecinas::before,.cita .lugar::before{transform:none!important}}
+/* el texto del encabezado termina donde termina la palabra SESIONES (x = 1212,5 de 1258) */
+.fila>p{text-align:right}
+@media (min-width:701px){.fila>p{left:auto;right:3.62cqw}}@media (max-width:700px){.fila{padding-left:3.62cqw;padding-right:3.62cqw}}
+/* condensada: League Gothic (libre) al 92 % de ancho, con el trazo apenas reforzado */
+.tt .g,.tt .e,.tt .E,.invita .e,.hora,.vecinas b{font-stretch:92%}.tt .g,.hora{-webkit-text-stroke:.011em currentColor}.tt .E,.tt .e,.invita .e,.vecinas b{-webkit-text-stroke:.006em currentColor}
