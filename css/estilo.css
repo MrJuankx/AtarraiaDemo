@@ -359,3 +359,9 @@ main{padding-top:92px!important}main:has(.ficha){padding-top:84px!important}.lam
 .catalogo .pres{aspect-ratio:16/9;background:#000}.catalogo h2{font:italic 600 var(--normal)/1.35 "Open Sans",sans-serif;color:var(--crema);margin-top:.9em}.catalogo p{font:italic 400 var(--normal)/1.5 "Open Sans",sans-serif;margin-top:.35em;text-wrap:pretty}
 /* celular: «¿Qué hacemos?» sin los trazos de los lados */
 @media (max-width:900px) and (orientation:portrait),(max-width:700px){.l2 .ta,.l2 .tb{display:none}.red{top:-36vw;height:calc(100% + 72vw)}}
+/* botón de idioma */
+.barra nav .idioma{font:inherit;color:inherit;background:none;border:0;padding:8px 0;cursor:pointer}.barra nav .idioma span{transition:color .2s}.barra nav .idioma:hover span{color:var(--oro)}.linea>.idioma{color:var(--crema)}
+@media (min-width:901px) and (max-width:1150px){.barra{padding-left:3vw;padding-right:3vw}.barra nav{gap:20px}}
+/* Hogar: el pescador va entre la frase y los botones, y cada botón lleva el símbolo de su red */
+.invita .barca{width:clamp(170px,17vw,400px);margin:0 auto clamp(28px,2.8vw,56px)}
+.redes .boton{display:inline-flex;align-items:center;justify-content:center;gap:.7em}.redes .boton svg{width:1.35em;height:1.35em;fill:currentColor;flex:none}
