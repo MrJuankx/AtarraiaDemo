@@ -289,3 +289,12 @@ article .lona .tt{color:var(--crema);margin:0}article .tt .c{font-size:.5em;line
 .rot{font:300 clamp(13px,.98vw,17px)/1.6 "JetBrains Mono",monospace;font-stretch:100%;letter-spacing:-.01em;text-transform:none}
 .boton{font:700 14px/1.4 "JetBrains Mono",monospace;font-stretch:100%;letter-spacing:-.01em;text-transform:none}
 .vecinas{align-items:start}.vecinas a{grid-row:1;margin-top:0;transform:none}.vecinas a:hover b,.tarjeta:hover h3.sob,.lista a:hover b{color:var(--crema)}.lista a:hover{color:inherit}
+/* parte amarilla: la pregunta, con las letras de fondo desfasadas hacia ambos lados */
+.invita h2{font-weight:400}.invita h2 .e{display:block;font-size:clamp(24px,3.7vw,84px);line-height:1.15;letter-spacing:.27em;margin:0 -.27em .12em 0;padding:0 5vw;text-wrap:balance}.invita .capas{display:block}
+.invita p.t{font:italic 400 clamp(17px,1.5vw,28px)/1.6 "Open Sans",sans-serif;max-width:none;margin:clamp(26px,3vw,52px) auto clamp(24px,2.2vw,38px)}
+.redes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 20px}.redes .boton{min-width:200px;text-align:center}
+@media (max-width:700px){.invita h2 .e{font-size:8vw;letter-spacing:.16em;margin-right:-.16em}.invita .capas{margin:2px auto}.redes{flex-direction:column;align-items:center}.redes .boton{width:min(100%,300px)}}
+.invita .capas .tt .g{text-shadow:.03em 0 #000a1d90,.06em 0 #000a1d50,-.03em 0 #000a1d90,-.06em 0 #000a1d50;word-spacing:.07em}.par{position:relative;display:inline-block}.par b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 .74em/1 var(--gotica);letter-spacing:.01em;color:var(--oro);text-shadow:none;-webkit-text-stroke:0}
+.junto{white-space:nowrap}.placa{display:inline-block;background:#000a1d;color:#fff;padding:.5em .8em;margin-left:.3em;vertical-align:-.42em;line-height:0}.placa svg{height:.72em;width:auto;aspect-ratio:142.1/12.4}
+.l1 .tx{position:absolute;left:58.9cqw;top:23.33cqw;translate:0 -50%;width:38cqw}.l1 .tx .t{position:static;translate:none;width:auto;margin:0}.l1 .tx .mas{margin-top:1em}.mas a{color:var(--crema);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}.mas a:hover{color:var(--oro)}
+@media (max-width:900px) and (orientation:portrait),(max-width:700px){.l1 .tx{position:relative;left:0;top:0;translate:none;margin:7vw 6vw 0;width:88vw}}
