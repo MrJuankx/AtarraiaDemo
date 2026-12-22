@@ -21,8 +21,8 @@ function inicio(){return `
 <section class="invita" id="inscripcion"><h2 aria-label="¿Y tú qué harás en la era de las máquinas que hablan?"><span class="e" aria-hidden="true">¿Y tú qué harás en la era de las</span>${(innerWidth>700?['Máquinas que hablan?']:['Máquinas','que hablan?']).map(x=>`<span class="capas" aria-hidden="true"><span class="tt" data-max="900"><i class="g">${x.split(' ').map(q=>`<span class="par">${may(q)}<b>${q.toLowerCase()}</b></span>`).join(' ')}</i></span></span>`).join('')}</h2>
 <p class="t">Yo haré lo posible por entenderlas. Por eso me <span class="junto">uno a <span class="placa" role="img" aria-label="AtarraIA">${window.LOGOS.marca}</span></span></p><div class="redes">${[['Canal de YouTube','https://www.youtube.com/@AtarraIAredesneuronales'],['Instagram','https://www.instagram.com/atarraia_unmed/'],['Grupo de WhatsApp','https://chat.whatsapp.com/Dd8RnPsMGdg22x3H3s6vIa']].map(([x,u])=>`<a class="boton tinta" href="${u}" target="_blank" rel="noopener">${x}</a>`).join('')}</div><div class="contacto-fin"><h3>Información de contacto:</h3>${['atarraiaredesneuronales@gmail.edu.co','jccastano07@gmail.com'].map(c=>`<a href="mailto:${c}">${c}</a>`).join('')}</div><div class="cierre">${L.pescador.replaceAll('#fdc224','#000a1d').replaceAll('rgb(245,197,66)','#000a1d')}</div></section></div>`}
 const corta=f=>fecha(f).replace(/^\S+ /,'').replace(' de ',' ');
-function programacion(){return `<main class="papel prog espacio">${polvo}
-<h1 class="cab" aria-label="Programación: Lenguaje y LLMs">${tt('E:Programación|c:Lenguaje y LLMs',190)}</h1>
+function cronograma(){return `<main class="papel prog espacio">${polvo}
+<h1 class="cab" aria-label="Cronograma: Lenguaje y LLMs">${tt('E:Cronograma|c:Lenguaje y LLMs',190)}</h1>
 <ol class="lista">${D.filter(s=>semestre(s)=='2026-2').reverse().map((s,k)=>`<li><a href="#sesion-${s.id}"><span class="num">${rom(k)}</span><span class="rot oro">${corta(s.fecha)}</span><b>${s.titulo}</b></a></li>`).join('')}</ol></main>`}
 // un espacio por proyecto. Sin descripción todavía: texto en null
 const PROYECTOS={
@@ -69,7 +69,7 @@ function mide(){enlaces.forEach(a=>a.style.transform='');const m=$('.marca',H).g
  const r=enlaces.map(a=>a.getBoundingClientRect()),sep=Math.min(40,W*.028);let x=(W-r.reduce((s,q)=>s+q.width,sep*3))/2;const dx=r.map(q=>{const d=ancha?x-q.left:0;x+=q.width+sep;return d})
  cajas={m:{x:m.left,y:m.top,k:m.width/142.1},g:g?{x:q.left,y:q.top+scrollY,k:q.width/204.24}:cajas&&cajas.g||{x:W*.27,y:innerHeight*.25,k:W*.46/204.24},dx,dy:ancha?Math.min(48,innerHeight*.045):0}}
 // tachón de marcador sobre la sección activa; cada enlace rota entre los suyos y cada vez se vuelve a trazar
-const TACHO={inicio:[5,0,9],sesiones:[7,4],programacion:[1,2],proyectos:[8,6,3]},vez={};let activa=null;
+const TACHO={inicio:[5,0,9],sesiones:[7,4],cronograma:[1,2],proyectos:[8,6,3]},vez={};let activa=null;
 enlaces.map(rotulo).forEach(a=>a.innerHTML=`<span>${a.textContent}</span>`);
 function tacha(){let q=vista=='inicio'?'':vista.replace(/^sesion-.*/,'sesiones').replace(/^(proyecto-.*|participar)$/,'proyectos');if(!q){const e=document.getElementById('acerca');if(e&&e.getBoundingClientRect().top<innerHeight*.42)q='inicio'}
  if(q===activa)return;activa=q;enlaces.map(rotulo).forEach(a=>{const id=a.dataset.id||a.hash.slice(1),si=id==q,v=$('svg',a);if(si){a.setAttribute('aria-current',vista=='inicio'?'true':'page');const L=TACHO[id],k=vez[id]=(vez[id]??-1)+1,z=window.TACHONES[L[k%L.length]];if(v)v.remove();
@@ -86,7 +86,7 @@ function mueve(){if(!cuadro){antes=performance.now();cuadro=requestAnimationFram
 // al terminar de dibujarse, el trazo queda sin máscara
 addEventListener('animationend',e=>{if(e.animationName!='traza-guia')return;const m=e.target.closest('mask');m.listos=(m.listos||0)+1;if(m.listos<m.children.length)return;document.querySelectorAll(`[mask="url(#${m.id})"]`).forEach(g=>{g.dataset.mask=g.getAttribute('mask');g.removeAttribute('mask')})});
 addEventListener('scroll',()=>{mueve();tacha();lleva();asienta()},{passive:true});addEventListener('resize',()=>{mide();mueve();centra();lleva()});document.fonts.ready.then(()=>{mide();mueve();centra()});
-const ESPACIOS={inicio,sesiones,programacion,participar};for(const id in PROYECTOS)ESPACIOS[id]=()=>proyecto(id);let vista='',ruta='';
+const ESPACIOS={inicio,sesiones,cronograma,participar};for(const id in PROYECTOS)ESPACIOS[id]=()=>proyecto(id);let vista='',ruta='';
 // aparición de los elementos al entrar en pantalla, escalonada por columna
 // parte un párrafo en renglones para que cada uno suba desde su propia línea; al terminar vuelve a quedar como estaba
 function renglones(p){if(!p.matches('.grande>p,.prox .texto,.lamina .t')||p.querySelector('a'))return;const html=p.innerHTML,u=[];
@@ -196,12 +196,12 @@ const sitio={};
 function monta(h,a,b,v,atras){const cambia=v!=vista,dl=$('dialog');
  // al cambiar de página se cierra el afiche ampliado y el scroll queda siempre libre
  if(dl.open)dl.close();lenis.start();
- if(cambia){const s=D.find(x=>x.id==b);if(s)sem=semestre(s);app.innerHTML=a=='sesion'?detalle(b):ESPACIOS[v]();vista=v;ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);mide();if(t===null){t=meta();pinta()}document.title=(s?s.titulo+' · ':{sesiones:'Sesiones · ',programacion:'Programación · ',participar:'¿Cómo participar? · '}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre+' · ':''))+'AtarraIA'}
+ if(cambia){const s=D.find(x=>x.id==b);if(s)sem=semestre(s);app.innerHTML=a=='sesion'?detalle(b):ESPACIOS[v]();vista=v;ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);mide();if(t===null){t=meta();pinta()}document.title=(s?s.titulo+' · ':{sesiones:'Sesiones · ',cronograma:'Cronograma · ',participar:'¿Cómo participar? · '}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre+' · ':''))+'AtarraIA'}
  const e=v=='inicio'&&a!='inicio'&&document.getElementById(a);
  if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
  if(cambia){revela(atras);RED.monta();centra();lleva();cintas()}mueve();tacha();hoja.querySelectorAll('a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
 const afiche=id=>vista=='sesiones'?$(`.tarjeta[data-id="${id}"] .marco`):$('.ficha .afiche');
-function ir(h,atras){h=(h||'').replace(/^#/,'')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
+function ir(h,atras){h=(h||'').replace(/^#/,'').replace(/^programacion$/,'cronograma')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
  if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
  sitio[de]=scrollY;
  // entre la cuadrícula y una sesión, el afiche viaja de un sitio al otro
