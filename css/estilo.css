@@ -5,7 +5,7 @@
 @font-face{font-family:'Archivo';src:url(../fuentes/archivo.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;font-stretch:62% 125%}
 @font-face{font-family:'Manufacturing Consent';src:url(../fuentes/manufacturing-consent.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Pinyon Script';src:url(../fuentes/pinyon-script.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;}
-:root{--i-polvo:url(../img/fondo-polvo.webp);--i-rocio:url(../img/fondo-rocio.webp);--i-grano:url(../img/fondo-grano.webp);}:root{--noche:#000;--azul:#243e70;--oro:#fdc224;--crema:#ffd67b;--claro:#fff;--tenue:#b4c0d8;--linea:#ffd67b88;
+:root{--i-polvo:url(../img/fondo-polvo.webp);--i-rocio:url(../img/fondo-rocio.webp);--i-bruma:url(../img/fondo-bruma.webp);--i-grano:url(../img/fondo-grano.webp);}:root{--noche:#000;--azul:#243e70;--oro:#fdc224;--crema:#ffd67b;--claro:#fff;--tenue:#b4c0d8;--linea:#ffd67b88;
  --texto:"Urbanist","Century Gothic",sans-serif;--ancha:"Archivo",var(--texto);--alta:"League Gothic","Oswald",Impact,sans-serif;--gotica:"Manufacturing Consent","Old English Text MT",serif;--pluma:"Pinyon Script",cursive;--m:clamp(14px,1.25vw,28px);--g:6px;--aire:clamp(72px,11vw,176px)}
 *{box-sizing:border-box;margin:0}html{background:var(--noche)}
 body{font:italic 500 19px/1.5 var(--texto);color:var(--claro);background:var(--noche);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -236,3 +236,6 @@ body:not(:has(.papel.inicio))>.grano{display:none}
 @media (min-width:1151px){.hoja{left:-22px;right:auto;min-width:0;width:max-content}}
 @media (max-width:1150px){.hoja{min-width:0;width:max-content;text-align:right}.hoja::before,.hoja a:last-child::before{transform-origin:100% 0}}
 @media (max-width:900px){.hoja{right:-18px}}
+/* neblina en el azul de Atarraia, en toques dispersos, detrás del polvo */
+.papel{background:var(--i-bruma) 50% -8vw/max(100%,820px) auto repeat,linear-gradient(180deg,var(--f))}
+.papel.inicio{background-position:50% -30vw,0 0}.papel.prog{background-position:30% -62vw,0 0}.papel.proy{background-position:70% -96vw,0 0}
