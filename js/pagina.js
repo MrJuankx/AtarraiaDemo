@@ -11,10 +11,12 @@ const polvo='<div class="polvo"></div>';
 function inicio(){return `
 <div class="papel inicio">${polvo}<section class="portada">
 <div class="centro"><h1 class="titulo" aria-label="AtarraIA">${L.titulo}</h1><p class="lema sube d2">Semillero de redes neuronales</p><div class="pescador sube d3" aria-hidden="true">${L.pescador}</div></div></section>
-<section class="lam" id="acerca">
-<div class="esquinas tres rot"><span>Redes neuronales</span><span>Deep learning</span><span>Inteligencia artificial</span></div>
-<div class="dos"><h2 aria-label="Acerca de: un punto de encuentro">${tt('g:Un punto|c:de encuentro',430)}</h2><div class="grande"><p>El semillero es un punto de encuentro para las personas interesadas en las redes neuronales, el deep learning y la inteligencia artificial. Tiene un enfoque teórico-práctico, y todas las semanas nos reunimos a aprender.</p><p class="firma">Lo organizan principalmente estudiantes de Ciencias de la Computación, Matemáticas e Ingeniería de Sistemas</p></div></div>
-<div class="esquinas rot" style="margin-top:clamp(40px,6vw,90px);justify-content:flex-end"><span>Universidad Nacional de Colombia, Sede Medellín</span></div></section>
+<section class="carrete" id="acerca" aria-label="Acerca de"><div class="escena"><div class="cielo"></div><div class="pista">
+<article class="lamina"><div class="lienzo l1"><div class="flores"></div><h2 aria-label="¿Quiénes somos?">${window.LAMINAS.quienes}</h2><p class="t">El semillero es un punto de encuentro para las personas interesadas en las redes neuronales, el deep learning, y la inteligencia artificial. Es el esfuerzo de algunos estudiantes de los pregrados de Ciencias de la Computación, Matemáticas e Ingeniería de Sistemas para comprender la gran tecnología que hoy rige nuestro mundo: La inteligencia artificial.</p></div></article>
+<article class="lamina"><div class="lienzo l2"><canvas class="red" aria-hidden="true"></canvas><h2 aria-label="¿Qué hacemos?">${window.LAMINAS.hacemos}</h2><p class="t">A través de sesiones teóricas semanales, proyectos estudiantiles, charlas, productos de divulgación, buscamos explorar a fondo la inteligencia artificial, tanto desde la técnica como desde lo social; explorando lo que significa vivir en un mundo donde las máquinas hablan.</p></div></article>
+<article class="lamina"><div class="lienzo l3"><h2>De todos, para todos</h2><div class="izq"><p class="t">Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.</p><p class="t">Si aún no conoces de redes neuronales, este es el lugar para aprender.</p><p class="t">Si ya sabes al respecto, aquí puedes poner tus conocimientos a correr.</p></div><div class="der"><h3>Requisitos mínimos:</h3><p class="t">Ganas de aprender.</p><h3>Requisitos Recomendados:</h3><p class="t">Álgebra lineal y cálculo diferencial</p></div></div></article>
+<article class="lamina"><div class="lienzo l4"><div class="foto"><span>foto</span></div><h2>Quienes lo hacen posible</h2></div></article>
+</div><div class="paso" role="group" aria-label="Láminas">${['¿Quiénes somos?','¿Qué hacemos?','De todos, para todos','Quienes lo hacen posible'].map((x,i)=>`<button type="button" data-lam="${i}" aria-label="${x}"></button>`).join('')}</div></div></section>
 <section class="invita" id="inscripcion"><h2 class="rot" style="font-weight:600">Inscripción</h2><div aria-label="Todos están invitados"><p class="e" style="margin-top:20px">Todos están</p><div class="capas" aria-hidden="true">${tt('g:Invitados',900)}<div class="sobre">${tt('n:invitados',900)}</div></div><p class="e">a aprender</p></div>
 <p class="t">No se necesita ningún prerrequisito para asistir, solo ganas de aprender.</p><a class="boton tinta" href="https://chat.whatsapp.com/" target="_blank" rel="noopener">Entrar al grupo de WhatsApp</a></section></div>`}
 const corta=f=>fecha(f).replace(/^\S+ /,'').replace(' de ',' ');
@@ -81,11 +83,11 @@ function anda(ahora){const dt=Math.min(.05,(ahora-antes)/1000||.016);antes=ahora
 function mueve(){if(!cuadro){antes=performance.now();cuadro=requestAnimationFrame(anda)}}
 // al terminar de dibujarse, el trazo queda sin máscara
 addEventListener('animationend',e=>{if(e.animationName=='traza-guia')document.querySelectorAll(`[mask="url(#${e.target.closest('mask').id})"]`).forEach(g=>g.removeAttribute('mask'))});
-addEventListener('scroll',()=>{mueve();tacha()},{passive:true});addEventListener('resize',()=>{mide();mueve()});document.fonts.ready.then(()=>{mide();mueve()});
+addEventListener('scroll',()=>{mueve();tacha();lleva();asienta()},{passive:true});addEventListener('resize',()=>{mide();mueve();lleva()});document.fonts.ready.then(()=>{mide();mueve()});
 const ESPACIOS={inicio,sesiones,programacion,participar};for(const id in PROYECTOS)ESPACIOS[id]=()=>proyecto(id);let vista='',ruta='';
 // aparición de los elementos al entrar en pantalla, escalonada por columna
 // parte un párrafo en renglones para que cada uno suba desde su propia línea; al terminar vuelve a quedar como estaba
-function renglones(p){if(!p.matches('.grande>p,.fila>p,.prox .texto')||p.querySelector('a'))return;const html=p.innerHTML,u=[];
+function renglones(p){if(!p.matches('.grande>p,.fila>p,.prox .texto,.lamina .t')||p.querySelector('a'))return;const html=p.innerHTML,u=[];
  [...p.childNodes].forEach(n=>{if(n.nodeType==1)return u.push(n);const f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(w=>{if(!w.trim())return f.append(w);const s=document.createElement('span');s.textContent=w;u.push(s);f.append(s)});n.replaceWith(f)});
  const L=[];let y=null;u.forEach(e=>{const q=e.getBoundingClientRect(),c=q.top+q.height/2;if(y===null||Math.abs(c-y)>q.height*.5){L.push([]);y=c}L[L.length-1].push(e.textContent)});
  p.classList.add('partido');p.replaceChildren(...L.flatMap((l,i)=>{const s=document.createElement('span');s.className='ren';s.style.animationDelay=`calc(var(--d,0s) + ${(i*.075).toFixed(3)}s)`;s.textContent=l.join(' ');return i?[' ',s]:[s]}));
@@ -96,7 +98,7 @@ function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
-const lenis=new Lenis({respectReducedMotion:false,lerp:.07,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
+const lenis=new Lenis({respectReducedMotion:false,virtualScroll:e=>engancha(e),lerp:.07,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
 // si la columna del título cambia de ancho (por ejemplo, al cargar el afiche), el título se vuelve a medir
 let anl=0;const cajon=new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w!=anl){anl=w;ajusta()}});
 // lista de Proyectos: se abre al pasar el cursor, al tocar o con el teclado
@@ -109,12 +111,60 @@ addEventListener('pointerdown',e=>{if(!menu.contains(e.target))despliega(false)}
 menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))despliega(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&menu.classList.contains('abierto')){despliega(false);abre.focus()}});
 hoja.addEventListener('click',()=>despliega(false));
+/* Carrusel de «Acerca de»: la escena queda fija y el scroll recorre las láminas.
+   Con la rueda se avanza una lámina por gesto; con el dedo o la barra, la pista sigue al scroll y se asienta en la más cercana. */
+let ocupado=0,ultimo=0,pico=0,suma=0,sentido=1,yAntes=0,reposo=0,dedo=false;
+const carrete=()=>{const c=$('.carrete');if(!c)return null;const paso=$('.escena',c).offsetHeight,ini=c.getBoundingClientRect().top+scrollY;return{c,paso,ini,fin:ini+3*paso}};
+const vuelve=x=>-(Math.cos(Math.PI*x)-1)/2;
+function va(k,dur){const q=carrete();if(!q)return;dur??=1.25;ocupado=performance.now()+dur*1000+40;pico=0;suma=0;lenis.scrollTo(q.ini+k*q.paso,{duration:dur,easing:vuelve,force:true})}
+function lleva(){const q=carrete();if(!q)return;const p=Math.max(0,Math.min(3,(scrollY-q.ini)/q.paso)),k=Math.min(2,Math.floor(p)),x=k+suave((p-k-.08)/.84),W=q.c.clientWidth;
+ $('.pista',q.c).style.transform=`translate3d(${(-x*W).toFixed(2)}px,0,0)`;$('.cielo',q.c).style.transform=`translate3d(${(-x*W*.12).toFixed(2)}px,0,0)`;$('.flores',q.c).style.translate=`${(x*W*.16).toFixed(2)}px 0`;
+ const cerca=scrollY>q.ini-q.paso*.5;q.c.querySelectorAll('.lamina').forEach((l,i)=>{if(cerca&&x>i-.6&&!l.classList.contains('viva')){l.classList.add('viva');l.querySelectorAll('.t').forEach(renglones)}});
+ const a=Math.round(x);q.c.querySelectorAll('.paso button').forEach((b,i)=>i==a?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+ RED.anda(cerca&&scrollY<q.fin&&x>.04&&x<1.96);
+ // el grano no pasa por encima de la foto
+ let r='';if(x>2){const f=$('.foto',q.c).getBoundingClientRect(),w=innerWidth,h=innerHeight,v=t=>t.toFixed(1);if(f.bottom>0&&f.top<h&&f.left<w)r=`path(evenodd,"M0 0H${w}V${h}H0ZM${v(f.left)} ${v(f.top)}H${v(f.right)}V${v(f.bottom)}H${v(f.left)}Z")`}
+ document.querySelectorAll('.grano').forEach(g=>{if(g.style.clipPath!=r)g.style.clipPath=r})}
+function engancha({deltaX,deltaY:d,event:e}){if(vista!='inicio'||e.type!='wheel'||e.ctrlKey||!d||Math.abs(deltaX)>Math.abs(d))return true;
+ const q=carrete(),y=scrollY,ahora=performance.now(),pausa=ahora-ultimo,m=Math.abs(d),frena=()=>{if(e.cancelable)e.preventDefault();return false};ultimo=ahora;
+ if(ahora<ocupado){pico=Math.max(pico*.96,m);return frena()}
+ if(y<q.ini-1.5){if(d>0&&lenis.targetScroll+d*.9>=q.ini-2){va(0,Math.min(.9,.35+(q.ini-y)/900));return frena()}return true}
+ if(y>q.fin+1.5){if(d<0&&lenis.targetScroll+d*.9<=q.fin+2){va(3,Math.min(.9,.35+(y-q.fin)/900));return frena()}return true}
+ // la inercia que sobra del gesto anterior no cuenta como un gesto nuevo
+ if(pausa<140&&m<pico*.85)return frena();
+ if(pausa>220||Math.sign(suma)!=Math.sign(d))suma=0;suma+=d;
+ const p=(y-q.ini)/q.paso;if(d>0?p>2.99:p<.01){pico=0;return true}
+ if(Math.abs(suma)>=24)va(d>0?Math.floor(p+.02)+1:Math.ceil(p-.02)-1);return frena()}
+function asienta(){sentido=scrollY>yAntes?1:scrollY<yAntes?-1:sentido;yAntes=scrollY;clearTimeout(reposo);reposo=setTimeout(()=>{const q=carrete();if(!q||dedo||performance.now()<ocupado)return;const p=(scrollY-q.ini)/q.paso;if(p<=0||p>=3)return;const r=p-Math.floor(p);if(r*q.paso<2||(1-r)*q.paso<2)return;va(Math.floor(p)+(sentido>0?r>.18:r>.82),.8)},170)}
+addEventListener('touchstart',()=>{dedo=true;if(performance.now()<ocupado&&carrete()){ocupado=0;lenis.scrollTo(scrollY,{immediate:true,force:true})}},{passive:true});for(const n of ['touchend','touchcancel'])addEventListener(n,()=>{dedo=false;asienta()},{passive:true});
+addEventListener('keydown',e=>{if(vista!='inicio'||e.altKey||e.ctrlKey||e.metaKey||$('dialog').open||menu.classList.contains('abierto'))return;const s=/^(ArrowDown|ArrowRight|PageDown)$/.test(e.key)||e.key==' '&&!e.shiftKey?1:/^(ArrowUp|ArrowLeft|PageUp)$/.test(e.key)||e.key==' '?-1:0;if(!s||e.key==' '&&e.target.closest('a,button'))return;
+ const q=carrete(),p=(scrollY-q.ini)/q.paso;if(p<-.01||p>3.01||(s>0?p>2.99:p<.01))return;e.preventDefault();if(performance.now()>=ocupado)va(s>0?Math.floor(p+.02)+1:Math.ceil(p-.02)-1)});
+// Red neuronal detrás de «¿Qué hacemos?»: un perceptrón pequeño con pesos fijos. Cada onda es una entrada nueva y el brillo de cada conexión es |peso · activación|
+const RED=(()=>{let s=7;const az=()=>(s=(s*16807)%2147483647)/2147483647,capas=[6,5,5,6],X=[0,.35,.655,1],
+ Y=[[.05,.22,.41,.6,.8,.96],[.1,.3,.52,.73,.93],[.03,.27,.46,.69,.9],[.02,.2,.39,.62,.83,.97]],
+ nodo=capas.map((n,c)=>Y[c].map(y=>({x:X[c]+(c%3?(az()-.5)*.05:(az()-.5)*.008),y,g:az()*6,e:.72+az()*.2}))),
+ W=[0,1,2].map(c=>nodo[c].map(()=>nodo[c+1].map(()=>(az()+az()+az()-1.5)*1.7))),curva=W.map(m=>m.map(f=>f.map(()=>[(az()-.5)*.09,(az()-.5)*.09])));
+ const onda=t0=>{const a=[nodo[0].map(()=>Math.random()*2-1)];W.forEach((m,c)=>a.push(nodo[c+1].map((_,j)=>Math.tanh(m.reduce((q,f,i)=>q+f[j]*a[c][i],0)))));return{t0,a}};
+ const VIAJE=1.15,CADA=1.7,N=26;let cv,cx,w=0,h=0,vivo=false,id=0,t=0,ant=0,ondas=[],prox=.9,puntos=[],esc=1;
+ function mide(){const k=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*k;cv.height=h*k;cx.setTransform(k,0,0,k,0,0);esc=Math.max(.8,Math.min(1.5,w/720));const m=16*esc,P=n=>[m+n.x*(w-2*m),m+n.y*(h-2*m)];
+  puntos=W.map((M,c)=>M.map((f,i)=>f.map((_,j)=>{const[x0,y0]=P(nodo[c][i]),[x1,y1]=P(nodo[c+1][j]),[u,v]=curva[c][i][j],L=[];for(let n=0;n<=N;n++){const z=n/N,q=1-z,a=q*q*q,b=3*q*q*z,d=3*q*z*z,e=z*z*z;L.push(a*x0+b*(x0+(x1-x0)*.33)+d*(x0+(x1-x0)*.67)+e*x1,a*y0+b*(y0+(y1-y0)*.33+u*h)+d*(y0+(y1-y0)*.67+v*h)+e*y1)}return L})));nodo.flat().forEach(n=>[n.px,n.py]=P(n))}
+ const tramo=(L,a,b)=>{a=Math.max(0,a)*N;b=Math.min(1,b)*N;if(b<=a)return;const p=z=>{const i=Math.min(N-1,Math.floor(z)),f=z-i;return[L[2*i]+(L[2*i+2]-L[2*i])*f,L[2*i+1]+(L[2*i+3]-L[2*i+1])*f]};cx.beginPath();cx.moveTo(...p(a));for(let i=Math.floor(a)+1;i<b;i++)cx.lineTo(L[2*i],L[2*i+1]);cx.lineTo(...p(b));cx.stroke()};
+ function dibuja(){cx.clearRect(0,0,w,h);cx.strokeStyle=cx.fillStyle='#a9dcf2';cx.lineCap='round';
+  // las conexiones se dibujan de izquierda a derecha la primera vez
+  cx.lineWidth=1.1*esc;puntos.forEach((M,c)=>M.forEach((f,i)=>f.forEach((L,j)=>{cx.globalAlpha=.13+.15*Math.min(1,Math.abs(W[c][i][j]));tramo(L,0,suave((t-c*.45-i*.04)/.8))})));
+  const luz=nodo.map(f=>f.map(()=>0));
+  ondas.forEach(({t0,a})=>{const v=(t-t0)/VIAJE;nodo.forEach((f,c)=>f.forEach((_,i)=>{const d=v-c;if(d>-.12)luz[c][i]=Math.max(luz[c][i],Math.abs(a[c][i])*suave((d+.12)/.16)*Math.exp(-Math.max(0,d)*2.6))}));
+   puntos.forEach((M,c)=>{const z=v-c;if(z<=0||z>=1.3)return;const cab=z<1?z*z*(3-2*z)*.5+z*.5:1+(z-1);M.forEach((f,i)=>f.forEach((L,j)=>{const q=Math.min(1,Math.abs(W[c][i][j]*a[c][i])*1.25);if(q<.16)return;cx.lineWidth=(.9+1.1*q)*esc;for(let n=0;n<6;n++){cx.globalAlpha=q*.85*((n+1)/6)**2;tramo(L,cab-.3+n*.05,cab-.3+(n+1)*.05)}}))})});
+  nodo.forEach((f,c)=>f.forEach((n,i)=>{const sale=suave((t-c*.45+.1)/.5),r=(c%3?4.6:6.2)*esc;if(!sale)return;cx.save();cx.translate(n.px,n.py);cx.rotate(n.g*.12-.35);cx.scale(n.e,1);
+   cx.globalAlpha=luz[c][i]*.8;cx.beginPath();cx.arc(0,0,r*.82,0,7);cx.fill();cx.globalAlpha=(c%3?.36:.7)*sale+luz[c][i]*.3;cx.lineWidth=1.5*esc;cx.beginPath();for(let k=0;k<=30;k++){const u=n.g+k/30*7.4*sale,R=r*(1+.13*Math.sin(u*1.7+n.g)-.012*k);k?cx.lineTo(R*Math.cos(u),R*Math.sin(u)):cx.moveTo(R*Math.cos(u),R*Math.sin(u))}cx.stroke();cx.restore()}))}
+ function cuadro(ah){if(!vivo||!cv.isConnected){id=0;return}t+=Math.min(.05,(ah-ant)/1000);ant=ah;if(t>=prox){ondas.push(onda(t));prox=t+CADA}ondas=ondas.filter(o=>t-o.t0<VIAJE*4.6);dibuja();id=requestAnimationFrame(cuadro)}
+ return{monta(){cv=$('.red');ondas=[];t=0;prox=.9;if(!cv)return;cx=cv.getContext('2d');mide();new ResizeObserver(()=>{if(cv&&cv.isConnected&&cv.clientWidth){mide();dibuja()}}).observe(cv)},anda(si){vivo=si&&!!cv&&$('.lamina:nth-child(2)').classList.contains('viva');if(vivo&&!id){ant=performance.now();id=requestAnimationFrame(cuadro)}}}})();
 const sitio={};
 function monta(h,a,b,v,atras){const cambia=v!=vista;
  if(cambia){const s=D.find(x=>x.id==b);if(s)sem=semestre(s);app.innerHTML=a=='sesion'?detalle(b):ESPACIOS[v]();vista=v;ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);mide();if(t===null){t=meta();pinta()}document.title=(s?s.titulo+' · ':{sesiones:'Sesiones · ',programacion:'Programación · ',participar:'¿Cómo participar? · '}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre+' · ':''))+'AtarraIA'}
  const e=v=='inicio'&&a!='inicio'&&document.getElementById(a);
- if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
- if(cambia)revela(atras);mueve();tacha();hoja.querySelectorAll('a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
+ if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
+ if(cambia){revela(atras);RED.monta();lleva()}mueve();tacha();hoja.querySelectorAll('a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
 const afiche=id=>vista=='sesiones'?$(`.tarjeta[data-id="${id}"] .marco`):$('.ficha .afiche');
 function ir(h,atras){h=(h||'').replace(/^#/,'')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
  if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
@@ -124,9 +174,10 @@ function ir(h,atras){h=(h||'').replace(/^#/,'')||'inicio';const[,a,b]=h.match(/^
  let dos;const vt=document.startViewTransition(async()=>{monta(h,a,b,v,atras);const im=$('#af');if(im){await Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,400))]);ajusta()}dos=uno&&afiche(id);if(dos){dos.closest('.rv')?.classList.add('ve','ya');dos.style.viewTransitionName='afiche'}});
  vt.finished.finally(()=>{if(dos)dos.style.viewTransitionName=''});vt.ready.catch(()=>{})}
 let clic=false;
-addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target.closest('[data-sem]'),f=e.target.closest('[data-af]'),z=e.target.closest('button.afiche'),dl=$('dialog');
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target.closest('[data-sem]'),f=e.target.closest('[data-af]'),z=e.target.closest('button.afiche'),lm=e.target.closest('[data-lam]'),dl=$('dialog');
  if(a){e.preventDefault();const h=a.getAttribute('href');if(location.hash==h)ir(h);else{clic=true;location.hash=h}}
  else if(q){sem=q.dataset.sem;document.querySelectorAll('[data-sem]').forEach(b=>b.setAttribute('aria-pressed',b==q));$('#sesiones-lista').innerHTML=rejilla();ajusta();revela();lenis&&lenis.resize()}
  else if(f){$('#af').src=I[f.dataset.af];document.querySelectorAll('[data-af]').forEach(b=>b.setAttribute('aria-pressed',b==f))}
+ else if(lm)va(+lm.dataset.lam)
  else if(z){dl.innerHTML=`<img src="${$('#af').src}" alt="Afiche ampliado">`;dl.showModal();lenis&&lenis.stop()}else if(e.target.closest('dialog'))dl.close()});$('dialog').addEventListener('close',()=>lenis&&lenis.start());
 history.scrollRestoration='manual';addEventListener('hashchange',()=>{const atras=!clic;clic=false;ir(location.hash,atras)});ir(location.hash);

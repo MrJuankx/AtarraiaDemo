@@ -11,6 +11,6 @@ Es una página estática, sin instalación: abre `index.html` en el navegador.
 
 ## Tipografías
 
-Open Sans, Urbanist, Archivo, League Gothic, Manufacturing Consent y Pinyon Script son libres (SIL Open Font License).
+Open Sans, Urbanist, Archivo, JetBrains Mono, League Gothic, Manufacturing Consent y Pinyon Script son libres (SIL Open Font License).
 
 El desplazamiento suave usa [Lenis](https://github.com/darkroomengineering/lenis) (MIT).
