@@ -232,3 +232,7 @@ body:not(:has(.papel.inicio))>.grano{display:none}
 .papel:not(.inicio)::before,.papel:not(.inicio)::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:var(--i-grano) 0 0/300px;opacity:.36;mix-blend-mode:overlay}.papel:not(.inicio)::before{opacity:.09;mix-blend-mode:normal}
 .tarjeta .marco,.prox>img,.ficha:not(.sola)>div:first-child,.medios section>*{position:relative;z-index:6}
 .tarjeta .marco{background:#000a1d}
+/* la lista cae justo debajo de "Proyectos": mismo borde izquierdo, o mismo borde derecho si no hay espacio */
+@media (min-width:1151px){.hoja{left:-22px;right:auto;min-width:0;width:max-content}}
+@media (max-width:1150px){.hoja{min-width:0;width:max-content;text-align:right}.hoja::before,.hoja a:last-child::before{transform-origin:100% 0}}
+@media (max-width:900px){.hoja{right:-18px}}
