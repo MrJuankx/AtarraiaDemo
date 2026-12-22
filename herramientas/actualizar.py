@@ -316,7 +316,6 @@ def arma():
 
     # imágenes y videos: clave → archivo
     imagenes = {p.stem: f'img/{p.name}' for p in sorted((RAIZ / 'img').glob('losa*.webp'))}
-    imagenes['flores'] = 'img/flores.webp'
     imagenes |= medios['afiche']
     imagenes |= {f'p-{k}': v for k, v in medios['vista'].items()}
     imagenes |= {f'm-{k}': v for k, v in archivos('img', 'miembro-', ('webp',)).items()}
@@ -340,7 +339,7 @@ window.JUEGOS={js(juegos, True)};
 window.CALENDARIO={js(cronograma)};
 window.VIDEOS={js(videos, True)};
 window.IMGS={js(imagenes, True)};
-window.MINIS={js(medios['mini'] | {'flores': 'img/mini-flores.webp'})};
+window.MINIS={js(medios['mini'])};
 window.RUTA_GRAFO="js/grafo.js?v={huella(RAIZ / 'js/grafo.js')}";
 '''
     return {ingles: fijo + MARCA + f'Object.assign(window.EN,{js(dict(sorted(T.items())), True)});\n',

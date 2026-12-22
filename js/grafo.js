@@ -68,24 +68,29 @@ function anda(){if(!id&&listo&&visible&&!gl.isContextLost()){antes=performance.n
 // mientras la página baja, en equipos modestos el grafo espera: toda la potencia es para el scroll
 let bajando=0;addEventListener('scroll',()=>{if(visible)bajando=performance.now()+120},{passive:true});
 function para(){cancelAnimationFrame(id);id=0}
-new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;suma=cuantos=0;visible?anda():para()},{rootMargin:'-60px 0px 0px'}).observe(lienzo);document.addEventListener('visibilitychange',()=>{suma=cuantos=0;anda()});new ResizeObserver(()=>{W=0;anda()}).observe(lienzo);
+new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;suma=cuantos=0;visible?anda():(para(),elige(-1))},{rootMargin:'-60px 0px 0px'}).observe(lienzo);document.addEventListener('visibilitychange',()=>{suma=cuantos=0;anda()});new ResizeObserver(()=>{W=0;anda()}).observe(lienzo);
 /* Al acercarse a un punto se ve el dígito que representa y los que tiene por vecinos */
 const muestra=document.createElement('div');muestra.className='digitos';muestra.setAttribute('aria-hidden','true');const hojas={};let casillas=[];
 const hoja=k=>hojas[k]||(hojas[k]=new Promise((si,no)=>{const i=new Image();i.onload=()=>si(i);i.onerror=no;i.src=window.DIGITOS[k]}));
 const donde=i=>{const x=(Q[i]/32767.5-1)*cam.L,y=(Q[N+i]/32767.5-1)*cam.L,z=(Q[2*N+i]/32767.5-1)*cam.L,w=cam.D-(R9[2]*x+R9[5]*y+R9[8]*z);return[(R9[0]*x+R9[3]*y+R9[6]*z)*cam.fx/w+cam.tx,(R9[1]*x+R9[4]*y+R9[7]*z)*cam.fy/w+cam.ty,w]};
 function busca(px,py,radio){if(!cam||!W)return -1;const x0=px/W*2-1,y0=1-py/H*2,ax=W/2/radio,ay=H/2/radio;let m=-1,mejor=1;for(let i=0;i<N;i++){const q=donde(i),a=(q[0]-x0)*ax,b=(q[1]-y0)*ay,d=a*a+b*b;if(d<1){const v=d+(q[2]-cam.D)*.35;if(v<mejor){mejor=v;m=i}}}return m}
-function pintaDigito(cv,i){const x=cv.getContext('2d');cv.width=cv.height=20;hoja(i/1000|0).then(im=>{if(!cv.isConnected)return;const k=i%1000;x.drawImage(im,k%50*20,(k/50|0)*20,20,20,0,0,20,20);const d=x.getImageData(0,0,20,20),c=colorM?COLORES[clase[i]]:CREMA;for(let j=0;j<1600;j+=4){const v=Math.max(0,d.data[j]-24)*1.1;d.data[j]=c[0]*255;d.data[j+1]=c[1]*255;d.data[j+2]=c[2]*255;d.data[j+3]=v}x.putImageData(d,0,0)},()=>{})}
+const tinta=i=>(colorM?COLORES[clase[i]]:CREMA).map(v=>Math.round(v*255));
+// el dígito mide 20×20 y va entero dentro del círculo, con aire alrededor; se amplía suave y luego se le afila el borde
+function pintaDigito(cv,i,diam){const L=cv.width=cv.height=Math.round(diam*Math.min(2,devicePixelRatio||1)),lado=Math.round(L*.68),x=cv.getContext('2d',{willReadFrequently:true}),c=tinta(i);cv.style.setProperty('--c',`rgb(${c})`);
+ hoja(i/1000|0).then(im=>{if(!cv.isConnected)return;const k=i%1000,m=document.createElement('canvas'),y=m.getContext('2d'),o=L-lado>>1;m.width=m.height=24;y.drawImage(im,k%50*20,(k/50|0)*20,20,20,2,2,20,20);x.imageSmoothingQuality='high';x.drawImage(m,o,o,lado,lado);
+  const d=x.getImageData(0,0,L,L),p=d.data;for(let j=0;j<p.length;j+=4){const v=Math.min(1,Math.max(0,(p[j]*p[j+3]/65025-.22)/.4));p[j]=c[0];p[j+1]=c[1];p[j+2]=c[2];p[j+3]=v*v*(3-2*v)*255}x.putImageData(d,0,0)},()=>{})}
 function elige(i){if(i===elegido)return;elegido=i;muestra.classList.toggle('ve',i>=0);if(i<0)return;
  const v=[];for(let k=0;k<NA;k++){if(A[2*k]==i)v.push(A[2*k+1]);else if(A[2*k+1]==i)v.push(A[2*k])}
  // cada vecino queda hacia donde está en el grafo, separado lo suficiente para leerlo
  const o=donde(i),px=q=>[(q[0]+1)*W/2,(1-q[1])*H/2],[x0,y0]=px(o),c=v.slice(0,6).map(j=>{const[x,y]=px(donde(j));return{j,a:Math.atan2(y-y0,x-x0)}}).sort((a,b)=>a.a-b.a),n=c.length,sep=Math.min(.95,6.283/n);
  for(let k=0;k<40&&n>1;k++)for(let q=0;q<n;q++){const A=c[q],B=c[(q+1)%n],g=(B.a-A.a+(q==n-1?6.2832:0));if(g<sep){const f=(sep-g)/2;A.a-=f;B.a+=f}}
- casillas=c;const el=document.createElement('canvas');el.className='yo';muestra.replaceChildren(...c.map(q=>{const l=document.createElement('i');l.style.transform=`rotate(${q.a.toFixed(3)}rad)`;return l}),...c.map(q=>{const e=document.createElement('canvas');e.style.transform=`translate(-50%,-50%) translate(${(Math.cos(q.a)*92).toFixed(1)}px,${(Math.sin(q.a)*92).toFixed(1)}px)`;q.e=e;return e}),el);
- pintaDigito(el,i);c.forEach(q=>pintaDigito(q.e,q.j));coloca()}
-function coloca(){const q=donde(elegido),m=130;muestra.style.transform=`translate(${Math.max(Math.min(m,W/2),Math.min(W-Math.min(m,W/2),(q[0]+1)*W/2)).toFixed(1)}px,${Math.max(m,Math.min(H-m,(1-q[1])*H/2)).toFixed(1)}px)`}
+ casillas=c;const el=document.createElement('canvas');el.className='yo';muestra.replaceChildren(...c.map(q=>{const l=document.createElement('i');l.style.transform=`rotate(${q.a.toFixed(3)}rad)`;l.style.setProperty('--c',`rgb(${tinta(q.j)})`);return l}),...c.map(q=>{const e=document.createElement('canvas');e.style.transform=`translate(-50%,-50%) translate(${(Math.cos(q.a)*108).toFixed(1)}px,${(Math.sin(q.a)*108).toFixed(1)}px)`;q.e=e;return e}),el);
+ pintaDigito(el,i,108);c.forEach(q=>pintaDigito(q.e,q.j,60));coloca()}
+function coloca(){const q=donde(elegido),m=146;muestra.style.transform=`translate(${Math.max(Math.min(m,W/2),Math.min(W-Math.min(m,W/2),(q[0]+1)*W/2)).toFixed(1)}px,${Math.max(m,Math.min(H-m,(1-q[1])*H/2)).toFixed(1)}px)`}
 const topa=v=>{const l=Math.max(0,zoomM-1)*.95;return Math.max(-l,Math.min(l,v))};
 return{listo,lienzo,muestra,
- pon(donde){donde.prepend(lienzo,muestra);W=0;zoom=zoomM=1;ox=oxM=oy=oyM=0},
+ // los círculos van sueltos en el body, por encima del título, para que siempre se vean completos
+ pon(donde){donde.prepend(lienzo);document.body.append(muestra);W=0;zoom=zoomM=1;ox=oxM=oy=oyM=0},
  enciende(si){encendido=si;if(!si)elige(-1);anda()},colorea(si){colorM=si?1:0;if(elegido>=0){const i=elegido;elegido=-1;elige(i)}anda()},solo(si){cercaM=si?1:0;anda()},
  toma(){agarrado=true;vaz=vel=0;anda()},gira(dx,dy,dt){const k=3.2/Math.min(W||1,H*1.4||1)/Math.pow(Math.max(1,zoom),.7),a=dx*k,b=dy*k;az+=a;el+=b;if(dt>0){const s=Math.min(1,dt/60);vaz+=(a/dt*1000-vaz)*s;vel+=(b/dt*1000-vel)*s}},suelta(quieto){agarrado=false;if(quieto)vaz=vel=0;vaz=Math.max(-5,Math.min(5,vaz));vel=Math.max(-3,Math.min(3,vel))},
  // zoom alrededor de un punto de la portada (o del centro); al alejarse, el grafo vuelve solo a su sitio
