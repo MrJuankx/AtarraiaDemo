@@ -21,9 +21,29 @@ function inicio(){return `
 <section class="invita" id="inscripcion"><h2 aria-label="¿Y tú qué harás en la era de las máquinas que hablan?"><span class="e" aria-hidden="true">¿Y tú qué harás en la era de las</span>${(innerWidth>700?['Máquinas que hablan?']:['Máquinas','que hablan?']).map(x=>`<span class="capas" aria-hidden="true"><span class="tt" data-max="900"><i class="g">${x.split(' ').map(q=>`<span class="par">${may(q)}<b>${q.toLowerCase()}</b></span>`).join(' ')}</i></span></span>`).join('')}</h2>
 <p class="t">Yo haré lo posible por entenderlas. Por eso me <span class="junto">uno a <span class="placa" role="img" aria-label="AtarraIA">${window.LOGOS.marca}</span></span></p><div class="redes">${[['Canal de YouTube','https://www.youtube.com/@AtarraIAredesneuronales'],['Instagram','https://www.instagram.com/atarraia_unmed/'],['Grupo de WhatsApp','https://chat.whatsapp.com/Dd8RnPsMGdg22x3H3s6vIa']].map(([x,u])=>`<a class="boton tinta" href="${u}" target="_blank" rel="noopener">${x}</a>`).join('')}</div><div class="contacto-fin"><h3>Información de contacto:</h3>${['atarraiaredesneuronales@gmail.edu.co','jccastano07@gmail.com'].map(c=>`<a href="mailto:${c}">${c}</a>`).join('')}</div><div class="cierre">${L.pescador.replaceAll('#fdc224','#000a1d').replaceAll('rgb(245,197,66)','#000a1d')}</div></section></div>`}
 const corta=f=>fecha(f).replace(/^\S+ /,'').replace(' de ',' ');
-function cronograma(){return `<main class="papel prog espacio">${polvo}
-<h1 class="cab" aria-label="Cronograma: Lenguaje y LLMs">${tt('E:Cronograma|c:Lenguaje y LLMs',190)}</h1>
-<ol class="lista">${D.filter(s=>semestre(s)=='2026-2').reverse().map((s,k)=>`<li><a href="#sesion-${s.id}"><span class="num">${rom(k)}</span><span class="rot oro">${corta(s.fecha)}</span><b>${s.titulo}</b></a></li>`).join('')}</ol></main>`}
+// [número, tema, fecha, tipo, expositor, página de la sesión]. Sin tipo: festivo
+const CALENDARIO=[
+[1,'Tenemos que hablar: Seminario de Lenguaje y LLMs','7 de septiembre','Teórica','Joan Salazar','tenemos-que-hablar'],
+[2,'Tokenización','14 de septiembre','Teórica','Joan Salazar','tokenizacion'],
+[3,'Información, entropía y lenguaje','21 de septiembre','Teórica','Juan Camilo Castaño','informacion-entropia-lenguaje'],
+[4,'N-gramas','28 de septiembre','Teórica','Santiago Salcedo, Juan Camilo Castaño','n-gramas'],
+[5,'El futuro de las matemáticas','5 de octubre','Conversatorio','David Blázquez Sanz, Camilo Arias Abad, Óscar Iván Agudelo','futuro-de-las-matematicas'],
+['','Festivo','12 de octubre'],
+[7,'Embeddings','26 de octubre','Teórica','Joan Salazar','embeddings'],
+[8,'Festivo','2 de noviembre'],
+[9,'Redes neuronales','9 de noviembre','Teórica','Joan Salazar','redes-neuronales'],
+[10,'Festivo','16 de noviembre'],
+[11,'Embeddings II','23 de noviembre','Teórica','Juan Camilo Castaño, Andrés Felipe García','embeddings-geometria'],
+[12,'Transformers y atención I','30 de noviembre','Teórica','Santiago Salcedo','atencion-1'],
+[13,'Transformers y atención II','7 de diciembre','Teórica','Joan Salazar','atencion-2'],
+[14,'Transformers y atención III','14 de diciembre','Teórica','Por definir']];
+function cronograma(){const fuera=(u,x)=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`;return `<div class="papel ses">${polvo}
+<main style="padding:clamp(34px,4vw,60px) var(--m) var(--aire)"><div class="enc crono"><h1 aria-label="Cronograma">${window.CRONOGRAMA}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div>
+<h2 class="semestre">2027-1</h2>
+<p class="intro">El objetivo de este semestre es entender a profundidad cómo modelar el lenguaje de manera matemática y computacional. En específico, nos enfocaremos en modelos conocidos como LLMs (Grandes Modelos de Lenguaje), los cuales son modelos de lenguaje modernos que se apoyan sobre el paradigma del Deep Learning. No se necesita ningún prerrequisito para asistir, ni tampoco haber asistido el semestre anterior. ${fuera('https://web.stanford.edu/~jurafsky/slp3/','Clic aquí para acceder al texto guía de este semestre')}.</p>
+<p class="intro">Las sesiones serán</p><div class="cita"><p class="hora">10:00AM</p><p class="dia">Todos los<br>lunes</p><p class="lugar">Aula 43-110, Universidad Nacional <br>de Colombia, Campus el Volador</p></div>
+<p class="intro">El cronograma es tentativo y podrá estar sujeto a cambios según lo consideremos necesario. También puedes consultarlo en la ${fuera('https://docs.google.com/spreadsheets/d/1eosmXTDAsBMHL3bpT-_GoqDiT-bLCEr47ngbs_K0CyA/edit?usp=sharing#gid=333864661','hoja de cálculo del cronograma')}.</p>
+<table class="tabla"><thead><tr><th>Sesión</th><th>Fecha</th><th>Tipo</th><th>Expositor</th></tr></thead><tbody>${CALENDARIO.map(([n,tema,f,tipo,ex,id])=>`<tr${tipo?'':' class="festivo"'}><td class="tema"><span class="n">${n}</span>${id?`<a href="#sesion-${id}">${tema}</a>`:`<span>${tema}</span>`}</td><td class="cuando">${f}</td><td class="tipo">${tipo||'—'}</td><td class="quien">${ex||'—'}</td></tr>`).join('')}</tbody></table></div></main></div>`}
 // un espacio por proyecto. Sin descripción todavía: texto en null
 const PROYECTOS={
 'proyecto-rag':{nombre:'RAG',titulo:'g:RAG',texto:'¿Alguna vez has tenido una duda administrativa en la U y no has sabido cómo resolverla? Estamos diseñando un sistema que tiene el contexto de todas las cosas de la universidad que son de interés para la comunidad, y al cual le puedes hacer preguntas, como a un chatbot.',equipo:'Ramon Colmenares, Gustavo Andrés Bermeo, Nicolas Meza, Thomas Martinez, David Duque y Kelineth Fuentes',enlace:'https://atarraia.github.io/RAG/'},
@@ -96,7 +116,7 @@ function renglones(p){if(!p.matches('.grande>p,.prox .texto,.lamina .t')||p.quer
  setTimeout(()=>{p.innerHTML=html;p.classList.remove('partido')},2000+L.length*75)}
 const ojo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ojo.unobserve(e.target);if(e.target.matches('.tt'))for(const i of e.target.children)i.classList.add('ve');else{renglones(e.target);e.target.classList.add('ve')}}}),{rootMargin:'99999px 0px -7% 0px'});
 function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
- document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.pie-proy>.grande>*,.contacto>.grande,.datos li,.enc .cerebro,.intro,.prox h2,.cita,.prox .texto,.prox>img,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
+ document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.pie-proy>.grande>*,.contacto>.grande,.datos li,.enc .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
