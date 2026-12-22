@@ -1,11 +1,12 @@
 const D=window.DATOS,L=window.LOGOS,I=window.IMGS,T=window.TITULOS,$=(s,e=document)=>e.querySelector(s),app=$('#app');
 // idioma: el contenido se escribe en español y, en inglés, cada texto se cambia por su traducción (EN, en js/ingles.js)
 let ingles=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q=='en'||q=='es')return q=='en';try{return localStorage.getItem('atarraia-idioma')=='en'}catch{return false}})();
-const EN=window.EN,tr=x=>ingles&&EN[x]||x,dib=k=>ingles&&window.TITULOS_EN[k]||window[k];
+if(!window.EN)ingles=false;
+const tr=x=>ingles&&window.EN[x]||x,dib=k=>ingles&&window.TITULOS_EN[k]||window[k];
 const MESES=['January','February','March','April','May','June','July','August','September','October','November','December'],DIAS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-function traduce(x){const k=x.replace(/\s+/g,' ');if(EN[k]!=null)return EN[k];let m;
+function traduce(x){const k=x.replace(/\s+/g,' ');if(window.EN[k]!=null)return window.EN[k];let m;
  if(m=k.match(/^(?:([A-ZÁÉ][a-zé\u00e1]+) )?(\d+) de ([a-z]+)$/)){const i=MES.indexOf(m[3]);if(i>=0)return (m[1]?DIAS[DIA.indexOf(m[1])]+', ':'')+MESES[i]+' '+m[2]}
- if(m=k.match(/^Lámina (\d+)$/))return 'Slide '+m[1];if(m=k.match(/^Afiche de la sesión (.+)$/))return 'Poster for the session '+(EN[m[1]]||m[1]);return x}
+ if(m=k.match(/^Lámina (\d+)$/))return 'Slide '+m[1];if(m=k.match(/^Afiche de la sesión (.+)$/))return 'Poster for the session '+(window.EN[m[1]]||m[1]);return x}
 // traduce los textos y las etiquetas de un trozo de HTML
 const P=h=>ingles?h.replace(/(>|(?:aria-label|alt|title)=")(\s*)([^<>"\s](?:[^<>"]*[^<>"\s])?)/g,(m,a,e,x)=>a+e+traduce(x)):h;
 const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),DIA='Domingo Lunes Martes Miércoles Jueves Viernes Sábado'.split(' ');
@@ -14,16 +15,19 @@ const semestre=s=>s.fecha<'2026-08'?'2026-1':'2026-2';let sem='2026-2';
 
 const n=s=>D.indexOf(s)%4+1,rom=k=>['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv'][k]+'.';
 const may=t=>t.toUpperCase().replace(/CNNS/g,'CNNs').replace(/GANS/g,'GANs').replace(/LLMS/g,'LLMs');
-const tt=(lin,max=400)=>`<span class="tt" data-max="${max}" aria-hidden="true">${tr(lin).split('|').map(l=>`<i class="${l[0]}">${/[gE]/i.test(l[0])||l[0]=='e'?may(l.slice(2).split('~')[0]):l.slice(2).split('~')[0]}${l.includes('~')?`<em>${l.split('~')[1]}</em>`:''}</i>`).join('')}</span>`;
+const tt=(lin,max=400)=>`<span class="tt" data-max="${max}" aria-hidden="true">${tr(lin).split('|').map(l=>`<i class="${l[0]}"><s>${/[gE]/i.test(l[0])||l[0]=='e'?may(l.slice(2).split('~')[0]):l.slice(2).split('~')[0]}${l.includes('~')?`<em>${l.split('~')[1]}</em>`:''}</s></i>`).join('')}</span>`;
 const losa=s=>`<span class="losa v${n(s)}" style="background-image:url(${I['losa'+n(s)]})">${tt(T[s.id],230)}</span>`;
+// los afiches tienen una copia de 540 px para las tarjetas; el navegador elige según la pantalla
+const MINI=window.MINIS||{},fuentes=(k,sizes)=>MINI[k]?`src="${MINI[k]}" srcset="${MINI[k]} 540w, ${I[k]} 1000w" sizes="${sizes}"`:`src="${I[k]}"`;
 const polvo='<div class="polvo"></div>';
 function inicio(){return `
 <div class="papel inicio">${polvo}<section class="portada">
+<div class="mandos"><button type="button" id="ver-titulo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lleno" d="M4.5 5h15v3h-6v11.5h-3V8h-6z"/><path class="tacha" pathLength="1" d="M3 20.5L21 3.5"/></svg></button><button type="button" id="ver-grafo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7L13 4.5L18.5 10L15.5 18.5L7 16.5ZM6 7L15.5 18.5M13 4.5L7 16.5M18.5 10L7 16.5"/><circle cx="6" cy="7" r="2.3"/><circle cx="13" cy="4.5" r="1.9"/><circle cx="18.5" cy="10" r="2.3"/><circle cx="15.5" cy="18.5" r="2.3"/><circle cx="7" cy="16.5" r="1.9"/><path class="tacha" pathLength="1" d="M3 21.5L21 2.5"/></svg></button></div>
 <div class="centro"><h1 class="titulo" aria-label="AtarraIA">${L.titulo}</h1><p class="lema sube d2">Semillero de redes neuronales</p><div class="pescador sube d3" aria-hidden="true">${L.pescador}</div></div></section>
 <section class="carrete" id="acerca" aria-label="Acerca de"><div class="escena"><div class="cielo"></div><div class="pista">
-<article class="lamina"><div class="lienzo l1"><img class="flores" src="${I.flores}" alt="" decoding="async"><h2 aria-label="¿Quiénes somos?">${dib('LAMINAS').quienes}</h2><div class="tx"><p class="t">El semillero es un punto de encuentro para las personas interesadas en las redes neuronales, el deep learning, y la inteligencia artificial. Es el esfuerzo de algunos estudiantes de los pregrados de Ciencias de la Computación, Matemáticas e Ingeniería de Sistemas para comprender la gran tecnología que hoy rige nuestro mundo: La inteligencia artificial.</p><p class="t mas">Conoce más en <a href="https://www.instagram.com/reel/DYV-DPmsRu2/" target="_blank" rel="noopener">nuestro Instagram</a></p></div></div></article>
+<article class="lamina"><div class="lienzo l1"><img class="flores" ${MINI.flores?`srcset="${MINI.flores} 900w, ${I.flores} 1896w" sizes="62vw" `:''}src="${I.flores}" alt="" decoding="async"><h2 aria-label="¿Quiénes somos?">${dib('LAMINAS').quienes}</h2><div class="tx"><p class="t">El semillero es un punto de encuentro para las personas interesadas en las redes neuronales, el deep learning, y la inteligencia artificial. Es el esfuerzo de algunos estudiantes de los pregrados de Ciencias de la Computación, Matemáticas e Ingeniería de Sistemas para comprender la gran tecnología que hoy rige nuestro mundo: la inteligencia artificial.</p><p class="t mas">Conoce más en <a href="https://www.instagram.com/reel/DYV-DPmsRu2/" target="_blank" rel="noopener">nuestro Instagram</a></p></div></div></article>
 <article class="lamina"><div class="lienzo l2"><canvas class="red" aria-hidden="true"></canvas><h2 aria-label="¿Qué hacemos?">${dib('LAMINAS').hacemos}</h2><p class="t">A través de sesiones teóricas semanales, proyectos estudiantiles, charlas, productos de divulgación, buscamos explorar a fondo la inteligencia artificial, tanto desde la técnica como desde lo social; explorando lo que significa vivir en un mundo donde las máquinas hablan.</p></div></article>
-<article class="lamina"><div class="lienzo l3"><div class="dentro"><h2>De todos, para todos</h2><div class="izq"><p class="t">Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.</p><p class="t">Si aún no conoces de redes neuronales, este es el lugar para aprender.</p><p class="t">Si ya sabes al respecto, aquí puedes poner tus conocimientos a correr.</p></div><div class="der"><h3>Requisitos mínimos:</h3><p class="t">Ganas de aprender.</p><h3>Requisitos Recomendados:</h3><p class="t">Álgebra lineal y cálculo diferencial</p></div></div></div></article>
+<article class="lamina"><div class="lienzo l3"><div class="dentro"><h2>De todos, para todos</h2><div class="izq"><p class="t">Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.</p><p class="t">Si aún no conoces de redes neuronales, este es el lugar para aprender.</p><p class="t">Si ya sabes al respecto, aquí puedes poner tus conocimientos a correr.</p></div><div class="der"><h3>Requisitos mínimos:</h3><p class="t">Ganas de aprender.</p><h3>Requisitos recomendados:</h3><p class="t">Álgebra lineal y cálculo diferencial.</p></div></div></div></article>
 <article class="lamina"><div class="lienzo l4"><div class="foto"><span>foto</span></div><h2>Quienes lo hacen posible</h2></div></article>
 </div><div class="paso" role="group" aria-label="Láminas">${['¿Quiénes somos?','¿Qué hacemos?','De todos, para todos','Quienes lo hacen posible'].map((x,i)=>`<button type="button" data-lam="${i}" aria-label="${x}"></button>`).join('')}</div></div></section>
 <section class="invita" id="inscripcion"><h2 aria-label="Y tú... ¿qué harás en la era de las máquinas que hablan?"><span class="e" aria-hidden="true">Y tú...</span><span class="e" aria-hidden="true">¿qué harás en la era de las</span>${(ingles?innerWidth>700?['Machines that talk?']:['Machines','that talk?']:innerWidth>700?['Máquinas que hablan?']:['Máquinas','que hablan?']).map(x=>`<span class="capas" aria-hidden="true"><span class="tt" data-max="900"><i class="g">${x.split(' ').map(q=>`<span class="par">${may(q)}<b>${q.toLowerCase()}</b></span>`).join(' ')}</i></span></span>`).join('')}</h2>
@@ -76,10 +80,10 @@ const juego=([k,,,u])=>`<a class="pres" href="${u}" target="_blank" rel="noopene
 function playgrounds(){return `<div class="papel espacio ses pg">${polvo}
 <main style="padding:clamp(34px,4vw,60px) 0 0"><header class="enc"><h1 aria-label="Playgrounds">${window.TITULO_JUEGOS}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div><p class="intro">A lo largo de la creación de las sesiones también son desarrolladas experiencias que ayudan a entender de manera didáctica los conceptos vistos, o se crean maneras de interactuar con los resultados de los productos creados. Aquí podrás encontrar distintos patios de juego que han resultado de estos esfuerzos.</p></header>
 <div class="catalogo">${JUEGOS.map(j=>`<section>${juego(j)}<h2>${j[1]}</h2><p>${j[2]}</p></section>`).join('')}</div></main></div>`}
-function rejilla(){return D.filter(s=>semestre(s)==sem).map(s=>`<a class="tarjeta" href="#sesion-${s.id}" data-id="${s.id}"><div class="marco">${s.canvas.length?`<img loading="lazy" decoding="async" src="${I[s.canvas[0]]}" alt="">`:losa(s)}</div><time class="sob" datetime="${s.fecha}">${fecha(s.fecha)}</time><h3 class="sob">${s.titulo}</h3></a>`).join('')}
+function rejilla(){return D.filter(s=>semestre(s)==sem).map(s=>`<a class="tarjeta" href="#sesion-${s.id}" data-id="${s.id}"><div class="marco">${s.canvas.length?`<img loading="lazy" decoding="async" ${fuentes(s.canvas[0],'(max-width:700px) 40vw,(max-width:1100px) 32vw,25vw')} alt="">`:losa(s)}</div><time class="sob" datetime="${s.fecha}">${fecha(s.fecha)}</time><h3 class="sob">${s.titulo}</h3></a>`).join('')}
 function sesiones(){return `<div class="papel ses">${polvo}
 <main style="padding:clamp(34px,4vw,60px) var(--m) var(--aire)"><header class="enc"><h1 aria-label="Sesiones">${dib('ENCABEZADO')}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div><p class="intro">Semanalmente nos reunimos para aprender sobre deep learning y redes neuronales, en sesiones lideradas por estudiantes que nos cuentan lo que ellos mismos han aprendido en este proceso. Se preparan diapositivas interactivas, demostraciones de código y visualizaciones que son mostradas en las sesiones. Luego estas sesiones son grabadas y publicadas en nuestro <a href="https://www.youtube.com/@AtarraIAredesneuronales" target="_blank" rel="noopener">canal de YouTube</a>. Para cada sesión, un flyer único es preparado. Algunas sesiones también tienen su propio <a href="#playgrounds">playground</a>, una página interactiva para experimentar con lo visto. Aquí puedes encontrar los flyers, diapositivas, grabaciones y playgrounds de todas nuestras sesiones.</p><p class="intro">También encontrarás registros de charlas, eventos y experiencias especiales organizadas por el semillero.</p></header>
-<section class="prox"><div class="prox-t"><h2>Próxima sesión</h2><div class="cita"><p class="hora">10:00AM</p><p class="dia">Todos los<br>lunes</p><p class="lugar">A partir del<br>próximo semestre</p></div><p class="texto">Terminamos el semestre de lenguaje y LLMs: de los tokens y los <span style="white-space:nowrap">n-gramas</span> a los embeddings, la atención y los transformers. No se necesita ningún prerrequisito, ni haber asistido antes.</p></div><img decoding="async" src="${I.vf0btx}" alt="Volveremos muy pronto, todos los lunes a partir del próximo semestre"></section>
+<section class="prox"><div class="prox-t"><h2>Próxima sesión</h2><div class="cita"><p class="hora">10:00AM</p><p class="dia">Todos los<br>lunes</p><p class="lugar">A partir del<br>próximo semestre</p></div><p class="texto">Terminamos el semestre de lenguaje y LLMs: de los tokens y los <span style="white-space:nowrap">n-gramas</span> a los embeddings, la atención y los transformers. No se necesita ningún prerrequisito, ni haber asistido antes.</p></div><img decoding="async" ${fuentes('vf0btx','(max-width:900px) 60vw,27vw')} alt="Volveremos muy pronto, todos los lunes a partir del próximo semestre"></section>
 <div class="anteriores"><h2 class="sob">Sesiones anteriores</h2><div class="sem" role="group" aria-label="Semestre">${['2026-2','2026-1'].map(x=>`<button data-sem="${x}" aria-pressed="${x==sem}">${x}</button>`).join('')}</div></div><div class="rejilla" id="sesiones-lista">${rejilla()}</div></main></div>`}
 function detalle(id){const s=D.find(x=>x.id==id);if(!s)return sesiones();const k=D.indexOf(s),sig=D[k-1],ant=D[k+1],c=s.canvas;
 const rot=`<div class="esquinas mono"><span>${s.tipo}</span>${![s.tipo,s.tipo+'s',s.tipo+'es'].includes(s.seccion)?`<span>${s.seccion}</span>`:''}<span>${fecha(s.fecha)}</span></div>`,
@@ -91,7 +95,7 @@ pres=s.html&&`<section><h2>Presentación</h2><a class="pres" href="${s.html}" ta
 jg=JUEGOS.filter(j=>j[4]==s.id).map(j=>`<section><h2>Playground</h2>${juego(j)}</section>`).join(''),cuantos=!!grab+!!pres+!!jg;
 return `<div class="papel">${polvo}
 <main style="padding:0 var(--m) var(--aire)"><a class="volver" href="#sesiones" aria-label="Volver a Sesiones"><svg viewBox="0 0 64 30" aria-hidden="true"><path pathLength="1" d="M61 14.2C45 16.6 24 13 4 15.4"/><path pathLength="1" d="M17.5 3.2C13 8 8.6 12 3.6 15.4C9.4 18.4 14.6 22 19 26.8"/></svg></a><article>
-${c.length?`<div class="ficha"><div><button class="afiche" aria-label="Ampliar el afiche"><img id="af" src="${I[c[0]]}" alt="Afiche de la sesión ${s.titulo}"></button>${c.length>1?`<div class="tira">${c.map((x,i)=>`<button data-af="${x}" aria-pressed="${!i}" aria-label="Lámina ${i+1}"><img src="${I[x]}" alt=""></button>`).join('')}</div>`:''}</div><div class="lado">${rot}${titulo}${texto}</div></div>`:`<div class="sin-afiche">${rot}${titulo}${texto}</div>`}
+${c.length?`<div class="ficha"><div><button class="afiche" aria-label="Ampliar el afiche"><img id="af" src="${I[c[0]]}" alt="Afiche de la sesión ${s.titulo}"></button>${c.length>1?`<div class="tira">${c.map((x,i)=>`<button data-af="${x}" aria-pressed="${!i}" aria-label="Lámina ${i+1}"><img loading="lazy" decoding="async" src="${MINI[x]||I[x]}" alt=""></button>`).join('')}</div>`:''}</div><div class="lado">${rot}${titulo}${texto}</div></div>`:`<div class="sin-afiche">${rot}${titulo}${texto}</div>`}
 ${cuantos?`<div class="medios${cuantos>1?'':' uno'}">${grab||''}${pres||''}${jg}</div>`:''}</article>
 <div class="vecinas">${ant?`<a href="#sesion-${ant.id}"><span class="rot">Sesión anterior</span><b>${may(tr(ant.titulo))}</b></a>`:''}${sig?`<a class="der" href="#sesion-${sig.id}"><span class="rot">Sesión siguiente</span><b>${may(tr(sig.titulo))}</b></a>`:''}</div></main></div>`}
 // lleva cada título al ancho de su caja, como en las láminas
@@ -109,8 +113,8 @@ rayas.addEventListener('click',()=>abrePanel(!H.classList.contains('con-panel'))
 panel.addEventListener('click',e=>{const b=e.target.closest('.linea>button');if(b&&b.matches('.idioma'))abrePanel(false);else if(b){const si=b.getAttribute('aria-expanded')!='true';panel.querySelectorAll('.linea>button:not(.idioma)').forEach(o=>pliega(o,o==b&&si))}else if(e.target.closest('a'))abrePanel(false)});
 addEventListener('pointerdown',e=>{if(!H.contains(e.target))abrePanel(false)});addEventListener('keydown',e=>{if(e.key=='Escape'&&H.classList.contains('con-panel')){abrePanel(false);rayas.focus()}});
 matchMedia('(min-width:901px)').addEventListener('change',()=>abrePanel(false));
-let t=null,cajas=null,cuadro=0,antes=0;
-function mide(){enlaces.forEach(a=>a.style.transform='');const m=$('.marca',H).getBoundingClientRect(),g=$('.titulo'),q=g&&g.getBoundingClientRect(),W=document.documentElement.clientWidth,ancha=W>900;
+let t=null,cajas=null,cuadro=0,antes=0,tp=null;const velo=$('.velo',H),ancho=matchMedia('(min-width:901px)'),TACTIL=matchMedia('(max-width:900px),(hover:none) and (pointer:coarse)');
+function mide(){tp=null;enlaces.forEach(a=>a.style.transform='');const m=$('.marca',H).getBoundingClientRect(),g=$('.titulo'),q=g&&g.getBoundingClientRect(),W=document.documentElement.clientWidth,ancha=W>900;
  // sitio de cada enlace en la portada: todos en fila y centrados; se separan en dos grupos cuando sube el logo
  const r=enlaces.map(a=>a.getBoundingClientRect()),sep=Math.min(40,W*.028);let x=(W-r.reduce((s,q)=>s+q.width,sep*(r.length-1)))/2;const dx=r.map(q=>{const d=ancha?x-q.left:0;x+=q.width+sep;return d})
  cajas={m:{x:m.left,y:m.top,k:m.width/142.1},g:g?{x:q.left,y:q.top+scrollY,k:q.width/204.24}:cajas&&cajas.g||{x:W*.27,y:innerHeight*.25,k:W*.46/204.24},dx,dy:ancha?Math.min(48,innerHeight*.045):0}}
@@ -122,39 +126,47 @@ const letreros=(()=>{const o=[],w=document.createTreeWalker(H,NodeFilter.SHOW_TE
 function rotula(){document.documentElement.lang=ingles?'en':'es';letreros.forEach(([n,x])=>n.data=tr(x));avisos.forEach(([e,x])=>e.setAttribute('aria-label',tr(x)));
  H.querySelectorAll('.idioma').forEach(b=>{const corto=b.closest('nav');(b.firstElementChild||b).textContent=corto?(ingles?'ES':'EN'):(ingles?'Español':'English');b.lang=ingles?'es':'en';b.setAttribute('aria-label',ingles?'Ver la página en español':'View this page in English')})}
 rotula();
-H.addEventListener('click',e=>{if(!e.target.closest('.idioma'))return;const pasa=()=>{ingles=!ingles;try{localStorage.setItem('atarraia-idioma',ingles?'en':'es')}catch{}
+// la traducción solo se descarga cuando hace falta: al acercarse al botón o al tocarlo
+let baja=null;const traeIngles=()=>window.EN?Promise.resolve():baja||(baja=new Promise((si,no)=>{const s=document.createElement('script');s.src=window.RUTA_INGLES;s.onload=si;s.onerror=()=>{baja=null;no()};document.head.append(s)}));
+for(const n of ['pointerover','focusin'])H.addEventListener(n,e=>{if(e.target.closest('.idioma'))traeIngles().catch(()=>{})});
+H.addEventListener('click',async e=>{if(!e.target.closest('.idioma'))return;try{await traeIngles()}catch{return}const pasa=()=>{ingles=!ingles;try{localStorage.setItem('atarraia-idioma',ingles?'en':'es')}catch{}
   try{const u=new URL(location.href);ingles?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(history.state,'',u)}catch{}
   const v=vista;rotula();sitio[v]=scrollY;vista='';activa=null;ir(v,true)};document.startViewTransition?document.startViewTransition(pasa):pasa()});
-function tacha(){let q=vista=='inicio'?'':vista.replace(/^sesion-.*/,'sesiones').replace(/^(proyecto-.*|participar)$/,'proyectos').replace('playgrounds','mas');if(!q){const e=document.getElementById('acerca');if(e&&e.getBoundingClientRect().top<innerHeight*.42)q='inicio'}
+function tacha(){let q=vista=='inicio'?'':vista.replace(/^sesion-.*/,'sesiones').replace(/^(proyecto-.*|participar)$/,'proyectos').replace('playgrounds','mas');if(!q&&Q&&Q.ini-scrollY<innerHeight*.42)q='inicio';
  if(q===activa)return;activa=q;rotulos.forEach((a,n)=>{const id=a.dataset.id||a.hash.slice(1),si=id==q,v=$('svg',a);if(si){a.setAttribute('aria-current',vista=='inicio'?'true':'page');const L=TACHO[id],k=vez[id]=(vez[id]??-1)+1,z=window.TACHONES[L[k%L.length]];if(v)v.remove();
   a.insertAdjacentHTML('beforeend',`<svg class="tachon" viewBox="${z.vb.join(' ')}" preserveAspectRatio="none" aria-hidden="true" style="height:${Math.min(2.5,1.3+z.vb[3]/z.vb[2]*2).toFixed(2)}em"><mask id="tm-${n}-${k}" maskUnits="userSpaceOnUse" x="${z.vb[0]-60}" y="${z.vb[1]-60}" width="${z.vb[2]+120}" height="${z.vb[3]+120}"><path class="guia g0" pathLength="1" d="${z.g}" style="stroke-width:${z.a}"/></mask><path mask="url(#tm-${n}-${k})" d="${z.d}"/></svg>`)}
   else{a.removeAttribute('aria-current');if(v){v.classList.add('sale');setTimeout(()=>v.remove(),260)}}})}
 const meta=()=>vista=='inicio'?Math.min(1,Math.max(0,scrollY/(innerHeight*.58))):1;
-function pinta(){const{m,g,dx,dy}=cajas,e=t*t*(3-2*t)*.55+t*.45,f=suave((t-.12)/.88),kx=mezcla(g.k*204.24,m.k*142.1,e),X=mezcla(g.x+g.k*102.12,m.x+m.k*71.05,e),Y=mezcla(g.y,m.y,e),alto=mezcla(g.k*63.5,m.k*12.4,e);
- window.METAMORFOSIS.forEach(([,a,b],i)=>{let d='';a.forEach((s,j)=>{const z=b[j];for(let n=0;n<s.length;n+=2){const u=mezcla(s[n]/204.24,z[n]/142.1,f)-.5,v=mezcla(s[n+1]/63.5,z[n+1]/12.4,f);d+=(n==0?'M':n%6==2?'C':' ')+(X+u*kx).toFixed(2)+' '+(Y+v*alto).toFixed(2)}d+='Z'});trazos[i].setAttribute('d',d)});
- const u=suave(t/.62);enlaces.forEach((a,i)=>a.style.transform=`translate(${(dx[i]*(1-u)).toFixed(2)}px,${(dy*(1-u)).toFixed(2)}px)`);
- H.style.setProperty('--fondo',vista=='inicio'?suave((t-.72)/.28):suave(scrollY/90));H.classList.toggle('lista-ya',t>.9);
+// las curvas de cada letra, en un solo arreglo por letra: el camino se arma sin crear objetos
+const LETRAS=window.METAMORFOSIS.map(([,a,b])=>a.map((s,j)=>({n:s.length,a:Float32Array.from(s,(v,i)=>v/(i%2?63.5:204.24)),b:Float32Array.from(b[j],(v,i)=>v/(i%2?12.4:142.1))})));
+let veloA=-1;function pintaVelo(){const v=Math.round((vista=='inicio'?suave((t-.72)/.28):suave(scrollY/90))*100)/100;if(v!=veloA)velo.style.opacity=veloA=v}
+function pinta(){pintaVelo();if(t===tp)return;tp=t;const{m,g,dx,dy}=cajas,e=t*t*(3-2*t)*.55+t*.45,f=suave((t-.12)/.88),kx=mezcla(g.k*204.24,m.k*142.1,e),X=mezcla(g.x+g.k*102.12,m.x+m.k*71.05,e)-kx/2,Y=mezcla(g.y,m.y,e),alto=mezcla(g.k*63.5,m.k*12.4,e);
+ LETRAS.forEach((l,i)=>{let d='';for(const{n,a,b}of l){for(let k=0;k<n;k+=2)d+=(k==0?'M':k%6==2?'C':' ')+Math.round((X+(a[k]+(b[k]-a[k])*f)*kx)*20)/20+' '+Math.round((Y+(a[k+1]+(b[k+1]-a[k+1])*f)*alto)*20)/20;d+='Z'}trazos[i].setAttribute('d',d)});
+ if(ancho.matches){const u=1-suave(t/.62);enlaces.forEach((a,i)=>a.style.transform=u?`translate(${(dx[i]*u).toFixed(2)}px,${(dy*u).toFixed(2)}px)`:'')}
+ H.classList.toggle('lista-ya',t>.9);V.classList.toggle('oculto',solo&&vista=='inicio'&&t<.6);
  const l=$('.lema'),p=$('.pescador');if(l){l.style.opacity=1-suave(t/.15);p.style.opacity=1-suave((t-.15)/.5)}}
 function anda(ahora){const dt=Math.min(.05,(ahora-antes)/1000||.016);antes=ahora;const q=meta();t=t+(q-t)*(1-Math.exp(-dt*11));if(Math.abs(q-t)<.0004)t=q;pinta();cuadro=t==q?0:requestAnimationFrame(anda)}
-function mueve(){if(!cuadro){antes=performance.now();cuadro=requestAnimationFrame(anda)}}
+function mueve(){if(t!==null&&t===tp&&meta()===t)return pintaVelo();if(!cuadro){antes=performance.now();cuadro=requestAnimationFrame(anda)}}
 // al terminar de dibujarse, el trazo queda sin máscara
 addEventListener('animationend',e=>{if(e.animationName!='traza-guia')return;const m=e.target.closest('mask');m.listos=(m.listos||0)+1;if(m.listos<m.children.length)return;document.querySelectorAll(`[mask="url(#${m.id})"]`).forEach(g=>{g.dataset.mask=g.getAttribute('mask');g.removeAttribute('mask')})});
-addEventListener('scroll',()=>{mueve();tacha();lleva();asienta()},{passive:true});let anC=innerWidth;addEventListener('resize',()=>{mide();mueve();if(innerWidth!=anC||innerWidth>900){anC=innerWidth;centra()}lleva()});document.fonts.ready.then(()=>{mide();mueve();centra()});
+addEventListener('scroll',()=>{mueve();tacha();if(Q){lleva();asienta()}},{passive:true});let anC=innerWidth;addEventListener('resize',()=>{const w=innerWidth!=anC;if(!w&&TACTIL.matches)return;anC=innerWidth;tantea();mide();mueve();centra();lleva()});document.fonts.ready.then(()=>{tantea();mide();mueve();centra()});
 const ESPACIOS={inicio,sesiones,cronograma,participar,playgrounds};for(const id in PROYECTOS)ESPACIOS[id]=()=>proyecto(id);let vista='',ruta='';
 // aparición de los elementos al entrar en pantalla, escalonada por columna
 // parte un párrafo en renglones para que cada uno suba desde su propia línea; al terminar vuelve a quedar como estaba
-function renglones(p){if(!p.matches('.grande>p,.prox .texto,.lamina .t')||p.querySelector('a'))return;const html=p.innerHTML,u=[];
+function renglones(p){if(!p.matches('.grande>p,.prox .texto')||p.querySelector('a'))return;const html=p.innerHTML,u=[];
  [...p.childNodes].forEach(n=>{if(n.nodeType==1)return u.push(n);const f=document.createDocumentFragment();n.data.split(/(\s+)/).forEach(w=>{if(!w.trim())return f.append(w);const s=document.createElement('span');s.textContent=w;u.push(s);f.append(s)});n.replaceWith(f)});
  const L=[];let y=null;u.forEach(e=>{const q=e.getBoundingClientRect(),c=q.top+q.height/2;if(y===null||Math.abs(c-y)>q.height*.5){L.push([]);y=c}L[L.length-1].push(e.textContent)});
- p.classList.add('partido');p.replaceChildren(...L.flatMap((l,i)=>{const s=document.createElement('span');s.className='ren';s.style.animationDelay=`calc(var(--d,0s) + ${(i*.075).toFixed(3)}s)`;s.textContent=l.join(' ');return i?[' ',s]:[s]}));
+ p.classList.add('partido');p.replaceChildren(...L.flatMap((l,i)=>{const s=document.createElement('span');s.className='ren';s.style.animationDelay=`calc(var(--d,0s) + ${(i*.075).toFixed(3)}s)`;const b=document.createElement('s');b.textContent=l.join(' ');b.style.animationDelay=s.style.animationDelay;s.append(b);return i?[' ',s]:[s]}));
  setTimeout(()=>{p.innerHTML=html;p.classList.remove('partido')},2000+L.length*75)}
-const ojo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ojo.unobserve(e.target);if(e.target.matches('.tt'))for(const i of e.target.children)i.classList.add('ve');else{renglones(e.target);e.target.classList.add('ve')}}}),{rootMargin:'99999px 0px -7% 0px'});
+const ojo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ojo.unobserve(e.target);if(e.target.matches('.tt')){for(const i of e.target.children)i.classList.add('ve');setTimeout(()=>{for(const i of e.target.children)i.classList.add('ya')},2600)}else{renglones(e.target);e.target.classList.add('ve')}}}),{rootMargin:'99999px 0px -7% 0px'});
 function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
  document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.equipo li,.proy .accion,.catalogo section,.contacto>.grande,.invita .barca,.datos li,.enc .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
-const LERP=.07,lenis=new Lenis({respectReducedMotion:false,naiveDimensions:true,virtualScroll:e=>engancha(e),lerp:LERP,wheelMultiplier:.9,autoRaf:true}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
+const LERP=.07,lenis=new Lenis({respectReducedMotion:false,naiveDimensions:true,virtualScroll:e=>engancha(e),lerp:LERP,wheelMultiplier:.9,autoRaf:false}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
+// el reloj de Lenis solo corre mientras hay movimiento: en reposo la página no gasta nada
+{let id=0,quedan=0;const late=()=>{quedan=20;if(!id){lenis.time=0;id=requestAnimationFrame(function q(ah){lenis.raf(ah);id=lenis.isScrolling=='smooth'||--quedan>0?requestAnimationFrame(q):0})}},va=lenis.scrollTo.bind(lenis);lenis.scrollTo=(...a)=>{const o=va(...a);late();return o};addEventListener('wheel',late,{passive:true})}
 // si la columna del título cambia de ancho (por ejemplo, al cargar el afiche), el título se vuelve a medir
 let anl=0;const cajon=new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w!=anl){anl=w;ajusta()}});
 // listas de Proyectos y Más: se abren al pasar el cursor, al tocar o con el teclado
@@ -167,27 +179,59 @@ addEventListener('pointerdown',e=>{if(!menu.contains(e.target))despliega(false)}
 menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))despliega(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&menu.classList.contains('abierto')){despliega(false);abre.focus()}});
 hoja.addEventListener('click',()=>despliega(false))});
-/* Carrusel de «Acerca de»: la escena queda fija y el scroll recorre las láminas sin bloquearse nunca.
-   Cada giro de la rueda mueve la pista al instante; al soltar, se asienta en la lámina que sigue. Un giro rápido la atraviesa y sale. */
-let iman=0,sentido=1,yAntes=0,reposo=0,dedo=false;
-const carrete=()=>{const c=$('.carrete');if(!c)return null;const paso=(c.offsetHeight-$('.escena',c).offsetHeight)/3,ini=c.getBoundingClientRect().top+scrollY;return{c,paso,ini,fin:ini+3*paso}};
+/* Trazos: cada uno se pinta en un lienzo siguiendo su guía, y por cuadro solo se toca el pedacito nuevo.
+   Al terminar, el lienzo se quita y queda el dibujo vectorial. */
+const TRAZO=(()=>{const vivos=new Map(),lienzo=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c};let id=0,S=null,sx=null;
+ const planas=new Map(),aplana=d=>{if(planas.has(d))return planas.get(d);const v=d.match(/-?[\d.]+/g).map(Number),P=[v[0],v[1],0];let l=0;for(let i=2;i+5<v.length;i+=6){const x0=v[i-2],y0=v[i-1],n=Math.max(2,Math.min(10,Math.ceil(Math.hypot(v[i+4]-x0,v[i+5]-y0)/7)));for(let k=1;k<=n;k++){const t=k/n,q=1-t,a=q*q*q,b=3*q*q*t,c=3*q*t*t,e=t*t*t,x=a*x0+b*v[i]+c*v[i+2]+e*v[i+4],y=a*y0+b*v[i+1]+c*v[i+3]+e*v[i+5],j=P.length;l+=Math.hypot(x-P[j-3],y-P[j-2]);P.push(x,y,l)}}const o={P,l};planas.set(d,o);return o};
+ // misma aceleración que cubic-bezier(.4,.1,.4,1)
+ const ritmo=u=>{if(u<=0)return 0;if(u>=1)return 1;let a=0,b=1,t=u;for(let i=0;i<14;i++){t=(a+b)/2;const q=1-t;3*q*q*t*.4+3*q*t*t*.4+t*t*t<u?a=t:b=t}const q=1-t;return 3*q*q*t*.1+3*q*t*t+t*t*t};
+ // separa las piezas (dibujo + guías) y retira las máscaras del documento
+ function lee(svg){if(svg._tz)return svg._tz;const z=svg._tz={piezas:[],sobre:[]};svg.querySelectorAll('[mask]').forEach(g=>{const m=svg.querySelector('#'+g.getAttribute('mask').slice(5,-1)),G=[...m.querySelectorAll('.guia')];
+   if(!G.length)return z.sobre.push({m,g});g.removeAttribute('mask');m.remove();if($('.mini',g))return;g.style.visibility='hidden';
+   z.piezas.push({g,guias:G.map(e=>({...aplana(e.getAttribute('d')),w:parseFloat(e.style.strokeWidth),t0:parseFloat(e.style.getPropertyValue('--t0')),t:parseFloat(e.style.getPropertyValue('--t'))}))})});return z}
+ const quita=svg=>{const a=vivos.get(svg);if(a){a.c.remove();vivos.delete(svg)}},muestra=(svg,si)=>lee(svg).piezas.forEach(p=>p.g.style.visibility=si?'':'hidden');
+ function dibuja(svg){const z=lee(svg);if(!z.piezas.length)return;quita(svg);const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;if(!r.width)return muestra(svg,true);muestra(svg,false);
+  const k=r.width/vb.width*Math.min(devicePixelRatio||1,2),B=[1e9,1e9,-1e9,-1e9],pz=z.piezas.map(p=>{const b=p.g.getBBox(),x=b.x-2,y=b.y-2,X=b.x+b.width+2,Y=b.y+b.height+2;B[0]=Math.min(B[0],x);B[1]=Math.min(B[1],y);B[2]=Math.max(B[2],X);B[3]=Math.max(B[3],Y);return{p,x,y,X,Y}});
+  const c=lienzo(Math.ceil((B[2]-B[0])*k),Math.ceil((B[3]-B[1])*k)),e=r.width/vb.width;c.className='lienzo-trazo';c.style.cssText=`width:${(c.width/k*e).toFixed(2)}px;height:${(c.height/k*e).toFixed(2)}px`;svg.after(c);const o=(c.offsetParent||document.body).getBoundingClientRect();c.style.left=(r.left-o.left+(B[0]-vb.x)*e).toFixed(2)+'px';c.style.top=(r.top-o.top+(B[1]-vb.y)*e).toFixed(2)+'px';
+  // letras que quedan por delante del trazo: ahí se recorta
+  let R=null;if(z.sobre.length){R=lienzo(c.width,c.height);const x=R.getContext('2d');x.setTransform(k,0,0,k,-B[0]*k,-B[1]*k);z.sobre.forEach(({m,g})=>{m.querySelectorAll('path').forEach(q=>{const d=new Path2D(q.getAttribute('d')),a=q.getAttribute('stroke-width');if(a){x.lineWidth=+a;x.lineJoin='round';x.stroke(d)}else x.fill(d)});x.globalCompositeOperation='source-in';const L=new Path2D;g.querySelectorAll('.letras path').forEach(q=>L.addPath(new Path2D(q.getAttribute('d'))));x.fill(L)})}
+  const piezas=pz.map(({p,x,y,X,Y})=>{const ox=Math.floor((x-B[0])*k),oy=Math.floor((y-B[1])*k),w=Math.ceil((X-x)*k)+1,h=Math.ceil((Y-y)*k)+1,A=lienzo(w,h),a=A.getContext('2d');a.setTransform(k,0,0,k,-B[0]*k-ox,-B[1]*k-oy);
+   p.g.querySelectorAll('path').forEach(q=>{a.fillStyle=getComputedStyle(q).fill;a.fill(new Path2D(q.getAttribute('d')),'evenodd')});if(R){a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='destination-out';a.drawImage(R,-ox,-oy)}
+   const M=lienzo(w,h),m=M.getContext('2d');m.setTransform(k,0,0,k,-B[0]*k-ox,-B[1]*k-oy);m.lineCap=m.lineJoin='round';return{ox,oy,w,h,A,M,m,on:false,guias:p.guias.map(g=>({...g,s:0,i:0}))}});
+  vivos.set(svg,{c,x:c.getContext('2d'),k,B,piezas,ini:0});if(!id)id=requestAnimationFrame(cuadro)}
+ function cuadro(ah){id=0;for(const[svg,a]of vivos){if(!a.c.isConnected){vivos.delete(svg);continue}if(!a.ini)a.ini=ah;const t=(ah-a.ini)/1000,{k,B}=a;let falta=false;
+   for(const p of a.piezas){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const g of p.guias){if(g.s>=g.l)continue;falta=true;const s=ritmo((t-g.t0)/g.t)*g.l;if(s<=g.s)continue;const P=g.P;p.m.lineWidth=g.w;p.m.beginPath();const pt=v=>{while(g.i+5<P.length&&P[g.i+5]<v)g.i+=3;const i=g.i,q=Math.min(1,(v-P[i+2])/((P[i+5]-P[i+2])||1)),x=P[i]+(P[i+3]-P[i])*q,y=P[i+1]+(P[i+4]-P[i+1])*q;x0=Math.min(x0,x-g.w);y0=Math.min(y0,y-g.w);x1=Math.max(x1,x+g.w);y1=Math.max(y1,y+g.w);return[x,y]};
+     p.m.moveTo(...pt(g.s));const de=g.i;const fin=pt(s);for(let i=de+3;i<=g.i;i+=3)p.m.lineTo(P[i],P[i+1]),x0=Math.min(x0,P[i]-g.w),y0=Math.min(y0,P[i+1]-g.w),x1=Math.max(x1,P[i]+g.w),y1=Math.max(y1,P[i+1]+g.w);p.m.lineTo(...fin);p.m.stroke();g.s=s;p.on=true}
+    if(x1<x0)continue;const X=Math.max(p.ox,Math.floor((x0-B[0])*k)),Y=Math.max(p.oy,Math.floor((y0-B[1])*k)),w=Math.min(p.ox+p.w,Math.ceil((x1-B[0])*k))-X,h=Math.min(p.oy+p.h,Math.ceil((y1-B[1])*k))-Y;if(w<=0||h<=0)continue;
+    if(!S||S.width<w||S.height<h){S=lienzo(Math.max(w,S?S.width:0),Math.max(h,S?S.height:0));sx=S.getContext('2d')}a.x.clearRect(X,Y,w,h);
+    for(const q of a.piezas){if(!q.on||q.ox>=X+w||q.oy>=Y+h||q.ox+q.w<=X||q.oy+q.h<=Y)continue;sx.globalCompositeOperation='source-over';sx.clearRect(0,0,w,h);sx.drawImage(q.M,q.ox-X,q.oy-Y);sx.globalCompositeOperation='source-in';sx.drawImage(q.A,q.ox-X,q.oy-Y);a.x.drawImage(S,0,0,w,h,X,Y,w,h)}}
+   if(!falta){quita(svg);muestra(svg,true)}}
+  if(vivos.size)id=requestAnimationFrame(cuadro);else S=sx=null}
+ addEventListener('resize',()=>[...vivos.keys()].forEach(s=>{quita(s);muestra(s,true)}));
+ return{lee,dibuja,oculta(svg){quita(svg);muestra(svg,false)}}})();
+/* Letras de los títulos dibujados: mientras suben, cada una va en su propia capa, así solo se mueven y no se vuelven a pintar */
+function suben(svg){const L=[...svg.querySelectorAll('.letras')].filter(g=>!g.closest('[mask]')).flatMap(g=>[...g.querySelectorAll('path')]);if(!L.length)return;const vb=svg.viewBox.baseVal,b=L.map(p=>p.getBBox()),y0=Math.min(...b.map(q=>q.y))-3,y1=Math.max(...b.map(q=>q.y+q.height))+3,al=y1-y0,caja=document.createElement('div');caja.className='suben';
+ caja.style.cssText=`left:0;width:100%;top:${((y0-vb.y)/vb.height*100).toFixed(3)}%;height:${(al/vb.height*100).toFixed(3)}%`;
+ caja.innerHTML=L.map((p,i)=>`<svg viewBox="${(b[i].x-2).toFixed(1)} ${y0.toFixed(1)} ${(b[i].width+4).toFixed(1)} ${al.toFixed(1)}" style="--i:${i};left:${((b[i].x-2-vb.x)/vb.width*100).toFixed(3)}%;width:${((b[i].width+4)/vb.width*100).toFixed(3)}%"><path d="${p.getAttribute('d')}"/></svg>`).join('');
+ svg.classList.add('subiendo');svg.after(caja);setTimeout(()=>{svg.classList.remove('subiendo');caja.remove()},1700+L.length*55)}
+/* Carrusel de «Acerca de».
+   En computador la escena queda fija y el scroll recorre las láminas sin bloquearse nunca: cada giro de la rueda mueve la pista al instante y al soltar se asienta en la lámina que sigue.
+   En celular la página baja de largo y las láminas se pasan deslizando de lado, con el desplazamiento propio del navegador. */
+let iman=0,sentido=1,yAntes=0,reposo=0,Q=null,xAntes=null;
+// medidas del carrusel: se toman una vez y se guardan, para no preguntarlas en cada cuadro
+function tantea(){const c=$('.carrete');if(!c)return Q=null;const r=c.getBoundingClientRect(),paso=(r.height-innerHeight)/3,ini=r.top+scrollY;xAntes=null;return Q={c,pista:$('.pista',c),ancho:c.clientWidth,paso,ini,fin:ini+3*paso}}
+const carrete=()=>TACTIL.matches?null:Q;new ResizeObserver(()=>{if(Q)tantea()}).observe(document.body);
 const destino=()=>lenis.isScrolling=='smooth'?lenis.targetScroll:scrollY;
 const desliza=(y,lerp=.1)=>lenis.scrollTo(y,{lerp,force:true,programmatic:false});
-function va(k){const q=carrete();if(q)desliza(q.ini+Math.max(0,Math.min(3,k))*q.paso)}
+function va(k){if(!Q)return;k=Math.max(0,Math.min(3,k));if(TACTIL.matches)Q.pista.scrollTo({left:k*Q.pista.clientWidth,behavior:'smooth'});else desliza(Q.ini+k*Q.paso)}
 // lámina en la que termina el movimiento: basta con avanzar un poco para pasar a la siguiente
 const cae=(p,s)=>{const k=Math.floor(p),r=p-k;return k+(s>0?r>.12:r>.88)};
-function lleva(){const q=carrete();if(!q)return;const p=Math.max(0,Math.min(3,(scrollY-q.ini)/q.paso)),k=Math.min(2,Math.floor(p)),x=k+(p-k)*.6+suave(p-k)*.4,W=q.c.clientWidth,H=innerHeight;
- $('.pista',q.c).style.transform=`translate3d(${(-x*W).toFixed(2)}px,0,0)`;$('.cielo',q.c).style.transform=`translate3d(${(-x*W*.12).toFixed(2)}px,0,0)`;
- const cerca=scrollY>q.ini-H*.35,dentro=scrollY>q.ini-H&&scrollY<q.fin+H;
- // los trazos se dibujan al llegar a la lámina, y otra vez cada vez que se vuelve a ella
- q.c.querySelectorAll('.lamina').forEach((l,i)=>{const d=Math.abs(x-i),v=l.classList.contains('viva');
-  if(!v&&cerca&&d<.4){l.querySelectorAll('mask').forEach(m=>m.listos=0);l.querySelectorAll('[data-mask]').forEach(g=>g.setAttribute('mask',g.dataset.mask));l.classList.add('viva');if(i==1)RED.empieza();if(!l.dataset.vista){l.dataset.vista=1;l.querySelectorAll('.t').forEach(renglones)}}
-  else if(v&&(d>.97||!dentro))l.classList.remove('viva')});
- const a=Math.round(x);q.c.querySelectorAll('.paso button').forEach((b,i)=>i==a?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
- RED.anda(cerca&&scrollY<q.fin&&x>.04&&x<1.96);
- // el grano no pasa por encima de la foto
- let r='';if(x>2){const f=$('.foto',q.c).getBoundingClientRect(),w=innerWidth,h=innerHeight,v=t=>t.toFixed(1);if(f.bottom>0&&f.top<h&&f.left<w)r=`path(evenodd,"M0 0H${w}V${h}H0ZM${v(f.left)} ${v(f.top)}H${v(f.right)}V${v(f.bottom)}H${v(f.left)}Z")`}
- document.querySelectorAll('.grano').forEach(g=>{if(g.style.clipPath!=r)g.style.clipPath=r})}
+let marcada=-1;function marca(k){if(k==marcada||!Q)return;marcada=k;Q.c.querySelectorAll('.paso button').forEach((b,i)=>i==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+function lleva(){const q=carrete();if(!q)return;const p=Math.max(0,Math.min(3,(scrollY-q.ini)/q.paso));if(p===xAntes)return;xAntes=p;const k=Math.min(2,Math.floor(p)),x=k+(p-k)*.6+suave(p-k)*.4;q.pista.style.transform=`translate3d(${(-x*q.ancho).toFixed(1)}px,0,0)`;marca(Math.round(x))}
+// los trazos se dibujan al llegar a la lámina, y otra vez cada vez que se vuelve a ella
+const vigila=new IntersectionObserver(es=>es.forEach(({target:l,intersectionRatio:x})=>{const v=l.classList.contains('viva');if(!v&&x>.42){l.classList.add('viva');l.querySelectorAll('svg.con-trazo').forEach(TRAZO.dibuja)}else if(v&&x<.03){l.classList.remove('viva');l.querySelectorAll('svg.con-trazo').forEach(TRAZO.oculta)}}),{threshold:[0,.03,.42,.5]});
+function montaCarrusel(){marcada=-1;vigila.disconnect();if(!tantea())return;Q.pista.style.transform='';Q.pista.scrollLeft=0;marca(0);Q.pista.addEventListener('scroll',e=>{if(TACTIL.matches)marca(Math.round(e.target.scrollLeft/e.target.clientWidth))},{passive:true});RED($('.red'));centra();document.querySelectorAll('.lamina').forEach(l=>vigila.observe(l));lleva()}
+TACTIL.addEventListener('change',()=>{if(Q){Q.pista.style.transform='';Q.pista.scrollLeft=0;tantea();centra();lleva()}});
 // centra en la pantalla lo que se ve de cada lámina (sin contar flores ni red)
 function centra(){document.querySelectorAll('.lamina').forEach((l,i)=>{const z=$('.lienzo',l);z.style.translate='';const par=i==2&&innerWidth>900?[...l.querySelectorAll('.izq,.der')]:[];par.forEach(e=>e.style.translate='');
  const caja=es=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;es.forEach(e=>{let r=[e.getBoundingClientRect()];if(e.matches('p,h3')){const g=document.createRange();g.selectNodeContents(e);r=[...g.getClientRects()]}r.forEach(r=>{if(r.width){a=Math.min(a,r.left);b=Math.max(b,r.right);c=Math.min(c,r.top);d=Math.max(d,r.bottom)}})});return[a,b,c,d]};
@@ -195,7 +239,7 @@ function centra(){document.querySelectorAll('.lamina').forEach((l,i)=>{const z=$
  z.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;
  if(par.length){const[a,b]=caja([...l.querySelectorAll('.izq p,.der p,.der h3')]);par.forEach(e=>e.style.translate=`${(L.left+L.width/2-(a+b)/2).toFixed(1)}px 0`)}})}
 let ultima=0,racha=0,resto=0;
-function engancha({deltaX,deltaY:d,event:e}){if(e.type!='wheel')return true;lenis.options.lerp=LERP;if(vista!='inicio'||e.ctrlKey||!d||Math.abs(deltaX)>Math.abs(d))return true;
+function engancha({deltaX,deltaY:d,event:e}){if(e.type!='wheel')return true;lenis.options.lerp=LERP;if(TACTIL.matches||vista!='inicio'||e.ctrlKey||!d||Math.abs(deltaX)>Math.abs(d))return true;
  const ahora=performance.now(),pausa=ahora-ultima,q=carrete(),de=destino(),para=()=>{if(e.cancelable)e.preventDefault();return false};ultima=ahora;racha=pausa<70?racha+1:0;if(pausa>160)resto=0;
  const a=de+d*lenis.options.wheelMultiplier*(racha>4&&Math.abs(d)>50?2.3:1);clearTimeout(iman);   // girando rápido, avanza más
  // al entrar se detiene justo en la primera lámina (o en la última, si se viene de abajo) y absorbe lo que sobre de ese giro, hasta dos pasos de rueda
@@ -204,48 +248,38 @@ function engancha({deltaX,deltaY:d,event:e}){if(e.type!='wheel')return true;leni
  if(resto>0){resto-=Math.abs(d);return para()}
  if(de<q.ini-1||de>q.fin+1||(a<=q.ini&&de<=q.ini+1)||(a>=q.fin&&de>=q.fin-1))return true;
  desliza(a,.1);if(a>q.ini&&a<q.fin)iman=setTimeout(()=>{const p=(destino()-q.ini)/q.paso;if(p>0&&p<3)va(cae(p,d))},180);return para()}
-function asienta(){sentido=scrollY>yAntes?1:scrollY<yAntes?-1:sentido;yAntes=scrollY;if(fuera&&!dedo&&frena())return;clearTimeout(reposo);reposo=setTimeout(()=>{const q=carrete();if(!q||dedo||lenis.isScrolling=='smooth')return;const p=(scrollY-q.ini)/q.paso;if(p>.004&&p<2.996&&Math.abs(p-Math.round(p))>.004)va(cae(p,sentido))},110)}
-/* Con el dedo: dentro del carrusel cada gesto, vertical u horizontal, mueve una sola lámina y siempre termina en una completa.
-   Un impulso que viene de afuera se detiene en la primera lámina (o en la última, si viene de abajo). */
-let fuera=0,gesto=null;
-const calza=y=>setTimeout(()=>desliza(y,.16));   // después de que Lenis procese el fin del toque
-function frena(){const q=carrete();if(!q){fuera=0;return false}const y=fuera>0?q.ini:q.fin;if(fuera>0?scrollY<=y:scrollY>=y)return false;
- fuera=0;const h=document.documentElement;h.style.overflow='hidden';setTimeout(()=>h.style.overflow='',90);if(Math.abs(scrollY-y)<60||scrollY<q.ini||scrollY>q.fin)scrollTo({top:y,behavior:'instant'});else calza(y);return true}
-addEventListener('touchstart',e=>{dedo=true;gesto=null;fuera=0;const q=carrete();if(!q)return;if(lenis.isScrolling=='smooth')lenis.scrollTo(scrollY,{immediate:true,force:true});
- if(scrollY<q.ini-2)fuera=1;else if(scrollY>q.fin+2)fuera=-1;else if(e.touches.length==1&&e.target.closest('.escena')){const c=e.touches[0];gesto={x:c.clientX,y:c.clientY,k:Math.max(0,Math.min(3,Math.round((scrollY-q.ini)/q.paso))),d:0,t:e.timeStamp,q}}},{passive:true});
-function arrastra(e){const g=gesto;if(!g)return;if(e.touches.length>1){gesto=null;return}const c=e.touches[0],x=g.x-c.clientX,y=g.y-c.clientY;
- if(!g.eje){if(!x&&!y)return;g.eje=Math.abs(x)>Math.abs(y)?'x':'y';if(g.eje=='y'&&(y>0?g.k==3:g.k==0)){gesto=null;return}}   // en los extremos la página sigue de largo
- if(!e.cancelable){gesto=null;return}e.preventDefault();g.d=g.eje=='x'?x/innerWidth:y/(innerHeight*.6);
- scrollTo({top:g.q.ini+Math.max(0,Math.min(3,g.k+Math.max(-1,Math.min(1,g.d))))*g.q.paso,behavior:'instant'})}
-for(const n of ['touchend','touchcancel'])addEventListener(n,e=>{if(e.touches.length)return;dedo=false;const g=gesto;gesto=null;
- if(g&&g.eje){const v=Math.abs(g.d)/Math.max(1,e.timeStamp-g.t);const k=g.k+(Math.abs(g.d)>.14||v>.0006&&Math.abs(g.d)>.03?Math.sign(g.d):0);calza(g.q.ini+Math.max(0,Math.min(3,k))*g.q.paso)}else asienta()},{passive:true});
-addEventListener('keydown',e=>{if(vista!='inicio'||e.altKey||e.ctrlKey||e.metaKey||$('dialog').open||$('.abierto',H)||H.classList.contains('con-panel'))return;const s=/^(ArrowDown|ArrowRight|PageDown)$/.test(e.key)||e.key==' '&&!e.shiftKey?1:/^(ArrowUp|ArrowLeft|PageUp)$/.test(e.key)||e.key==' '?-1:0;if(!s||e.key==' '&&e.target.closest('a,button'))return;
+// si el movimiento termina entre dos láminas (barra de desplazamiento, teclado), se asienta en una
+function asienta(){sentido=scrollY>yAntes?1:scrollY<yAntes?-1:sentido;yAntes=scrollY;const q=carrete();if(!q||scrollY<q.ini||scrollY>q.fin)return;clearTimeout(reposo);reposo=setTimeout(()=>{const q=carrete();if(!q||lenis.isScrolling=='smooth')return;const p=(scrollY-q.ini)/q.paso;if(p>.004&&p<2.996&&Math.abs(p-Math.round(p))>.004)va(cae(p,sentido))},110)}
+addEventListener('keydown',e=>{if(TACTIL.matches||vista!='inicio'||e.altKey||e.ctrlKey||e.metaKey||$('dialog').open||$('.abierto',H)||H.classList.contains('con-panel'))return;const s=/^(ArrowDown|ArrowRight|PageDown)$/.test(e.key)||e.key==' '&&!e.shiftKey?1:/^(ArrowUp|ArrowLeft|PageUp)$/.test(e.key)||e.key==' '?-1:0;if(!s||e.key==' '&&e.target.closest('a,button'))return;
  const q=carrete(),p=(destino()-q.ini)/q.paso;if(p<-.01||p>3.01||(s>0?p>2.99:p<.01))return;e.preventDefault();va(s>0?Math.floor(p+.02)+1:Math.ceil(p-.02)-1)});
-// Red neuronal detrás de «¿Qué hacemos?»: un perceptrón pequeño con pesos fijos. Cada onda es una entrada nueva y el brillo de cada conexión es |peso · activación|
+// Red neuronal detrás de «¿Qué hacemos?»: un perceptrón pequeño con pesos fijos, dibujado una sola vez
 const RED=(()=>{let s=7;const az=()=>(s=(s*16807)%2147483647)/2147483647,capas=[6,5,5,6],X=[0,.35,.655,1],
  Y=[[.05,.22,.41,.6,.8,.96],[.1,.3,.52,.73,.93],[.03,.27,.46,.69,.9],[.02,.2,.39,.62,.83,.97]],
  nodo=capas.map((n,c)=>Y[c].map(y=>({x:X[c]+(c%3?(az()-.5)*.05:(az()-.5)*.008),y,g:az()*6,e:.72+az()*.2}))),
  W=[0,1,2].map(c=>nodo[c].map(()=>nodo[c+1].map(()=>(az()+az()+az()-1.5)*1.7))),curva=W.map(m=>m.map(f=>f.map(()=>[(az()-.5)*.09,(az()-.5)*.09])));
- const onda=t0=>{const a=[nodo[0].map(()=>Math.random()*2-1)];W.forEach((m,c)=>a.push(nodo[c+1].map((_,j)=>Math.tanh(m.reduce((q,f,i)=>q+f[j]*a[c][i],0)))));return{t0,a}};
- const VIAJE=1.15,CADA=1.7,N=26;let cv,cx,w=0,h=0,vivo=false,id=0,t=0,ant=0,ondas=[],prox=.9,puntos=[],esc=1;
- function mide(){const k=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*k;cv.height=h*k;cx.setTransform(k,0,0,k,0,0);esc=Math.max(.8,Math.min(1.5,w/720));const m=16*esc,P=n=>[m+n.x*(w-2*m),m+n.y*(h-2*m)];
-  puntos=W.map((M,c)=>M.map((f,i)=>f.map((_,j)=>{const[x0,y0]=P(nodo[c][i]),[x1,y1]=P(nodo[c+1][j]),[u,v]=curva[c][i][j],L=[];for(let n=0;n<=N;n++){const z=n/N,q=1-z,a=q*q*q,b=3*q*q*z,d=3*q*z*z,e=z*z*z;L.push(a*x0+b*(x0+(x1-x0)*.33)+d*(x0+(x1-x0)*.67)+e*x1,a*y0+b*(y0+(y1-y0)*.33+u*h)+d*(y0+(y1-y0)*.67+v*h)+e*y1)}return L})));nodo.flat().forEach(n=>[n.px,n.py]=P(n))}
- const tramo=(L,a,b)=>{a=Math.max(0,a)*N;b=Math.min(1,b)*N;if(b<=a)return;const p=z=>{const i=Math.min(N-1,Math.floor(z)),f=z-i;return[L[2*i]+(L[2*i+2]-L[2*i])*f,L[2*i+1]+(L[2*i+3]-L[2*i+1])*f]};cx.beginPath();cx.moveTo(...p(a));for(let i=Math.floor(a)+1;i<b;i++)cx.lineTo(L[2*i],L[2*i+1]);cx.lineTo(...p(b));cx.stroke()};
- function dibuja(){cx.clearRect(0,0,w,h);cx.strokeStyle=cx.fillStyle='#a9dcf2';cx.lineCap='round';
-  // las conexiones se dibujan de izquierda a derecha la primera vez
-  cx.lineWidth=1.1*esc;puntos.forEach((M,c)=>M.forEach((f,i)=>f.forEach((L,j)=>{cx.globalAlpha=.13+.15*Math.min(1,Math.abs(W[c][i][j]));tramo(L,0,suave((t-c*.45-i*.04)/.8))})));
-  const luz=nodo.map(f=>f.map(()=>0));
-  ondas.forEach(({t0,a})=>{const v=(t-t0)/VIAJE;nodo.forEach((f,c)=>f.forEach((_,i)=>{const d=v-c;if(d>-.12)luz[c][i]=Math.max(luz[c][i],Math.abs(a[c][i])*suave((d+.12)/.16)*Math.exp(-Math.max(0,d)*2.6))}));
-   puntos.forEach((M,c)=>{const z=v-c;if(z<=0||z>=1.3)return;const cab=z<1?z*z*(3-2*z)*.5+z*.5:1+(z-1);M.forEach((f,i)=>f.forEach((L,j)=>{const q=Math.min(1,Math.abs(W[c][i][j]*a[c][i])*1.25);if(q<.16)return;cx.lineWidth=(.9+1.1*q)*esc;for(let n=0;n<6;n++){cx.globalAlpha=q*.85*((n+1)/6)**2;tramo(L,cab-.3+n*.05,cab-.3+(n+1)*.05)}}))})});
-  nodo.forEach((f,c)=>f.forEach((n,i)=>{const sale=suave((t-c*.45+.1)/.5),r=(c%3?4.6:6.2)*esc;if(!sale)return;cx.save();cx.translate(n.px,n.py);cx.rotate(n.g*.12-.35);cx.scale(n.e,1);
-   cx.globalAlpha=luz[c][i]*.8;cx.beginPath();cx.arc(0,0,r*.82,0,7);cx.fill();cx.globalAlpha=(c%3?.36:.7)*sale+luz[c][i]*.3;cx.lineWidth=1.5*esc;cx.beginPath();for(let k=0;k<=30;k++){const u=n.g+k/30*7.4*sale,R=r*(1+.13*Math.sin(u*1.7+n.g)-.012*k);k?cx.lineTo(R*Math.cos(u),R*Math.sin(u)):cx.moveTo(R*Math.cos(u),R*Math.sin(u))}cx.stroke();cx.restore()}))}
- function cuadro(ah){if(!vivo||!cv.isConnected){id=0;return}t+=Math.min(.05,(ah-ant)/1000);ant=ah;if(t>=prox){ondas.push(onda(t));prox=t+CADA}ondas=ondas.filter(o=>t-o.t0<VIAJE*4.6);dibuja();id=requestAnimationFrame(cuadro)}
- return{empieza(){t=0;ondas=[];prox=.9},monta(){cv=$('.red');ondas=[];t=0;prox=.9;if(!cv)return;cx=cv.getContext('2d');mide();new ResizeObserver(()=>{if(cv&&cv.isConnected&&cv.clientWidth){mide();dibuja()}}).observe(cv)},anda(si){vivo=si&&!!cv&&$('.lamina:nth-child(2)').classList.contains('viva');if(vivo&&!id){ant=performance.now();id=requestAnimationFrame(cuadro)}}}})();
+ function dibuja(cv){const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(2,devicePixelRatio||1),cx=cv.getContext('2d'),esc=Math.max(.8,Math.min(1.5,w/720)),m=16*esc,P=n=>[m+n.x*(w-2*m),m+n.y*(h-2*m)];if(!w)return;cv.width=w*k;cv.height=h*k;cx.scale(k,k);cx.strokeStyle=cx.fillStyle='#a9dcf2';cx.lineCap='round';cx.lineWidth=1.1*esc;
+  W.forEach((M,c)=>M.forEach((f,i)=>f.forEach((p,j)=>{const[x0,y0]=P(nodo[c][i]),[x1,y1]=P(nodo[c+1][j]),[u,v]=curva[c][i][j];cx.globalAlpha=.16+.3*Math.min(1,Math.abs(p))**1.5;cx.beginPath();cx.moveTo(x0,y0);cx.bezierCurveTo(x0+(x1-x0)*.33,y0+(y1-y0)*.33+u*h,x0+(x1-x0)*.67,y0+(y1-y0)*.67+v*h,x1,y1);cx.stroke()})));
+  nodo.forEach((f,c)=>f.forEach(n=>{const r=(c%3?4.6:6.2)*esc;cx.save();cx.translate(...P(n));cx.rotate(n.g*.12-.35);cx.scale(n.e,1);cx.globalAlpha=c%3?.45:.75;cx.lineWidth=1.5*esc;cx.beginPath();for(let k=0;k<=30;k++){const u=n.g+k/30*7.4,R=r*(1+.13*Math.sin(u*1.7+n.g)-.012*k);cx.lineTo(R*Math.cos(u),R*Math.sin(u))}cx.stroke();cx.restore()}))}
+ return cv=>{if(!cv)return;let w=0;new ResizeObserver(()=>{if(cv.clientWidth!=w){w=cv.clientWidth;dibuja(cv)}}).observe(cv)}})();
+/* Grafo de la portada: se carga cuando la página ya está lista. Botones: título sí/no, y grafo amarillo / de colores / apagado (se recuerdan en este navegador) */
+const recuerda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+let solo=recuerda('atarraia-titulo')=='no',modo=+recuerda('atarraia-grafo')||0,cargaG=null;
+const traeGrafo=()=>cargaG||(cargaG=new Promise(si=>{const pide=()=>{const e=document.createElement('script'),f=$('#fuente-grafo');if(f){e.textContent=f.textContent;document.body.append(e);si()}else{e.src=window.RUTA_GRAFO;e.onload=si;document.body.append(e)}},ya=()=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(pide,{timeout:1200});document.readyState=='complete'?ya():addEventListener('load',ya)}));
+function aplicaPortada(){const p=$('.portada');if(!p)return;const a=$('#ver-titulo'),b=$('#ver-grafo'),pon=(e,x)=>{e.title=tr(x);e.setAttribute('aria-label',tr(x))};p.classList.toggle('sola',solo);p.dataset.modo=modo;a.setAttribute('aria-pressed',solo);pon(a,solo?'Mostrar el título':'Ocultar el título');pon(b,['Poner colores al grafo','Ocultar el grafo','Mostrar el grafo'][modo]);
+ tp=null;if(t!==null)pinta();const G=window.GRAFO;if(G&&G.listo){G.solo(solo);G.colorea(modo==1);G.enciende(modo<2)}}
+function montaPortada(){aplicaPortada();traeGrafo().then(()=>{const G=window.GRAFO,p=$('.portada');if(!p||!G)return;if(!G.listo)return p.classList.add('sin-grafo');if(G.lienzo.parentNode!=p){G.pon(p);aplicaPortada()}})}
+/* arrastrar gira el grafo (con el dedo, de lado; hacia arriba y abajo la página sigue bajando); acercarse a un punto muestra su dígito */
+{let g=null,cola=0,ult=null;const libre=e=>{const G=window.GRAFO;return G&&G.listo&&modo<2&&vista=='inicio'&&e.target.closest?.('.portada')&&!e.target.closest('a,button')?G:null};
+app.addEventListener('pointerdown',e=>{const G=libre(e);if(!G||e.button)return;g={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:e.timeStamp,dedo:e.pointerType=='touch',n:0};G.toma();if(!g.dedo){e.preventDefault();G.mira(null);$('.portada').classList.add('girando')}});
+addEventListener('pointermove',e=>{const G=window.GRAFO;if(g&&e.pointerId==g.id){const dx=e.clientX-g.x,dy=e.clientY-g.y;G.gira(dx,g.dedo?0:dy,e.timeStamp-g.t);g.x=e.clientX;g.y=e.clientY;g.t=e.timeStamp;g.n+=Math.abs(dx)+Math.abs(dy);return}
+ if(e.pointerType!='mouse'||vista!='inicio')return;ult=e;if(!cola)cola=requestAnimationFrame(()=>{cola=0;const G=window.GRAFO;if(!G||!G.listo||g)return;const f=libre(ult)&&!ult.target.closest('.titulo,.lema,.pescador');f?G.mira(ult.pageX,ult.pageY,16):G.mira(null)})},{passive:true});
+for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{if(!g||e.pointerId!=g.id)return;const G=window.GRAFO,q=g;g=null;G.suelta(e.timeStamp-q.t>90);$('.portada')?.classList.remove('girando');if(n=='pointerup'&&q.n<8&&q.dedo)G.mira(e.pageX,e.pageY,34)})}
 /* Grabación y presentación en movimiento, solo mientras están a la vista.
    La grabación es el reproductor de YouTube sin sonido: se deja ver cuando ya corre y repite un tramo del medio; si no arranca, queda la miniatura. */
+const LIGERO=(navigator.deviceMemory||8)<=2||navigator.connection?.saveData;   // equipos con muy poca memoria: solo la miniatura
 let rollos=null,yts=[];const TRAMO=40,PARTE=.35;
 function cintas(){rollos&&rollos.disconnect();yts=[];
- rollos=new IntersectionObserver(es=>es.forEach(({target:e,isIntersecting:si})=>{if(e.matches('video'))return si?e.play().catch(()=>{}):e.pause();const y=yts.find(y=>y.e==e);if(!y)return;y.si=si;if(si&&!y.f)enchufa(y);else y.f&&orden(y,si?'playVideo':'pauseVideo')}),{rootMargin:'120px 0px'});
+ rollos=new IntersectionObserver(es=>es.forEach(({target:e,intersectionRatio:x})=>{const si=x>=.3;if(e.matches('video'))return si?e.play().catch(()=>{}):e.pause();const y=yts.find(y=>y.e==e);if(!y)return;y.si=si;clearTimeout(y.esp);if(si&&!y.f){if(!LIGERO)y.esp=setTimeout(()=>y.si&&y.e.isConnected&&enchufa(y),450)}else y.f&&orden(y,si?'playVideo':'pauseVideo')}),{threshold:.35});
  document.querySelectorAll('.pres video').forEach(v=>{v.muted=true;rollos.observe(v)});
  document.querySelectorAll('[data-yt]').forEach(e=>{const id=e.dataset.yt,im=$('.quieta',e),pon=k=>im.src=`https://i.ytimg.com/vi/${id}/${k}.jpg`;im.onload=()=>{if(im.naturalWidth<=120&&!im.src.includes('hqdefault'))pon('hqdefault');else im.classList.add('ve')};im.onerror=()=>{if(!im.src.includes('hqdefault'))pon('hqdefault')};pon('maxresdefault');yts.push({e,id});rollos.observe(e)})}
 const manda=(y,o)=>y.f.contentWindow&&y.f.contentWindow.postMessage(JSON.stringify({id:y.id,channel:'widget',...o}),'https://www.youtube.com'),orden=(y,func,...args)=>manda(y,{event:'command',func,args});
@@ -269,10 +303,10 @@ const sitio={};
 function monta(h,a,b,v,atras){const cambia=v!=vista,dl=$('dialog');
  // al cambiar de página se cierra el afiche ampliado y el scroll queda siempre libre
  if(dl.open)dl.close();lenis.start();
- if(cambia){const s=D.find(x=>x.id==b);if(s)sem=semestre(s);app.innerHTML=P(a=='sesion'?detalle(b):ESPACIOS[v]());if(a!='sesion'&&v!='inicio')app.firstElementChild.insertAdjacentHTML('beforeend',P(pie()));vista=v;ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);mide();if(t===null){t=meta();pinta()}document.title=(x=>x?tr(x)+' · ':'')(s?s.titulo:{sesiones:'Sesiones',cronograma:'Cronograma',participar:'¿Cómo participar?',playgrounds:'Playgrounds'}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre:''))+'AtarraIA'}
+ if(cambia){const s=D.find(x=>x.id==b);if(s)sem=semestre(s);app.innerHTML=P(a=='sesion'?detalle(b):ESPACIOS[v]());if(a!='sesion'&&v!='inicio')app.firstElementChild.insertAdjacentHTML('beforeend',P(pie()));vista=v;app.querySelectorAll('svg:has(.guia)').forEach(x=>{x.classList.add('con-trazo');TRAZO.lee(x)});ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);tantea();mide();if(t===null){t=meta();pinta()}app.querySelectorAll('.enc h1>svg').forEach(x=>{suben(x);TRAZO.dibuja(x)});document.title=(x=>x?tr(x)+' · ':'')(s?s.titulo:{sesiones:'Sesiones',cronograma:'Cronograma',participar:'¿Cómo participar?',playgrounds:'Playgrounds'}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre:''))+'AtarraIA'}
  const e=v=='inicio'&&a!='inicio'&&document.getElementById(a);
  if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
- if(cambia){revela(atras);RED.monta();centra();$('.escena')?.addEventListener('touchmove',arrastra,{passive:false});lleva();cintas()}mueve();tacha();H.querySelectorAll('.hoja a,.sub a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
+ if(cambia){revela(atras);montaCarrusel();cintas();if(v=='inicio')montaPortada();else if(window.GRAFO&&GRAFO.listo)GRAFO.mira(null)}mueve();tacha();H.querySelectorAll('.hoja a,.sub a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
 const afiche=id=>vista=='sesiones'?$(`.tarjeta[data-id="${id}"] .marco`):$('.ficha .afiche');
 function ir(h,atras){h=(h||'').replace(/^#/,'').replace(/^programacion$/,'cronograma')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
  if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
@@ -286,6 +320,8 @@ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target
  if(a){e.preventDefault();const h=a.getAttribute('href');if(location.hash==h)ir(h);else{clic=!(a.matches('.volver')&&sitio.sesiones!=null);location.hash=h}}
  else if(q){sem=q.dataset.sem;document.querySelectorAll('[data-sem]').forEach(b=>b.setAttribute('aria-pressed',b==q));$('#sesiones-lista').innerHTML=P(rejilla());ajusta();revela();lenis&&lenis.resize()}
  else if(f){$('#af').src=I[f.dataset.af];document.querySelectorAll('[data-af]').forEach(b=>b.setAttribute('aria-pressed',b==f))}
+ else if(e.target.closest('#ver-titulo')){solo=!solo;recuerda('atarraia-titulo',solo?'no':'si');aplicaPortada()}
+ else if(e.target.closest('#ver-grafo')){modo=(modo+1)%3;recuerda('atarraia-grafo',modo);aplicaPortada()}
  else if(lm)va(+lm.dataset.lam)
  else if(z){dl.innerHTML=P(`<img src="${$('#af').src}" alt="Afiche ampliado">`);dl.showModal();lenis&&lenis.stop()}else if(e.target.closest('dialog'))dl.close()});$('dialog').addEventListener('close',()=>lenis&&lenis.start());
 history.scrollRestoration='manual';addEventListener('hashchange',()=>{const atras=!clic;clic=false;ir(location.hash,atras)});ir(location.hash);

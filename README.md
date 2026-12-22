@@ -7,6 +7,7 @@ Es una página estática, sin instalación: abre `index.html` en el navegador.
 - `js/datos.js`: las sesiones (fecha, título, descripción, enlaces) y los títulos.
 - `js/pagina.js`: los espacios de la página y las animaciones.
 - `js/dibujos.js`: logos, tachones del menú y encabezado de Sesiones.
+- `js/grafo.js`: el grafo de MNIST de la portada (WebGL); se carga cuando la página ya está lista.
 - `js/ingles.js`: la traducción al inglés (botón EN, o `?lang=en` en la dirección).
 - `css/estilo.css`: colores, tipografías y disposición.
 
