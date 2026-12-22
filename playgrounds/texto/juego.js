@@ -1,40 +1,45 @@
 /* «Generando texto desde un libro»: un modelo de N-gramas lee un libro en el navegador y escribe sorteando qué sigue.
-   Sale del laboratorio de la presentación «N-gramas» del semillero. Se usa solo (index.html) o dentro de otra página:
+   Es el «Laboratorio de modelos» de la presentación «N-gramas» del semillero, con su mismo aspecto y sus mismos controles.
+   Se usa solo (index.html) o dentro de otra página:
      PLAYGROUNDS.texto.monta(caja, { ingles }) → { mira(aLaVista), quita() }
    La caja debe tener ancho y alto propios. Los libros (quijote.js, regenta.js) se piden al usarlos. */
 (function () {
 'use strict';
 const AQUI = document.currentScript.src, VERSION = AQUI.split('?')[1] || '';
 const T = {
-  es: { libro: 'Libro', por: 'Escribe por', memoria: 'Recuerda', palabra: 'palabras', pedazo: 'pedazos', letra: 'letras', uno: { palabra: 'palabra', pedazo: 'pedazo', letra: 'letra' }, atras: (n, k) => n == 1 ? `${T.es.uno[k]} atrás` : `${T.es[k]} atrás`,
-    otro: 'Escribir otro texto', espera: 'Leyendo el libro…', ini: 'Al comenzar una frase', tras: x => `Después de «${x}»`, sin: 'Sin mirar atrás', puede: (n, k) => n == 1 ? `solo hay una opción` : `hay ${n.toLocaleString('es-CO')} opciones`,
-    fin: '(fin)', espacio: 'espacio', copia: 'Subrayado: copiado tal cual del libro', falla: 'No se pudo cargar el libro. Revisa tu conexión y vuelve a intentarlo.', texto: 'Texto generado', opciones: 'Opciones que tuvo el modelo' },
-  en: { libro: 'Book', por: 'Writes by', memoria: 'Remembers', palabra: 'words', pedazo: 'pieces', letra: 'letters', uno: { palabra: 'word', pedazo: 'piece', letra: 'letter' }, atras: (n, k) => n == 1 ? `${T.en.uno[k]} back` : `${T.en[k]} back`,
-    otro: 'Write another text', espera: 'Reading the book…', ini: 'At the start of a sentence', tras: x => `After «${x}»`, sin: 'Without looking back', puede: n => n == 1 ? 'there is only one option' : `there are ${n.toLocaleString('en-US')} options`,
-    fin: '(end)', espacio: 'space', copia: 'Underlined: copied word for word from the book', falla: 'The book could not be loaded. Check your connection and try again.', texto: 'Generated text', opciones: 'Options the model had' }
+  es: { titulo: 'Laboratorio de modelos', voc: 'vocabulario', corpus: 'corpus', modo: 'modo', letra: 'caracteres', pedazo: 'BPE', palabra: 'palabras', uno: 'uno', tres: '3 vocabularios', todas: 'todas las N',
+    genera: 'Generar', fija: 'semilla fija', semilla: 'semilla', nueva: 'Nueva semilla', niveles: ['bajo', 'medio', 'alto', 'máximo'], texto: 'Texto generado',
+    baja: 'cargando el libro…', avance: (p, N, v) => p < .4 ? `entrenando ${N}-gramas de ${v}` : p < .8 ? `ordenando ${N}-gramas de ${v}` : 'compactando',
+    como: 'Elige vocabulario, <i>N</i> y corpus, y pulsa «Generar». Sobre el último token parpadean los 3 candidatos más probables antes de fijarse el elegido. En BPE, un subrayado marca cada token. <u>Subrayado gris</u>: tramo copiado literalmente del entrenamiento (≥ 24 caracteres).',
+    de: 'Tomado de: R. Sennrich, B. Haddow y A. Birch, ACL (2016), para BPE. Corpus: <i>Don Quijote</i> y <i>La Regenta</i> (Project Gutenberg, ebooks 2000 y 17073).', falla: 'No se pudo cargar el libro. Revisa tu conexión y vuelve a intentarlo.' },
+  en: { titulo: 'Model lab', voc: 'vocabulary', corpus: 'corpus', modo: 'mode', letra: 'characters', pedazo: 'BPE', palabra: 'words', uno: 'one', tres: '3 vocabularies', todas: 'every N',
+    genera: 'Generate', fija: 'fixed seed', semilla: 'seed', nueva: 'New seed', niveles: ['low', 'medium', 'high', 'maximum'], texto: 'Generated text',
+    baja: 'loading the book…', avance: (p, N, v) => p < .4 ? `training ${N}-grams of ${v}` : p < .8 ? `sorting ${N}-grams of ${v}` : 'compacting',
+    como: 'Choose a vocabulary, <i>N</i> and a corpus, and press “Generate”. The 3 most likely candidates flicker on the last token before the chosen one settles. In BPE, an underline marks each token. <u>Gray underline</u>: a stretch copied word for word from the training text (≥ 24 characters).',
+    de: 'Taken from: R. Sennrich, B. Haddow and A. Birch, ACL (2016), for BPE. Corpus: <i>Don Quijote</i> and <i>La Regenta</i> (Project Gutenberg, ebooks 2000 and 17073).', falla: 'The book could not be loaded. Check your connection and try again.' }
 };
-const LIBROS = [['quijote', 'Don Quijote'], ['regenta', 'La Regenta']], TIPOS = ['palabra', 'pedazo', 'letra'], TOPE = { palabra: 3, pedazo: 4, letra: 6 };
+const TIPOS = ['letra', 'pedazo', 'palabra'], LIBROS = [['quijote', 'Quijote'], ['regenta', 'La Regenta']], MODOS = ['uno', 'tres', 'todas'];
+const TOPE = { letra: 7, pedazo: 5, palabra: 4 }, NIVEL = { letra: [2, 4, 5, 7], pedazo: [1, 2, 3, 5], palabra: [1, 2, 3, 4] };   // hasta qué N llega cada vocabulario, y qué N es «bajo», «medio»…
+const TAM = { uno: [1.55, .95], tres: [1.18, .8], todas: [1.04, .72] };   // letra máxima y mínima según el modo
 const CSS = `
-.jt{position:absolute;inset:0;container-type:size;color:#fff;font:italic 400 16px/1.5 "Open Sans",sans-serif;--oro:#fdc224;--crema:#ffd67b;--noche:#000a1d}
-.jt>div{position:absolute;inset:0;padding:4.2cqh 3cqw;display:flex;flex-direction:column;gap:3cqh;--jt-t:clamp(15px,2.15cqw,28px);--jt-m:clamp(13px,1.5cqw,18px)}
-.jt .jt-ajustes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5em 2em;font:300 var(--jt-m)/1.4 "JetBrains Mono",monospace}
-.jt fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .9em;min-width:0}.jt legend{float:left;padding:0;margin-right:.1em;color:#c9d5ee}
-.jt button{font:inherit;color:inherit;background:none;border:0;padding:.4em 0;cursor:pointer;position:relative;transition:color .2s}.jt button:hover{color:var(--crema)}
-.jt button::after{content:"";position:absolute;left:0;right:0;bottom:.15em;height:2px;background:var(--oro);transform:scaleX(0);transform-origin:0 0;transition:transform .45s cubic-bezier(.3,.05,.15,1)}.jt button[aria-pressed=true]{color:var(--oro);font-weight:700}.jt button[aria-pressed=true]::after{transform:none}
-.jt .jt-hoja{flex:1;min-height:0;overflow:hidden auto;scrollbar-width:none;background:var(--noche);padding:1em 1.2em;font-size:var(--jt-t);line-height:1.6;overflow-wrap:break-word;overscroll-behavior:auto}.jt .jt-hoja::-webkit-scrollbar{display:none}
-.jt .jt-hoja span{white-space:pre-wrap;transition:color .25s;cursor:default}.jt .jt-hoja .copia{text-decoration:underline;text-decoration-color:#5f7ab3;text-decoration-thickness:1.5px;text-underline-offset:.28em}
-.jt .jt-hoja .mira{color:var(--crema);transition-duration:0s}.jt .jt-hoja .ya{color:var(--noche);background:var(--oro);transition-duration:0s}
-.jt .jt-abajo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6em 2em;align-items:end}
-.jt .jt-abajo p{margin:0 0 .45em;font-size:calc(var(--jt-t)*.86);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jt .jt-abajo p b{font-weight:600;color:var(--crema)}
-.jt ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.2em;font:300 var(--jt-m)/1.5 "JetBrains Mono",monospace}
-.jt li{min-width:0;visibility:hidden;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .4em}.jt li.si{visibility:visible}.jt li b{font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.jt li i{font-style:normal;color:#c9d5ee}.jt li u{flex:0 0 100%;height:4px;background:#ffffff26;text-decoration:none}.jt li u::before{content:"";display:block;height:100%;width:100%;background:#ffffffc0;transform:scaleX(var(--p,0));transform-origin:0 0}
-.jt li.sale b,.jt li.sale i{color:var(--oro);font-weight:700}.jt li.sale u::before{background:var(--oro)}
-.jt .jt-otro{font:700 var(--jt-m)/1.4 "JetBrains Mono",monospace;color:var(--noche);background:var(--oro);padding:.75em 1.2em;transition:background .2s}.jt .jt-otro:hover{background:#fff;color:var(--noche)}.jt .jt-otro::after{display:none}
-.jt .jt-abajo .jt-nota{white-space:normal;grid-column:1/3;font:300 calc(var(--jt-m)*.92)/1.3 "JetBrains Mono",monospace;color:#c9d5ee;margin:0;text-decoration:underline;text-decoration-color:#8fa3cc;text-underline-offset:.28em}
-.jt .jt-leyendo{color:#c9d5ee}
-@container (max-aspect-ratio:11/10){.jt>div{padding:4cqw;gap:3cqw;--jt-t:clamp(15px,4.1cqw,21px);--jt-m:clamp(13px,3.5cqw,17px)}.jt .jt-ajustes{flex-direction:column;gap:.1em}.jt .jt-hoja{padding:.7em .9em}
-.jt .jt-abajo{grid-template-columns:minmax(0,1fr)}.jt .jt-abajo .jt-nota{grid-column:1;order:3}.jt ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em 1.2em}.jt .jt-otro{width:100%}}
-@container (max-height:430px){.jt .jt-nota{display:none}}`;
+.jt{position:absolute;inset:0;container-type:size;background:#000;color:#fff;-webkit-font-smoothing:antialiased;--acc:#fdc224;--dim:#8a8a8a;--zero:#5a5a5a}
+.jt>div{--r:clamp(14px,1.62cqw,30px);position:absolute;inset:0;padding:4.4cqh 3cqw 2.6cqh;display:flex;flex-direction:column;align-items:center;gap:calc(var(--r)*.6);font:500 calc(var(--r)*.95)/1.3 "Archivo Lab",Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 112}
+.jt h3{margin:0 0 calc(var(--r)*.5);font-family:inherit;font-weight:800;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:.5em;color:var(--acc);font-size:calc(var(--r)*1.3);line-height:1.25;text-align:center}
+.jt h3 span{display:inline-block;opacity:0;transform:translateY(40%);transition:opacity .42s cubic-bezier(.16,1,.3,1),transform .42s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*40ms)}.jt h3.ya span{opacity:1;transform:none}.jt h3 em{display:inline-block;font-style:normal;white-space:nowrap}.jt h3 .f{letter-spacing:0;margin-right:.75em}.jt h3 .f:last-child{margin:0 0 0 .35em}
+.jt .jt-fila{display:flex;gap:calc(var(--r)*.6);align-items:center;flex-wrap:wrap;justify-content:center}.jt .jt-g{display:inline-flex;align-items:center;gap:.55em;white-space:nowrap}.jt .jt-g>b,.jt label{font-weight:500;color:var(--dim)}.jt .jt-s{display:inline-flex}
+.jt button{font:600 1em/1.2 "Archivo Lab",Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:inherit;color:#fff;background:none;border:1px solid var(--zero);padding:.3em .6em;margin:0;border-radius:2px;cursor:pointer;touch-action:manipulation;transition:color .3s,background-color .3s,border-color .3s}
+.jt .jt-s button{border-radius:0;margin-left:-1px}.jt .jt-s button:first-child{border-radius:2px 0 0 2px;margin-left:0}.jt .jt-s button:last-child{border-radius:0 2px 2px 0}.jt button:hover,.jt button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}.jt button:disabled{opacity:.4;cursor:default;background:none;color:var(--acc);border-color:var(--zero)}
+.jt .jt-gen{border-color:var(--acc);color:var(--acc)}.jt .jt-gen:hover{background:var(--acc);border-color:var(--acc);color:#000}.jt label{display:inline-flex;align-items:center;gap:.4em;cursor:pointer}.jt input{margin:0;width:.95em;height:.95em;accent-color:#fff}.jt .jt-n{color:var(--acc);font-variant-numeric:tabular-nums;min-width:3.2em}
+.jt .jt-sale{position:relative;align-self:stretch;flex:1;min-height:0;display:grid;gap:calc(var(--r)) calc(var(--r)*2);overflow:hidden;align-content:center;justify-content:center}.jt .jt-sale.mide{align-content:start}
+.jt .m-uno{grid-template-columns:minmax(0,calc(var(--r)*56))}.jt .m-tres{grid-template-columns:repeat(3,minmax(0,1fr))}.jt .m-todas{grid-template-columns:minmax(0,calc(var(--r)*66));gap:calc(var(--r)*.5)}
+.jt h4{margin:0 0 .6em;font:800 calc(var(--r)*.85)/1.3 "Archivo Lab",Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:.5em;color:var(--acc);text-align:center;text-indent:.5em;white-space:nowrap}.jt .m-tres h4{letter-spacing:.3em;text-indent:.3em}.jt .jt-p{min-width:0}
+.jt .m-todas .jt-p{display:grid;grid-template-columns:calc(var(--r)*4.8) minmax(0,1fr);column-gap:calc(var(--r)*.9);align-items:baseline}.jt .m-todas h4{margin:0;text-align:right;text-indent:0;letter-spacing:.2em}
+.jt .jt-t{font-size:calc(var(--lfs,1.3)*var(--r));line-height:1.5;overflow-wrap:break-word;overflow:hidden;text-align:left}.jt .jt-t span{white-space:pre-wrap}.jt .jt-t .cand{color:var(--acc)}.jt .jt-t .copia{text-decoration:underline;text-decoration-color:var(--dim);text-decoration-thickness:2px;text-underline-offset:.24em}.jt .jt-t .fin{color:var(--dim)}
+.jt .k-pedazo .tk{border-bottom:1px solid var(--acc);margin-right:2px;padding:0 1px}.jt .k-pedazo .ult{margin-right:.45em}
+.jt .jt-como,.jt .jt-de{margin:0;color:var(--dim);text-align:center;line-height:1.35;max-width:78em;text-wrap:balance}.jt .jt-como i{font-family:"KaTeX_Main","LM Roman",Georgia,serif}.jt .jt-como u{text-decoration-thickness:2px;text-underline-offset:.24em}.jt .jt-de{font-size:calc(var(--r)*.8)}
+.jt .jt-anda{position:absolute;inset:0;margin:auto;height:1.6em;display:flex;align-items:center;gap:.8em;justify-content:center;color:var(--dim)}.jt .jt-anda[hidden]{display:none}.jt .jt-anda i{width:min(9.5em,30%);height:2px;background:linear-gradient(var(--acc),var(--acc)) 0 0/calc(var(--p,0)*100%) 100% no-repeat var(--zero);transition:background-size .2s linear}
+@container (max-height:640px){.jt .jt-de{display:none}}@container (max-height:440px){.jt .jt-como{display:none}.jt h3{font-size:var(--r);margin:0}}
+@container (max-width:699px){.jt>div{--r:clamp(13.5px,4cqw,19px);padding:3.6cqw 3cqw;gap:calc(var(--r)*.55)}.jt h3{font-size:calc(var(--r)*.95);letter-spacing:.3em;margin:0 0 .3em}.jt .jt-fila{gap:calc(var(--r)*.5) calc(var(--r)*.7)}.jt .m-tres{grid-template-columns:minmax(0,1fr);gap:.7em}.jt .m-tres h4{margin-bottom:.2em}.jt .jt-como,.jt .jt-de{display:none}.jt .m-todas .jt-p{grid-template-columns:4.4em minmax(0,1fr)}.jt .jt-n{min-width:0}}`;
 
 /* El modelo. Corre aparte (Web Worker) para que la página no se detenga mientras lee el libro. Convenciones del curso:
    0 = inicio, 1 = fin de la oración, 2 en adelante = trozos del libro; un N-grama mira los N − 1 trozos anteriores. */
@@ -59,19 +64,19 @@ function motor(responde) {
     return VOCAB[k] = { nombres, sec: Int32Array.from(sec), ini };
   }
   // cuenta, para cada historia de N − 1 trozos, qué trozo le sigue y cuántas veces
-  function modelo(l, tipo, N) {
-    const k = l + tipo + N; if (MODELO[k]) return MODELO[k];
+  function modelo(l, tipo, N, avisa) {
+    const k = l + tipo + N; if (MODELO[k]) return MODELO[k]; avisa(.05);
     const { nombres, sec, ini } = vocabulario(l, tipo), B = nombres.length, n = ini.length - 1, total = sec.length + n, H = new Float64Array(total), S = new Int32Array(total); let p = 0;
     const alto = B ** (N - 2);
     for (let s = 0; s < n; s++) { let h = 0; for (let i = ini[s]; i <= ini[s + 1]; i++) { const w = i < ini[s + 1] ? sec[i] : 1; H[p] = h; S[p++] = w; if (N > 1) h = Math.floor(h / B) + w * alto; } }
-    let hist = H, sig = S;
+    avisa(.45); let hist = H, sig = S;
     if (B ** N < 2 ** 53) { const j = new Float64Array(total); for (let i = 0; i < total; i++) j[i] = H[i] * B + S[i]; j.sort(); hist = new Float64Array(total); sig = new Int32Array(total); for (let i = 0; i < total; i++) { hist[i] = Math.floor(j[i] / B); sig[i] = j[i] - hist[i] * B; } }
     else { const o = Uint32Array.from(H, (_, i) => i).sort((a, b) => H[a] - H[b] || S[a] - S[b]); hist = Float64Array.from(o, i => H[i]); sig = Int32Array.from(o, i => S[i]); }
-    const claves = [], desde = [], suma = [], que = [], veces = []; let uh = -1, us = -1;
+    avisa(.85); const claves = [], desde = [], suma = [], que = [], veces = []; let uh = -1, us = -1;
     for (let i = 0; i < total; i++) { if (hist[i] !== uh) { claves.push(uh = hist[i]); desde.push(que.length); suma.push(0); us = -1; } suma[suma.length - 1]++; if (sig[i] !== us) { que.push(us = sig[i]); veces.push(1); } else veces[veces.length - 1]++; }
     desde.push(que.length);
     // solo se guardan los modelos usados hace poco: en letras y con mucha memoria pesan bastante
-    const viejos = Object.keys(MODELO); if (viejos.length > 3) delete MODELO[viejos[0]];
+    const viejos = Object.keys(MODELO); if (viejos.length > 6) delete MODELO[viejos[0]];
     return MODELO[k] = { N, B, alto, nombres, claves: Float64Array.from(claves), desde: Int32Array.from(desde), suma: Int32Array.from(suma), que: Int32Array.from(que), veces: Int32Array.from(veces) };
   }
   const busca = (A, x) => { let a = 0, b = A.length - 1; while (a <= b) { const m = a + b >> 1; if (A[m] === x) return m; if (A[m] < x) a = m + 1; else b = m - 1; } return -1; };
@@ -80,100 +85,105 @@ function motor(responde) {
   function ventanas(s, f) { let a = 0, b = 0; for (let i = 0; i < s.length; i++) { const x = s.charCodeAt(i); if (i >= VENTANA) { const o = s.charCodeAt(i - VENTANA); a = (a - o * P1 % M1 + M1) % M1; b = (b - o * P2 % M2 + M2) % M2; } a = (a * 257 + x) % M1; b = (b * 257 + x) % M2; if (i >= VENTANA - 1) f(a * 67108864 + b, i - VENTANA + 1); } }
   const copias = l => { if (COPIAS[l]) return COPIAS[l]; const v = []; for (const o of oraciones(l)) ventanas(o, x => v.push(x)); return COPIAS[l] = Float64Array.from(v).sort(); };
   function azar(a) { return () => { a = a + 0x6D2B79F5 >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  // escribe hasta completar unas cuantas letras; cada paso guarda qué opciones había y con qué probabilidad
-  function escribe({ libro, tipo, N, semilla, letras }) {
-    const m = modelo(libro, tipo, N), L = copias(libro), R = azar(semilla), salida = []; let usadas = 0;
-    while (usadas < letras) {
-      let h = 0, frase = '', cerro = false; const pasos = [];
-      while (usadas + frase.length < letras * 1.35) {
+  // escribe oraciones hasta gastar el cupo; de cada paso guarda los 3 trozos más probables y si quedó copiado del libro
+  function escribe({ id, libro, tipo, N, semilla, cupo }) {
+    const m = modelo(libro, tipo, N, avance => responde({ id, avance })), L = copias(libro), R = azar(semilla), salida = [], largo = { palabra: 90, letra: 420, pedazo: 160 }[tipo]; let usado = 0;
+    while (usado < cupo && salida.length < 6) {
+      let h = 0, frase = ''; const pasos = [];
+      while (pasos.length < largo) {
         const c = busca(m.claves, h); if (c < 0) break; const a = m.desde[c], b = m.desde[c + 1], u = R() * m.suma[c]; let s = 0, e = a; while (e < b - 1 && (s += m.veces[e]) <= u) e++;
-        let mejores = []; for (let i = a; i < b; i++) if (mejores.length < 4 || m.veces[i] > m.veces[mejores[3]]) { mejores.push(i); mejores.sort((x, y) => m.veces[y] - m.veces[x]); mejores.length > 4 && mejores.pop(); }
-        if (!mejores.includes(e)) mejores[3] = e;
-        const w = m.que[e], t = m.nombres[w], x = w == 1 ? '' : tipo == 'pedazo' ? t.replace(/_$/, ' ') : (tipo == 'palabra' && pasos.length ? ' ' : '') + t;
-        pasos.push({ t, fin: w == 1, n: b - a, op: mejores.map(i => [m.que[i] == 1 ? null : m.nombres[m.que[i]], m.veces[i] / m.suma[c], i == e]), d: frase.length, l: x.length }); frase += x;
-        if (w == 1) { cerro = true; break; } if (N > 1) h = Math.floor(h / m.B) + w * m.alto;
+        const mejores = []; for (let i = a; i < b; i++) if (mejores.length < 3 || m.veces[i] > m.veces[mejores[2]]) { mejores.push(i); mejores.sort((x, y) => m.veces[y] - m.veces[x]); mejores.length > 3 && mejores.pop(); }
+        const w = m.que[e], t = w == 1 ? null : m.nombres[w], x = w == 1 ? '' : tipo == 'pedazo' ? t.replace(/_$/, ' ') : (tipo == 'palabra' && pasos.length ? ' ' : '') + t;
+        pasos.push({ t, cand: mejores.map(i => m.que[i] == 1 ? null : m.nombres[m.que[i]]), d: frase.length, l: x.length }); frase += x;
+        if (w == 1) break; if (N > 1) h = Math.floor(h / m.B) + w * m.alto;
       }
-      const cubre = new Uint8Array(frase.length + 1); ventanas(frase, (k, i) => { if (busca(L, k) >= 0) cubre.fill(1, i, i + VENTANA); });
+      const cubre = new Uint8Array(frase.length + 1); ventanas(frase.trimEnd(), (k, i) => { if (busca(L, k) >= 0) cubre.fill(1, i, i + VENTANA); });
       for (const p of pasos) { let n = 0, q = 0; for (let i = p.d; i < p.d + p.l; i++) if (frase[i] != ' ') { q++; n += cubre[i]; } p.copia = q > 0 && n / q > .5; delete p.d; delete p.l; }
-      salida.push({ pasos, cerro }); usadas += Math.max(1, frase.length); if (salida.length > 60) break;
+      salida.push(pasos); usado += tipo == 'letra' ? frase.length / 5 : tipo == 'pedazo' ? pasos.length / 1.6 : pasos.length;
     }
     return salida;
   }
   return d => { if (d.texto) { TEXTO[d.libro] = d.texto; if (d.pedazos) rango = new Map(d.pedazos.map((p, i) => [p.join('\u0001'), i])); return; } responde({ id: d.id, sale: escribe(d) }); };
 }
 let obrero = null, cuenta = 0, anda = false; const enviados = []; const espera = new Map(), traidos = {};
-function pide(d) {
+function pide(d, avisa = () => {}) {
   if (!obrero) {
-    const oye = m => { const f = espera.get(m.id); espera.delete(m.id); f && f(m.sale); };
+    const oye = m => { const f = espera.get(m.id); if (!f) return; if (m.avance) return f.avisa(m.avance); espera.delete(m.id); f.si(m.sale); };
     const aqui = () => { const f = motor(oye); return { postMessage: d => setTimeout(f, 30, d) }; };
     try { const w = new Worker(URL.createObjectURL(new Blob([`onmessage=(f=>e=>f(e.data))((${motor})(m=>postMessage(m)))`], { type: 'text/javascript' }))); w.onmessage = e => { anda = true; enviados.length = 0; oye(e.data); }; w.onerror = () => { if (anda) return; obrero = aqui(); enviados.splice(0).forEach(m => obrero.postMessage(m)); }; obrero = w; } catch { obrero = aqui(); }
   }
   const manda = () => { if (!anda) enviados.push(d); obrero.postMessage(d); };   // si el navegador no deja usar el Worker, se repite todo en la página
   if (d.texto) return manda();
-  return new Promise(si => { d.id = ++cuenta; espera.set(d.id, si); manda(); });
+  return new Promise(si => { d.id = ++cuenta; espera.set(d.id, { si, avisa }); manda(); });
 }
 const guion = n => new Promise((si, no) => { const e = document.createElement('script'); e.src = new URL(`${n}.js?${VERSION}`, AQUI).href; e.onload = si; e.onerror = no; document.head.append(e); });
 const trae = l => traidos[l] || (traidos[l] = Promise.all([guion(l), traidos.pedazos || (traidos.pedazos = guion('pedazos'))]).then(() => { pide({ libro: l, texto: window.LIBROS[l], pedazos: window.LIBROS.pedazos }); delete window.LIBROS[l]; }).catch(e => { delete traidos[l]; delete traidos.pedazos; throw e; }));
 
+let tipografia = null;
+const traeTipografia = () => tipografia || (tipografia = new FontFace('Archivo Lab', `url(${new URL('fuentes/archivo.woff2', AQUI).href})`, { weight: '100 900' }).load().then(f => document.fonts.add(f)).catch(() => {}));
+
 function monta(caja, { ingles = false } = {}) {
   const t = T[ingles ? 'en' : 'es'], raiz = document.createElement('div'); raiz.className = 'jt';
-  let libro = 'quijote', tipo = 'palabra', atras = 2, semilla = 7, turno = 0, vivo = true, visto = false, reloj = 0, sigue = null, pasos = [], fichas = [];
-  const grupo = (n, rot, ops) => `<fieldset data-g="${n}"><legend>${rot}</legend>${ops.map(([k, x]) => `<button type="button" data-k="${k}">${x}</button>`).join('')}</fieldset>`;
-  raiz.innerHTML = `<style>${CSS}</style><div><div class="jt-ajustes">${grupo('libro', t.libro, LIBROS)}${grupo('tipo', t.por, TIPOS.map(k => [k, t[k]]))}<fieldset data-g="atras"><legend>${t.memoria}</legend></fieldset></div>
-<div class="jt-hoja" role="region" tabindex="-1" aria-label="${t.texto}"></div><div class="jt-abajo"><div aria-label="${t.opciones}"><p>&nbsp;</p><ol>${'<li><b></b><i></i><u></u></li>'.repeat(4)}</ol></div><button type="button" class="jt-otro">${t.otro}</button><p class="jt-nota">${t.copia}</p></div></div>`;
-  caja.append(raiz); const $ = s => raiz.querySelector(s), hoja = $('.jt-hoja'), dice = $('.jt-abajo p'), barras = [...raiz.querySelectorAll('li')];
-  const limpio = x => x == null ? t.fin : x == ' ' ? t.espacio : x.replace(/_$/, '');
+  let tipo = 'palabra', N = 3, libro = 'quijote', modo = 'uno', nivel = 3, semilla = 1605, turno = 0, vivo = true, visto = false, empezo = false; const relojes = new Set(), sueltos = [];
+  const grupo = (g, rot, ops) => `<span class="jt-g" role="group" aria-label="${rot}"><b>${rot}</b><span class="jt-s" data-g="${g}">${ops.map(([k, x]) => `<button type="button" data-k="${k}">${x}</button>`).join('')}</span></span>`;
+  let n = 0; const titulo = `<span class="f" style="--i:${t.titulo.length}">‹</span>` + t.titulo.split(' ').map(p => `<em>${[...p].map(c => `<span style="--i:${n++}">${c}</span>`).join('')}</em>`).join(' ') + `<span class="f" style="--i:${t.titulo.length}">›</span>`;
+  raiz.innerHTML = `<style>${CSS}</style><div><h3 aria-label="${t.titulo}">${titulo}</h3><div class="jt-fila">${grupo('tipo', t.voc, TIPOS.map(k => [k, t[k]]))}${grupo('N', 'N', [])}${grupo('libro', t.corpus, LIBROS)}</div>
+<div class="jt-fila">${grupo('modo', t.modo, MODOS.map(k => [k, t[k]]))}<button type="button" class="jt-gen">${t.genera}</button><label><input type="checkbox" checked>${t.fija}</label><span class="jt-g"><b>${t.semilla}</b><span class="jt-n">${semilla}</span></span><button type="button" class="jt-nueva">${t.nueva}</button></div>
+<div class="jt-sale" role="region" aria-label="${t.texto}"></div><p class="jt-como">${t.como}</p><p class="jt-de">${t.de}</p></div>`;
+  caja.append(raiz); const $ = s => raiz.querySelector(s), sale = $('.jt-sale'), anda = document.createElement('div'); anda.className = 'jt-anda'; anda.innerHTML = '<i></i><span></span>';
+  const avanza = (p, x) => { if (!anda.isConnected) sale.append(anda); anda.hidden = false; anda.style.setProperty('--p', p); anda.lastChild.textContent = x; };
   function marca() {
-    $('[data-g=atras]').innerHTML = `<legend>${t.memoria}</legend>` + Array.from({ length: TOPE[tipo] + 1 }, (_, i) => `<button type="button" data-k="${i}">${i}</button>`).join('') + `<span>${t.atras(atras, tipo)}</span>`;
-    for (const [g, v] of [['libro', libro], ['tipo', tipo], ['atras', atras]]) raiz.querySelectorAll(`[data-g=${g}] button`).forEach(b => b.setAttribute('aria-pressed', b.dataset.k == v));
+    const g = $('[data-g=N]'); g.innerHTML = modo == 'todas' ? `<b style="font-weight:500;color:var(--dim)">1–${TOPE[tipo]}</b>` : (modo == 'tres' ? t.niveles.map((x, i) => [i + 1, x]) : Array.from({ length: TOPE[tipo] }, (_, i) => [i + 1, i + 1])).map(([k, x]) => `<button type="button" data-k="${k}">${x}</button>`).join('');
+    for (const [q, v] of [['tipo', tipo], ['libro', libro], ['modo', modo], ['N', modo == 'tres' ? nivel : N]]) raiz.querySelectorAll(`[data-g=${q}] button`).forEach(b => { b.setAttribute('aria-pressed', b.dataset.k == v); b.disabled = q == 'tipo' && modo == 'tres'; });
   }
-  function escribe() {
-    const yo = ++turno; clearTimeout(reloj); sigue = null; fichas = []; pasos = []; hoja.innerHTML = `<span class="jt-leyendo">${t.espera}</span>`; barras.forEach(b => b.className = ''); dice.innerHTML = '&nbsp;';
-    const area = hoja.clientWidth * hoja.clientHeight, letra = parseFloat(getComputedStyle(hoja).fontSize) || 18, letras = Math.max(150, Math.min(560, area / (letra * letra * .95)));
-    trae(libro).then(() => yo == turno && pide({ libro, tipo, N: atras + 1, semilla, letras })).then(s => { if (!vivo || yo != turno || !s) return; hoja.textContent = ''; pasos = s.flatMap(f => f.pasos.map((p, i) => ({ ...p, i }))); teclea(yo); }, () => { if (yo == turno && vivo) hoja.textContent = t.falla; });
+  const otra = () => { semilla = 1 + Math.floor(Math.random() * 99999); $('.jt-n').textContent = semilla; };
+  // pone un trozo ya fijado; los signos van pegados a la palabra anterior
+  function pon(hoja, p, k) {
+    if (p.salto) return hoja.append(' ');
+    const e = document.createElement('span'); hoja.append(e); if (p.corte || p.t == null) { e.className = 'fin'; e.textContent = p.corte ? ' …' : k == 'letra' ? ' ¶ ' : ' ¶'; return e; }
+    const antes = e.previousSibling || hoja.childNodes[hoja.childNodes.length - 2]; e.className = 'tk' + (p.copia ? ' copia' : '') + (k == 'pedazo' && /_$/.test(p.t) ? ' ult' : '');
+    e.sep = k == 'palabra' && !/^[,.;:?!)…]$/.test(p.t) && antes && !/[¿¡(]$/.test(antes.textContent) ? ' ' : ''; e.txt = p.t.replace(k == 'pedazo' ? /_$/ : /$^/, ''); e.textContent = e.sep + e.txt; if (/ ult/.test(e.className)) e.after(document.createElement('wbr')); return e;
   }
-  // pone un trozo en la hoja: espacios, signos y mayúscula al comenzar la frase
-  function pon(p, k) {
-    const e = document.createElement('span'); let x = p.fin ? ' ' : p.t; if (tipo == 'pedazo') x = x.replace(/_$/, ' ');
-    if (tipo == 'palabra' && !p.fin && p.i && !/^[,.;:?!)…]$/.test(x) && !/^[¿¡(]$/.test(pasos[k - 1].t)) x = ' ' + x;
-    if (tipo != 'palabra' && /^[,.;:?!)…]/.test(x)) { const a = fichas[k - 1]; if (a) a.textContent = a.textContent.replace(/ $/, ''); }
-    const antes = pasos.slice(k - p.i, k).map(q => q.t).join('').replace(/[^\p{L}\d]/gu, ''); if (!antes) x = x.replace(/\p{L}/u, c => c.toUpperCase());
-    if (tipo == 'letra' && x == ' ' && /[¿¡(]$/.test(pasos[k - 1]?.t || '')) x = '';
-    e.textContent = x; e.dataset.k = k; if (p.copia) e.className = 'copia'; hoja.append(e); fichas[k] = e;
+  // antes de escribir se mide el texto completo: se achica la letra y, si hace falta, se quitan oraciones enteras
+  function ajusta(hojas, listas, cf) {
+    const chico = raiz.clientWidth < 700, [mx, mn] = chico ? [1.25, .92] : TAM[modo]; let f = mx; const pinta = () => hojas.forEach((h, i) => { h.textContent = ''; listas[i].forEach(p => pon(h, p, cf[i].tipo)); }), sobra = () => sale.scrollHeight > sale.clientHeight + 1, pone = () => sale.style.setProperty('--lfs', f);
+    sale.classList.add('mide'); hojas.forEach(h => { h.style.height = ''; }); pone(); pinta(); while (sobra() && f > mn + 1e-6) { f = Math.max(mn, f - .05); pone(); }
+    for (let v = 0; sobra() && v < 400; v++) { let q = -1, alto = -1; hojas.forEach((h, i) => { if (listas[i].length > 1 && h.scrollHeight > alto) { alto = h.scrollHeight; q = i; } }); if (q < 0 || !recorta(listas[q])) break; pinta(); }
+    hojas.forEach(h => { h.style.height = h.offsetHeight + 1 + 'px'; }); hojas.forEach(h => { h.textContent = ''; }); sale.classList.remove('mide');
   }
-  // señala el trozo, lo que el modelo miró para escribirlo y las opciones que tenía
-  function señala(k) {
-    raiz.querySelectorAll('.mira,.ya').forEach(e => e.classList.remove('mira', 'ya')); const p = pasos[k]; if (!p) return; fichas[k]?.classList.add('ya');
-    const de = Math.max(0, p.i - atras), vistos = pasos.slice(k - p.i + de, k); for (let j = k - p.i + de; j < k; j++) fichas[j]?.classList.add('mira');
-    const h = tipo == 'palabra' ? vistos.map(q => q.t).join(' ').replace(/ ([,.;:?!)…])/g, '$1').replace(/([¿¡(]) /g, '$1') : vistos.map(q => q.t.replace(/_$/, ' ')).join(''), q = document.createElement('b'), donde = !atras ? t.sin : !p.i ? t.ini : null;
-    dice.textContent = ''; if (donde) q.textContent = donde; else q.textContent = t.tras(h.replace(/^ | $/g, '␣')); dice.append(q, ' ' + t.puede(p.n));
-    barras.forEach((b, i) => { const o = p.op[i]; b.className = o ? o[2] ? 'si sale' : 'si' : ''; if (!o) return; b.children[0].textContent = limpio(o[0]); b.children[1].textContent = (o[1] * 100 >= 1 ? Math.round(o[1] * 100) : (o[1] * 100 >= .1 ? (o[1] * 100).toFixed(1) : '<0.1').replace('.', ingles ? '.' : ',')) + ' %'; b.children[2].style.setProperty('--p', o[1].toFixed(3)); });
+  function recorta(l) { for (let i = l.length - 1; i > 0; i--) if (l[i].salto) { l.splice(i); return true; } if (l.at(-1)?.corte) l.pop(); if (l.length <= 4) return false; l.splice(l.length - 4); l.push({ corte: true }); return true; }
+  const luego = (f, ms) => { if (!visto) return sueltos.push(f); const r = setTimeout(() => { relojes.delete(r); visto ? f() : sueltos.push(f); }, ms); relojes.add(r); };
+  function teclea(hoja, lista, k, yo, i = 0) {
+    if (!vivo || yo != turno || i >= lista.length) return; const p = lista[i], e = pon(hoja, p, k), sigue = () => teclea(hoja, lista, k, yo, i + 1); if (p.salto || p.corte || p.t == null) return luego(sigue, 70);
+    const c = p.cand.filter(x => x !== p.t); let j = 0; e.classList.add('cand');
+    (function parpadea() { if (yo != turno) return; if (j < c.length) { const x = c[j++]; e.textContent = e.sep + (x == null ? '¶' : k == 'pedazo' ? x.replace(/_$/, '') : k == 'letra' && x == ' ' ? '␣' : x); luego(parpadea, 16); } else { e.classList.remove('cand'); e.textContent = e.sep + e.txt; luego(sigue, 70); } })();
   }
-  function teclea(yo, k = 0) {
-    if (!vivo || yo != turno) return; if (!visto) { sigue = () => teclea(yo, k); return; }
-    if (k >= pasos.length) { sigue = null; return; }
-    pon(pasos[k], k); señala(k); if (hoja.scrollHeight > hoja.clientHeight) hoja.scrollTop = hoja.scrollHeight;
-    reloj = setTimeout(teclea, tipo == 'letra' ? 55 : tipo == 'pedazo' ? 95 : 150, yo, k + 1); sigue = () => teclea(yo, k + 1);
+  async function genera() {
+    const yo = ++turno, l = libro, cf = modo == 'tres' ? TIPOS.map(k => ({ tipo: k, N: NIVEL[k][nivel - 1] })) : modo == 'todas' ? Array.from({ length: TOPE[tipo] }, (_, i) => ({ tipo, N: i + 1 })) : [{ tipo, N }], cupo = modo == 'uno' ? 70 : 34; sueltos.length = 0;
+    sale.className = 'jt-sale m-' + modo; sale.innerHTML = cf.map(c => `<div class="jt-p"><h4>${modo == 'todas' ? '' : t[c.tipo] + ' · '}N = ${c.N}</h4><div class="jt-t k-${c.tipo}"></div></div>`).join(''); const hojas = [...sale.querySelectorAll('.jt-t')], listas = [];
+    const lento = setTimeout(() => yo == turno && avanza(.02, t.baja), 120);
+    try {
+      await Promise.all([trae(l), traeTipografia()]);
+      for (const c of cf) { const s = await pide({ libro: l, ...c, semilla, cupo }, p => { if (yo == turno) avanza(p, t.avance(p, c.N, t[c.tipo])); }); if (!vivo || yo != turno) return; listas.push(s.flatMap((o, i) => i ? [{ salto: true }, ...o] : o)); }
+    } catch { if (vivo && yo == turno) { clearTimeout(lento); anda.remove(); hojas[0].textContent = t.falla; } return; }
+    clearTimeout(lento); anda.remove(); ajusta(hojas, listas, cf); listas.forEach((x, i) => teclea(hojas[i], x, cf[i].tipo, yo));
   }
   raiz.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const g = b.parentElement.dataset.g, k = b.dataset.k;
-    if (g == 'libro') libro = k; else if (g == 'atras') atras = +k; else if (g == 'tipo') { tipo = k; atras = { palabra: 2, pedazo: 3, letra: 4 }[k]; }
-    semilla = 1 + Math.floor(Math.random() * 1e6); marca(); escribe();
+    if (b.matches('.jt-gen')) { if (!$('input').checked) otra(); return genera(); } if (b.matches('.jt-nueva')) { otra(); return genera(); }
+    if (g == 'tipo') { tipo = k; N = Math.min(N, TOPE[k]); } else if (g == 'libro') libro = k; else if (g == 'modo') modo = k; else if (modo == 'tres') nivel = +k; else N = +k; marca();
   });
-  // al terminar de escribir (o antes), señalar un trozo muestra qué opciones había en ese punto
-  const ve = e => { const f = e.target.closest?.('[data-k]'); if (!f || !hoja.contains(f)) return; clearTimeout(reloj); señala(+f.dataset.k); if (sigue && fichas.length < pasos.length) reloj = setTimeout(() => sigue && visto && sigue(), 1600); };
-  hoja.addEventListener('pointerover', e => e.pointerType == 'mouse' && ve(e)); hoja.addEventListener('click', ve);
-  marca(); let empezo = false;
-  return { mira(v) { visto = v; if (v && !empezo) { empezo = true; escribe(); } else if (v) { if (sigue) { clearTimeout(reloj); sigue(); } } else clearTimeout(reloj); }, quita() { vivo = false; turno++; clearTimeout(reloj); raiz.remove(); } };
+  marca();
+  return { mira(v) { visto = v; if (!v) return; if (!empezo) { empezo = true; traeTipografia().then(() => $('h3').classList.add('ya')); genera(); } else sueltos.splice(0).forEach(f => f()); }, quita() { vivo = false; turno++; relojes.forEach(clearTimeout); raiz.remove(); } };
 }
 (window.PLAYGROUNDS = window.PLAYGROUNDS || {}).texto = {
   titulo: { es: ['Generando texto', 'desde un libro'], en: ['Generating text', 'from a book'] },
   sesion: ['n-gramas', { es: 'N-gramas', en: 'N-grams' }],
   explica: {
     es: ['La computadora lee un libro completo y cuenta qué suele venir después de cada palabra. Con esas cuentas escribe: mira las últimas palabras, ve qué las siguió en el libro y sortea una, con más opciones para las que aparecieron más veces.',
-      'No entiende lo que dice, solo cuenta. Si recuerda pocas palabras, el texto pierde el hilo; si recuerda muchas, termina copiando pedazos del libro. Esto es un modelo de <span style="white-space:nowrap">N-gramas</span>, un antepasado de los modelos de lenguaje de hoy.'],
+      'No entiende lo que dice, solo cuenta. <i>N</i> dice cuánto recuerda: con <i>N</i> = 3 mira las dos palabras anteriores. Si <i>N</i> es pequeño, el texto pierde el hilo; si es grande, termina copiando pedazos del libro. Esto es un modelo de <span style="white-space:nowrap">N-gramas</span>, un antepasado de los modelos de lenguaje de hoy.'],
     en: ['The computer reads a whole book and counts what usually comes after each word. It then writes with those counts: it looks at the last words, checks what followed them in the book and draws one at random, giving better odds to the ones that appeared more often.',
-      'It does not understand what it says, it only counts. If it remembers few words, the text loses its thread; if it remembers many, it ends up copying pieces of the book. This is an <span style="white-space:nowrap">N-gram</span> model, an ancestor of today’s language models. The books are in Spanish.']
+      'It does not understand what it says, it only counts. <i>N</i> says how much it remembers: with <i>N</i> = 3 it looks at the two previous words. If <i>N</i> is small, the text loses its thread; if it is large, it ends up copying pieces of the book. This is an <span style="white-space:nowrap">N-gram</span> model, an ancestor of today’s language models. The books are in Spanish.']
   },
   monta
 };
