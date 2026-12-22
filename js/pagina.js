@@ -150,7 +150,7 @@ let veloA=-1;function pintaVelo(){const v=Math.round((vista=='inicio'?suave((t-.
 function pinta(){pintaVelo();if(t===tp)return;tp=t;const{m,g,dx,dy}=cajas,e=t*t*(3-2*t)*.55+t*.45,f=suave((t-.12)/.88),kx=mezcla(g.k*204.24,m.k*142.1,e),X=mezcla(g.x+g.k*102.12,m.x+m.k*71.05,e)-kx/2,Y=mezcla(g.y,m.y,e),alto=mezcla(g.k*63.5,m.k*12.4,e);
  LETRAS.forEach((l,i)=>{let d='';for(const{n,a,b}of l){for(let k=0;k<n;k+=2)d+=(k==0?'M':k%6==2?'C':' ')+Math.round((X+(a[k]+(b[k]-a[k])*f)*kx)*20)/20+' '+Math.round((Y+(a[k+1]+(b[k+1]-a[k+1])*f)*alto)*20)/20;d+='Z'}trazos[i].setAttribute('d',d)});
  if(ancho.matches){const u=1-suave(t/.62);enlaces.forEach((a,i)=>a.style.transform=u?`translate(${(dx[i]*u).toFixed(2)}px,${(dy*u).toFixed(2)}px)`:'')}
- H.classList.toggle('lista-ya',t>.9);V.classList.toggle('oculto',solo&&vista=='inicio'&&t<.6);
+ H.classList.toggle('lista-ya',t>.9);const quieto=solo&&vista=='inicio'&&t<.6;V.classList.toggle('oculto',quieto);H.classList.toggle('tenue',quieto);
  const l=$('.lema'),p=$('.pescador');if(l){l.style.opacity=1-suave(t/.15);p.style.opacity=1-suave((t-.15)/.5)}}
 function anda(ahora){const dt=Math.min(.05,(ahora-antes)/1000||.016);antes=ahora;const q=meta();t=t+(q-t)*(1-Math.exp(-dt*11));if(Math.abs(q-t)<.0004)t=q;pinta();cuadro=t==q?0:requestAnimationFrame(anda)}
 function mueve(){if(t!==null&&t===tp&&meta()===t)return pintaVelo();if(!cuadro){antes=performance.now();cuadro=requestAnimationFrame(anda)}}

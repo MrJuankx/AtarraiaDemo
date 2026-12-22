@@ -283,7 +283,7 @@ article .lona .tt{color:var(--crema);margin:0}article .tt .c{font-size:.5em;line
 .fila{display:flex;align-items:center;gap:clamp(14px,2cqw,36px);padding:0 3.62cqw;margin-top:clamp(4px,.6cqw,12px)}.fila .raya{flex:1;height:max(1.5px,.24cqw);background:#fff;transform-origin:0 0;animation:raya 1.4s cubic-bezier(.19,1,.22,1) .5s both}.fila .raya:last-child{transform-origin:100% 0}
 .fila .cerebro{flex:none;width:clamp(50px,6cqw,104px);line-height:0}.fila .cerebro svg{width:100%;height:auto}.fila .cerebro.rv{transform:none;transition-delay:.45s}
 .intro{margin:clamp(26px,2.6vw,52px) 0 0;padding:0 3.62cqw;max-width:calc(56em + 7.24cqw);text-align:left;text-wrap:pretty}.intro a{color:var(--crema);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}.intro a:hover{color:var(--oro)}
-@media (min-width:901px){.prox{grid-template-columns:minmax(0,max-content) clamp(280px,27vw,470px);justify-content:center;gap:clamp(40px,5vw,110px);padding:0}.prox .texto{max-width:32em}}
+@media (min-width:901px){.prox{grid-template-columns:minmax(0,max-content) clamp(280px,27vw,470px);justify-content:center;gap:clamp(32px,3.6vw,76px);padding:0}.prox .texto{max-width:25em}}
 /* Escala de letra. Un solo tamaño por estilo:
    --normal: contenido (Open Sans itálica, el tamaño del carrusel) · --chico: lo mismo en las tarjetas
    --rotulo: títulos anchos como «Próxima sesión» · --mono: rótulos, enlaces y botones en JetBrains Mono */
@@ -395,3 +395,6 @@ main{padding-top:92px!important}main:has(.ficha){padding-top:84px!important}.lam
 @media (max-width:900px) and (orientation:portrait),(max-width:700px){.cositas{grid-template-columns:minmax(0,1fr);width:100%;padding:0;gap:18px}.cositas h2,.elige,.mesa,.cuentan{grid-column:1;grid-row:auto}
 .elige{flex-direction:row;justify-content:space-between;align-items:stretch;gap:12px}.elige button{flex:1 1 0;min-width:0;max-width:none;font-size:var(--mono);line-height:1.3;padding:.4em 0;display:flex;flex-direction:column;justify-content:space-between;align-items:center}.elige button::after{width:100%}
 .mesa{aspect-ratio:auto;height:min(78svh,152vw);min-height:460px;max-height:760px}}
+/* portada con el título oculto: el menú se atenúa para dejar ver el grafo y vuelve al acercar el mouse, con el teclado o al bajar */
+.barra>nav,.rayas{transition:opacity .5s ease}.barra.tenue:not(.con-hoja,.con-panel,:has(:focus-visible))>:is(nav,.rayas){opacity:.52}
+@media (hover:hover){.barra.tenue:not(.con-hoja,.con-panel):hover>:is(nav,.rayas){opacity:1}}
