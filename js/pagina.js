@@ -5,7 +5,7 @@ if(!window.EN)ingles=false;
 const tr=x=>ingles&&window.EN[x]||x,dib=k=>ingles&&window.TITULOS_EN[k]||window[k];
 const MESES=['January','February','March','April','May','June','July','August','September','October','November','December'],DIAS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function traduce(x){const k=x.replace(/\s+/g,' ');if(window.EN[k]!=null)return window.EN[k];let m;
- if(m=k.match(/^(?:([A-ZÁÉ][a-zé\u00e1]+) )?(\d+) de ([a-z]+)$/)){const i=MES.indexOf(m[3]);if(i>=0)return (m[1]?DIAS[DIA.indexOf(m[1])]+', ':'')+MESES[i]+' '+m[2]}
+ if(m=k.match(/^(?:([A-ZÁÉ][a-zé\u00e1]+) )?(\d+) de ([a-z]+)(?: de (\d{4}))?$/)){const i=MES.indexOf(m[3]);if(i>=0)return (m[1]?DIAS[DIA.indexOf(m[1])]+', ':'')+MESES[i]+' '+m[2]+(m[4]?', '+m[4]:'')}
  if(m=k.match(/^Lámina (\d+)$/))return 'Slide '+m[1];if(m=k.match(/^Afiche de la sesión (.+)$/))return 'Poster for the session '+(window.EN[m[1]]||m[1]);return x}
 // traduce los textos y las etiquetas de un trozo de HTML
 const P=h=>ingles?h.replace(/(>|(?:aria-label|alt|title)=")(\s*)([^<>"\s](?:[^<>"]*[^<>"\s])?)/g,(m,a,e,x)=>a+e+traduce(x)):h;
@@ -86,7 +86,7 @@ function sesiones(){return `<div class="papel ses">${polvo}
 <section class="prox"><div class="prox-t"><h2>Próxima sesión</h2><div class="cita"><p class="hora">10:00AM</p><p class="dia">Todos los<br>lunes</p><p class="lugar">A partir del<br>próximo semestre</p></div><p class="texto">Terminamos el semestre de lenguaje y LLMs: de los tokens y los <span style="white-space:nowrap">n-gramas</span> a los embeddings, la atención y los transformers. No se necesita ningún prerrequisito, ni haber asistido antes.</p></div><img decoding="async" ${fuentes('vf0btx','(max-width:900px) 60vw,27vw')} alt="Volveremos muy pronto, todos los lunes a partir del próximo semestre"></section>
 <div class="anteriores"><h2 class="sob">Sesiones anteriores</h2><div class="sem" role="group" aria-label="Semestre">${['2026-2','2026-1'].map(x=>`<button data-sem="${x}" aria-pressed="${x==sem}">${x}</button>`).join('')}</div></div><div class="rejilla" id="sesiones-lista">${rejilla()}</div></main></div>`}
 function detalle(id){const s=D.find(x=>x.id==id);if(!s)return sesiones();const k=D.indexOf(s),sig=D[k-1],ant=D[k+1],c=s.canvas;
-const rot=`<div class="esquinas mono"><span>${s.tipo}</span>${![s.tipo,s.tipo+'s',s.tipo+'es'].includes(s.seccion)?`<span>${s.seccion}</span>`:''}<span>${fecha(s.fecha)}</span></div>`,
+const rot=`<div class="esquinas mono"><span>${s.tipo}</span>${![s.tipo,s.tipo+'s',s.tipo+'es'].includes(s.seccion)?`<span>${s.seccion}</span>`:''}<span>${fecha(s.fecha)} de ${s.fecha.slice(0,4)}</span></div>`,
 titulo=`<div class="lona"><h1 aria-label="${s.titulo}">${tt(window.TITULOS_SESION[s.id],innerWidth<900?400:360)}</h1></div>`,
 // el enlace de las sesiones virtuales y el nombre de quien expone solo aparecen si existen
 texto=`<div class="datos-ses">${s.desc?`<p class="desc">${s.desc}</p>`:''}${s.enlace?`<p class="mono"><a href="${s.enlace}" target="_blank" rel="noopener">${s.enlace.replace(/^https?:\/\//,'')}</a></p>`:''}${s.expo?`<p class="mono">${s.expo.replace(/, ([^,]*)$/,ingles?' and $1':' y $1')}</p>`:''}</div>`,
