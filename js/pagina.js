@@ -6,7 +6,7 @@ const semestre=s=>s.fecha<'2026-08'?'2026-1':'2026-2';let sem='2026-2';
 const n=s=>D.indexOf(s)%4+1,rom=k=>['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv'][k]+'.';
 const may=t=>t.toUpperCase().replace(/CNNS/g,'CNNs').replace(/GANS/g,'GANs').replace(/LLMS/g,'LLMs');
 const tt=(lin,max=400)=>`<span class="tt" data-max="${max}" aria-hidden="true">${lin.split('|').map(l=>`<i class="${l[0]}">${/[gE]/i.test(l[0])||l[0]=='e'?may(l.slice(2).split('~')[0]):l.slice(2).split('~')[0]}${l.includes('~')?`<em>${l.split('~')[1]}</em>`:''}</i>`).join('')}</span>`;
-const losa=s=>`<span class="losa v${n(s)}" style="background-image:url(${I['losa'+n(s)]})">${tt(T[s.id],130)}</span>`;
+const losa=s=>`<span class="losa v${n(s)}" style="background-image:url(${I['losa'+n(s)]})">${tt(T[s.id],230)}</span>`;
 const polvo='<div class="polvo"></div>';
 function inicio(){return `
 <div class="papel inicio">${polvo}<section class="portada">
