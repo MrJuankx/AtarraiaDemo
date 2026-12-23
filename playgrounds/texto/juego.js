@@ -1,7 +1,8 @@
 /* «Generando texto desde un libro»: un modelo de N-gramas lee un libro en el navegador y escribe sorteando qué sigue.
    Es el «Laboratorio de modelos» de la presentación «N-gramas» del semillero, con su mismo aspecto y sus mismos controles.
    Se usa solo (index.html) o dentro de otra página:
-     PLAYGROUNDS.texto.monta(caja, { ingles }) → { mira(aLaVista), quita() }
+     PLAYGROUNDS.texto.monta(caja, { ingles, pagina }) → { mira(aLaVista), quita() }
+   En su página lleva todo lo de la diapositiva. Dentro de otra (Hogar) va sin título, notas ni «3 vocabularios», y con los botones más ordenados.
    La caja debe tener ancho y alto propios. Los libros (quijote.js, regenta.js) se piden al usarlos. */
 (function () {
 'use strict';
@@ -39,7 +40,13 @@ const CSS = `
 .jt .jt-como,.jt .jt-de{margin:0;color:var(--dim);text-align:center;line-height:1.35;max-width:78em;text-wrap:balance}.jt .jt-como i{font-family:"KaTeX_Main","LM Roman",Georgia,serif}.jt .jt-como u{text-decoration-thickness:2px;text-underline-offset:.24em}.jt .jt-de{font-size:calc(var(--r)*.8)}
 .jt .jt-anda{position:absolute;inset:0;margin:auto;height:1.6em;display:flex;align-items:center;gap:.8em;justify-content:center;color:var(--dim)}.jt .jt-anda[hidden]{display:none}.jt .jt-anda i{width:min(9.5em,30%);height:2px;background:linear-gradient(var(--acc),var(--acc)) 0 0/calc(var(--p,0)*100%) 100% no-repeat var(--zero);transition:background-size .2s linear}
 @container (max-height:640px){.jt .jt-de{display:none}}@container (max-height:440px){.jt .jt-como{display:none}.jt h3{font-size:var(--r);margin:0}}
-@container (max-width:699px){.jt>div{--r:clamp(13.5px,4cqw,19px);padding:3.6cqw 3cqw;gap:calc(var(--r)*.55)}.jt h3{font-size:calc(var(--r)*.95);letter-spacing:.3em;margin:0 0 .3em}.jt .jt-fila{gap:calc(var(--r)*.5) calc(var(--r)*.7)}.jt .m-tres{grid-template-columns:minmax(0,1fr);gap:.7em}.jt .m-tres h4{margin-bottom:.2em}.jt .jt-como,.jt .jt-de{display:none}.jt .m-todas .jt-p{grid-template-columns:4.4em minmax(0,1fr)}.jt .jt-n{min-width:0}}`;
+@container (max-width:699px){.jt>div{--r:clamp(13.5px,4cqw,19px);padding:3.6cqw 3cqw;gap:calc(var(--r)*.55)}.jt h3{font-size:calc(var(--r)*.95);letter-spacing:.3em;margin:0 0 .3em}.jt .jt-fila{gap:calc(var(--r)*.5) calc(var(--r)*.7)}.jt .m-tres{grid-template-columns:minmax(0,1fr);gap:.7em}.jt .m-tres h4{margin-bottom:.2em}.jt .jt-como,.jt .jt-de{display:none}.jt .m-todas .jt-p{grid-template-columns:4.4em minmax(0,1fr)}.jt .jt-n{min-width:0}}
+/* dentro de Hogar: arriba lo que se elige, cada cosa con su nombre encima; debajo, lo que se hace. N va de última porque es la única que cambia de ancho, así nada se corre al elegir */
+.jt .jt-elige{display:flex;gap:calc(var(--r)*1.9);width:min(100%,calc(var(--r)*56))}.jt .jt-elige .jt-g{flex-direction:column;align-items:flex-start;gap:.4em}.jt .jt-elige .jt-s{min-height:calc(1.8em + 2px);align-items:center}
+.jt .jt-hace,.jt .jt-hace>span{display:flex;align-items:center;gap:calc(var(--r)*1.1)}.jt .jt-hace{width:min(100%,calc(var(--r)*56));margin:calc(var(--r)*.5) 0 calc(var(--r)*.6)}.jt .jt-hace .jt-n{min-width:2.9em}
+@container (max-width:880px){.jt .jt-elige{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--r)*.5) calc(var(--r)*.7);align-items:center}.jt .jt-elige .jt-g{display:contents}.jt .jt-elige button{padding:.3em .5em}.jt .jt-hace{flex-wrap:wrap;gap:calc(var(--r)*.6) calc(var(--r)*1.1);margin:calc(var(--r)*.3) 0 calc(var(--r)*.4)}}
+@container (min-width:460px) and (max-width:880px){.jt>.jt-casa{--r:clamp(13px,2.2cqw,17px)}.jt .jt-elige{grid-template-columns:auto auto auto minmax(0,1fr)}.jt .jt-elige .jt-g:nth-child(even)>b{margin-left:1.2em}}
+@container (max-width:330px){.jt>.jt-casa{--r:12.6px}}`;
 
 /* El modelo. Corre aparte (Web Worker) para que la página no se detenga mientras lee el libro. Convenciones del curso:
    0 = inicio, 1 = fin de la oración, 2 en adelante = trozos del libro; un N-grama mira los N − 1 trozos anteriores. */
@@ -122,14 +129,17 @@ const trae = l => traidos[l] || (traidos[l] = Promise.all([guion(l), traidos.ped
 let tipografia = null;
 const traeTipografia = () => tipografia || (tipografia = new FontFace('Archivo Lab', `url(${new URL('fuentes/archivo.woff2', AQUI).href})`, { weight: '100 900' }).load().then(f => document.fonts.add(f)).catch(() => {}));
 
-function monta(caja, { ingles = false } = {}) {
+function monta(caja, { ingles = false, pagina = false } = {}) {
   const t = T[ingles ? 'en' : 'es'], raiz = document.createElement('div'); raiz.className = 'jt';
   let tipo = 'palabra', N = 3, libro = 'quijote', modo = 'uno', nivel = 3, semilla = 1605, turno = 0, vivo = true, visto = false, empezo = false; const relojes = new Set(), sueltos = [];
   const grupo = (g, rot, ops) => `<span class="jt-g" role="group" aria-label="${rot}"><b>${rot}</b><span class="jt-s" data-g="${g}">${ops.map(([k, x]) => `<button type="button" data-k="${k}">${x}</button>`).join('')}</span></span>`;
   let n = 0; const titulo = `<span class="f" style="--i:${t.titulo.length}">‹</span>` + t.titulo.split(' ').map(p => `<em>${[...p].map(c => `<span style="--i:${n++}">${c}</span>`).join('')}</em>`).join(' ') + `<span class="f" style="--i:${t.titulo.length}">›</span>`;
-  raiz.innerHTML = `<style>${CSS}</style><div><h3 aria-label="${t.titulo}">${titulo}</h3><div class="jt-fila">${grupo('tipo', t.voc, TIPOS.map(k => [k, t[k]]))}${grupo('N', 'N', [])}${grupo('libro', t.corpus, LIBROS)}</div>
-<div class="jt-fila">${grupo('modo', t.modo, MODOS.map(k => [k, t[k]]))}<button type="button" class="jt-gen">${t.genera}</button><label><input type="checkbox" checked>${t.fija}</label><span class="jt-g"><b>${t.semilla}</b><span class="jt-n">${semilla}</span></span><button type="button" class="jt-nueva">${t.nueva}</button></div>
-<div class="jt-sale" role="region" aria-label="${t.texto}"></div><p class="jt-como">${t.como}</p><p class="jt-de">${t.de}</p></div>`;
+  const voc = grupo('tipo', t.voc, TIPOS.map(k => [k, t[k]])), ene = grupo('N', 'N', []), corpus = grupo('libro', t.corpus, LIBROS), modos = grupo('modo', t.modo, MODOS.filter(k => pagina || k != 'tres').map(k => [k, t[k]]));
+  const gen = `<button type="button" class="jt-gen">${t.genera}</button>`, fija = `<label><input type="checkbox" checked>${t.fija}</label>`, num = `<span class="jt-g"><b>${t.semilla}</b><span class="jt-n">${semilla}</span></span>`, nueva = `<button type="button" class="jt-nueva">${t.nueva}</button>`;
+  const hoja = `<div class="jt-sale" role="region" aria-label="${t.texto}"></div>`;
+  raiz.innerHTML = `<style>${CSS}</style>` + (pagina
+    ? `<div><h3 aria-label="${t.titulo}">${titulo}</h3><div class="jt-fila">${voc}${ene}${corpus}</div><div class="jt-fila">${modos}${gen}${fija}${num}${nueva}</div>${hoja}<p class="jt-como">${t.como}</p><p class="jt-de">${t.de}</p></div>`
+    : `<div class="jt-casa"><div class="jt-elige">${voc}${corpus}${modos}${ene}</div><div class="jt-hace"><span>${gen}${nueva}</span><span>${num}${fija}</span></div>${hoja}</div>`);
   caja.append(raiz); const $ = s => raiz.querySelector(s), sale = $('.jt-sale'), anda = document.createElement('div'); anda.className = 'jt-anda'; anda.innerHTML = '<i></i><span></span>';
   const avanza = (p, x) => { if (!anda.isConnected) sale.append(anda); anda.hidden = false; anda.style.setProperty('--p', p); anda.lastChild.textContent = x; };
   function marca() {
@@ -174,7 +184,7 @@ function monta(caja, { ingles = false } = {}) {
     if (g == 'tipo') { tipo = k; N = Math.min(N, TOPE[k]); } else if (g == 'libro') libro = k; else if (g == 'modo') modo = k; else if (modo == 'tres') nivel = +k; else N = +k; marca();
   });
   marca();
-  return { mira(v) { visto = v; if (!v) return; if (!empezo) { empezo = true; traeTipografia().then(() => $('h3').classList.add('ya')); genera(); } else sueltos.splice(0).forEach(f => f()); }, quita() { vivo = false; turno++; relojes.forEach(clearTimeout); raiz.remove(); } };
+  return { mira(v) { visto = v; if (!v) return; if (!empezo) { empezo = true; traeTipografia().then(() => $('h3')?.classList.add('ya')); genera(); } else sueltos.splice(0).forEach(f => f()); }, quita() { vivo = false; turno++; relojes.forEach(clearTimeout); raiz.remove(); } };
 }
 (window.PLAYGROUNDS = window.PLAYGROUNDS || {}).texto = {
   titulo: { es: ['Generando texto', 'desde un libro'], en: ['Generating text', 'from a book'] },

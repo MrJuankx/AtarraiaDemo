@@ -145,7 +145,7 @@ Luego agrégalo al final de `contenido/playgrounds.json`:
 
 Y nómbralo en la sesión: `"playgrounds": ["memoria"]`. Así sale en la pestaña Playgrounds y también dentro de la sesión.
 
-Tres playgrounds viven en este mismo repositorio, cada uno en su carpeta: `playgrounds/texto/`, `playgrounds/rostros/` y `playgrounds/numero/`. Cada carpeta funciona sola (`index.html` es su página y `juego.js` el programa, con sus textos en español e inglés). Por dentro conservan a propósito el aspecto de las diapositivas de donde salieron (fondo negro, sus letras y colores), no el de la página. En `contenido/playgrounds.json` su `url` es `"playgrounds/<clave>/"`, y los que llevan `"hogar": true` también se pueden usar dentro de Hogar, en «Algunas cositas que hemos hecho», en el orden de la lista. Ese espacio está pensado para tres.
+Tres playgrounds viven en este mismo repositorio, cada uno en su carpeta: `playgrounds/texto/`, `playgrounds/rostros/` y `playgrounds/numero/`. Cada carpeta funciona sola (`index.html` es su página y `juego.js` el programa, con sus textos en español e inglés). Por dentro conservan a propósito el aspecto de las diapositivas de donde salieron (fondo negro, sus letras y colores), no el de la página. En Hogar, el de texto va simplificado: sin título, notas, referencias ni «3 vocabularios»; su página conserva todo. En `contenido/playgrounds.json` su `url` es `"playgrounds/<clave>/"`, y los que llevan `"hogar": true` también se pueden usar dentro de Hogar, en «Algunas cositas que hemos hecho», en el orden de la lista. Ese espacio está pensado para tres.
 
 ## Los campos de una sesión
 

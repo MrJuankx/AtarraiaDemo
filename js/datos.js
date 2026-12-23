@@ -128,7 +128,7 @@ window.JUEGOS=[
 ["cf", "Filtros convolucionales", "Explora de forma interactiva cómo los filtros convolucionales transforman imágenes.", "https://atarraia.github.io/convolutional-filters-playground/"],
 ["ff", "Redes neuronales feedforward", "Visualiza cómo las redes neuronales feedforward transforman el espacio.", "https://atarraia.github.io/feedforwardnn-playground/"],
 ["fv", "Visualización de características", "Recorre el atlas de InceptionV1: qué imagen activa cada canal de la red y qué fotos de ImageNet lo activan más.", "https://atarraia.github.io/feature-visualization-playground/"],
-["texto", "Generando texto desde un libro", "Un modelo de N-gramas lee Don Quijote o La Regenta y escribe texto nuevo, palabra por palabra. Cambia cuánto recuerda y mira qué opciones tuvo en cada paso.", "playgrounds/texto/", true, "b44d8626"],
+["texto", "Generando texto desde un libro", "Un modelo de N-gramas lee Don Quijote o La Regenta y escribe texto nuevo, palabra por palabra. Cambia cuánto recuerda y mira qué opciones tuvo en cada paso.", "playgrounds/texto/", true, "2bbba555"],
 ["rostros", "Explorando el espacio de rostros", "Un mapa de 10 000 fotos acomodadas según lo que una red neuronal vio en ellas. Acércate y descubre en qué se fijó.", "playgrounds/rostros/", true, "b04ff6c0"],
 ["numero", "¿Qué número es este?", "Dibuja un número y mira, en vivo, cómo una red neuronal lo reconoce capa por capa.", "playgrounds/numero/", true, "68fc6f9e"]
 ];
