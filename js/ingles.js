@@ -46,6 +46,8 @@ window.EN={
  "foto": "photo",
  "Quienes lo hacen posible": "The people behind it",
  "Láminas": "Slides",
+ "Lámina anterior": "Previous slide",
+ "Lámina siguiente": "Next slide",
  "Y tú... ¿qué harás en la era de las máquinas que hablan?": "And you... what will you do in the age of machines that talk?",
  "Y tú...": "And you...",
  "¿qué harás en la era de las": "what will you do in the age of",

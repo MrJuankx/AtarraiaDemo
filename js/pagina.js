@@ -35,7 +35,7 @@ function inicio(){return `
 <article class="lamina"><div class="lienzo l2"><canvas class="red" aria-hidden="true"></canvas><div class="red luces" aria-hidden="true"></div><h2 aria-label="¿Qué hacemos?">${dib('LAMINAS').hacemos}</h2><p class="t">A través de sesiones teóricas semanales, proyectos estudiantiles, charlas, productos de divulgación, buscamos explorar a fondo la inteligencia artificial, tanto desde la técnica como desde lo social; explorando lo que significa vivir en un mundo donde las máquinas hablan.</p></div></article>
 <article class="lamina"><div class="lienzo l3"><div class="dentro"><h2>De todos, para todos</h2><div class="izq"><p class="t">Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.</p><p class="t">Si aún no conoces de redes neuronales, este es el lugar para aprender.</p><p class="t">Si ya sabes al respecto, aquí puedes poner tus conocimientos a correr.</p></div><div class="der"><h3>Requisitos mínimos:</h3><p class="t">Ganas de aprender.</p><h3>Requisitos recomendados:</h3><p class="t">Álgebra lineal y cálculo diferencial.</p></div></div></div></article>
 <article class="lamina"><div class="lienzo l4"><div class="foto"><span>foto</span></div><h2>Quienes lo hacen posible</h2></div></article>
-</div><div class="paso" role="group" aria-label="Láminas">${['¿Quiénes somos?','¿Qué hacemos?','De todos, para todos','Quienes lo hacen posible'].map((x,i)=>`<button type="button" data-lam="${i}" aria-label="${x}"></button>`).join('')}</div></div></section>
+</div><div class="paso" role="group" aria-label="Láminas"><button type="button" class="flecha" data-va="-1" aria-label="Lámina anterior"><svg viewBox="0 0 64 30" aria-hidden="true"><path pathLength="1" d="M61 14.2C45 16.6 24 13 4 15.4"/><path pathLength="1" d="M17.5 3.2C13 8 8.6 12 3.6 15.4C9.4 18.4 14.6 22 19 26.8"/></svg></button>${['¿Quiénes somos?','¿Qué hacemos?','De todos, para todos','Quienes lo hacen posible'].map((x,i)=>`<button type="button" data-lam="${i}" aria-label="${x}"></button>`).join('')}<button type="button" class="flecha sigue" data-va="1" aria-label="Lámina siguiente"><svg viewBox="0 0 64 30" aria-hidden="true"><path pathLength="1" d="M61 14.2C45 16.6 24 13 4 15.4"/><path pathLength="1" d="M17.5 3.2C13 8 8.6 12 3.6 15.4C9.4 18.4 14.6 22 19 26.8"/></svg></button></div></div></section>
 <div class="abajo"><i class="cielo" aria-hidden="true"></i><div class="cerca">${bloqueProxima()}</div>${cositas()}</div>
 <section class="invita" id="inscripcion"><h2 aria-label="Y tú... ¿qué harás en la era de las máquinas que hablan?"><span class="e" aria-hidden="true">Y tú...</span><span class="e" aria-hidden="true">¿qué harás en la era de las</span>${(ingles?innerWidth>700?['Machines that talk?']:['Machines','that talk?']:innerWidth>700?['Máquinas que hablan?']:['Máquinas','que hablan?']).map(x=>`<span class="capas" aria-hidden="true"><span class="tt" data-max="900"><i class="g">${x.split(' ').map(q=>`<span class="par">${may(q)}<b>${q.toLowerCase()}</b></span>`).join(' ')}</i></span></span>`).join('')}</h2>
 <p class="t">Yo haré lo posible por entenderlas. Por eso me <span class="junto">uno a <span class="placa" role="img" aria-label="AtarraIA">${window.LOGOS.marca}</span></span></p><div class="barca" aria-hidden="true">${negro(L.pescador)}</div><div class="redes">${[['Canal de YouTube',...red('YouTube')],['Instagram',...red('Instagram')],['Grupo de WhatsApp','https://chat.whatsapp.com/Dd8RnPsMGdg22x3H3s6vIa',WHATSAPP]].map(([x,u,d])=>`<a class="boton tinta" href="${u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${x}</a>`).join('')}</div></section></div>`}
@@ -156,7 +156,7 @@ function anda(ahora){const dt=Math.min(.05,(ahora-antes)/1000||.016);antes=ahora
 function mueve(){if(t!==null&&t===tp&&meta()===t)return pintaVelo();if(!cuadro){antes=performance.now();cuadro=requestAnimationFrame(anda)}}
 // al terminar de dibujarse, el trazo queda sin máscara
 addEventListener('animationend',e=>{if(e.animationName!='traza-guia')return;const m=e.target.closest('mask');m.listos=(m.listos||0)+1;if(m.listos<m.children.length)return;document.querySelectorAll(`[mask="url(#${m.id})"]`).forEach(g=>{g.dataset.mask=g.getAttribute('mask');g.removeAttribute('mask')})});
-addEventListener('scroll',()=>{mueve();tacha();if(Q){lleva();asienta()}},{passive:true});let anC=innerWidth;addEventListener('resize',()=>{const w=innerWidth!=anC;if(!w&&TACTIL.matches)return;anC=innerWidth;tantea();mide();mueve();centra();lleva()});document.fonts.ready.then(()=>{tantea();mide();mueve();centra()});
+addEventListener('scroll',()=>{mueve();tacha();},{passive:true});let anC=innerWidth;addEventListener('resize',()=>{const w=innerWidth!=anC;if(!w&&TACTIL.matches)return;anC=innerWidth;tantea();mide();mueve();centra();if(Q){frena();Q.pista.scrollLeft=marcada*Q.pista.clientWidth}});document.fonts.ready.then(()=>{tantea();mide();mueve();centra()});
 const ESPACIOS={inicio,sesiones,cronograma,participar,playgrounds};for(const id in PROYECTOS)ESPACIOS[id]=()=>proyecto(id);let vista='',ruta='';
 // aparición de los elementos al entrar en pantalla, escalonada por columna
 // parte un párrafo en renglones para que cada uno suba desde su propia línea; al terminar vuelve a quedar como estaba
@@ -171,7 +171,7 @@ function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
-const LERP=.07,lenis=new Lenis({respectReducedMotion:false,naiveDimensions:true,virtualScroll:e=>engancha(e),lerp:LERP,wheelMultiplier:.9,autoRaf:false}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
+const LERP=.07,lenis=new Lenis({respectReducedMotion:false,naiveDimensions:true,virtualScroll:e=>deLado(e),lerp:LERP,wheelMultiplier:.9,autoRaf:false}),a_y=y=>{if(lenis){lenis.resize();lenis.scrollTo(y,{immediate:true,force:true})}scrollTo({top:y,behavior:'instant'})};
 // el reloj de Lenis solo corre mientras hay movimiento: en reposo la página no gasta nada
 {let id=0,quedan=0;const late=()=>{quedan=20;if(!id){lenis.time=0;id=requestAnimationFrame(function q(ah){lenis.raf(ah);id=lenis.isScrolling=='smooth'||--quedan>0?requestAnimationFrame(q):0})}},va=lenis.scrollTo.bind(lenis);lenis.scrollTo=(...a)=>{const o=va(...a);late();return o};addEventListener('wheel',late,{passive:true})}
 // si la columna del título cambia de ancho (por ejemplo, al cargar el afiche), el título se vuelve a medir
@@ -222,43 +222,36 @@ function suben(svg){const L=[...svg.querySelectorAll('.letras')].filter(g=>!g.cl
  caja.innerHTML=L.map((p,i)=>`<svg viewBox="${(b[i].x-2).toFixed(1)} ${y0.toFixed(1)} ${(b[i].width+4).toFixed(1)} ${al.toFixed(1)}" style="--i:${i};left:${((b[i].x-2-vb.x)/vb.width*100).toFixed(3)}%;width:${((b[i].width+4)/vb.width*100).toFixed(3)}%"><path d="${p.getAttribute('d')}"/></svg>`).join('');
  svg.classList.add('subiendo');svg.after(caja);setTimeout(()=>{svg.classList.remove('subiendo');caja.remove()},1700+L.length*55)}
 /* Carrusel de «Acerca de».
-   En computador la escena queda fija y el scroll recorre las láminas sin bloquearse nunca: cada giro de la rueda mueve la pista al instante y al soltar se asienta en la lámina que sigue.
-   En celular la página baja de largo y las láminas se pasan deslizando de lado, con el desplazamiento propio del navegador. */
-let iman=0,sentido=1,yAntes=0,reposo=0,Q=null,xAntes=null;
-// medidas del carrusel: se toman una vez y se guardan, para no preguntarlas en cada cuadro
-function tantea(){const c=$('.carrete');if(!c)return Q=null;const r=c.getBoundingClientRect(),paso=(r.height-innerHeight)/3,ini=r.top+scrollY;xAntes=null;return Q={c,pista:$('.pista',c),ancho:c.clientWidth,paso,ini,fin:ini+3*paso}}
-const carrete=()=>TACTIL.matches?null:Q;new ResizeObserver(()=>{if(Q)tantea()}).observe(document.body);
-const destino=()=>lenis.isScrolling=='smooth'?lenis.targetScroll:scrollY;
-const desliza=(y,lerp=.1)=>lenis.scrollTo(y,{lerp,force:true,programmatic:false});
-function va(k){if(!Q)return;k=Math.max(0,Math.min(3,k));if(TACTIL.matches)Q.pista.scrollTo({left:k*Q.pista.clientWidth,behavior:'smooth'});else desliza(Q.ini+k*Q.paso)}
-// lámina en la que termina el movimiento: basta con avanzar un poco para pasar a la siguiente
-const cae=(p,s)=>{const k=Math.floor(p),r=p-k;return k+(s>0?r>.12:r>.88)};
-let marcada=-1;function marca(k){if(k==marcada||!Q)return;marcada=k;Q.c.querySelectorAll('.paso button').forEach((b,i)=>i==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
-function lleva(){const q=carrete();if(!q)return;const p=Math.max(0,Math.min(3,(scrollY-q.ini)/q.paso));if(p===xAntes)return;xAntes=p;const k=Math.min(2,Math.floor(p)),x=k+(p-k)*.6+suave(p-k)*.4;q.pista.style.transform=`translate3d(${(-x*q.ancho).toFixed(1)}px,0,0)`;marca(Math.round(x))}
+   La página baja de largo. Las láminas se pasan con las flechas, con las rayitas, con ← y → del teclado o deslizando de lado (dedo o panel táctil), con el desplazamiento propio del navegador. */
+let Q=null,marcada=-1,rumbo=null,cuadroC=0;
+// posición del carrusel en la página: se toma una vez y se guarda, para no preguntarla en cada cuadro
+function tantea(){const c=$('.carrete');if(!c)return Q=null;const r=c.getBoundingClientRect(),ini=r.top+scrollY;return Q={c,pista:$('.pista',c),ini,alto:r.height}}
+new ResizeObserver(()=>{if(Q)tantea()}).observe(document.body);
+function marca(k){if(k==marcada||!Q)return;marcada=k;Q.c.querySelectorAll('[data-lam]').forEach((b,i)=>i==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));Q.c.querySelectorAll('[data-va]').forEach(b=>b.setAttribute('aria-disabled',k+ +b.dataset.va<0||k+ +b.dataset.va>3))}
+function frena(){cancelAnimationFrame(cuadroC);rumbo=null;if(Q)Q.pista.style.scrollSnapType=''}
+// el paso de una lámina a otra se anima aquí y no con «behavior: smooth», que algunos equipos apagan; oprimir varias veces seguidas avanza varias láminas sin esperar
+function va(k){if(!Q)return;const p=Q.pista,w=p.clientWidth,de=p.scrollLeft;k=Math.max(0,Math.min(3,k));cancelAnimationFrame(cuadroC);rumbo=k;marca(k);p.style.scrollSnapType='none';let t0=0;
+ cuadroC=requestAnimationFrame(function q(ah){t0||=ah;const u=Math.min(1,(ah-t0)/850);p.scrollLeft=de+(k*w-de)*(1-(1-u)**4);if(u<1)cuadroC=requestAnimationFrame(q);else frena()})}
+const pasa=d=>va((rumbo??marcada)+d);
 // los trazos se dibujan al llegar a la lámina, y otra vez cada vez que se vuelve a ella
-const vigila=new IntersectionObserver(es=>es.forEach(({target:l,intersectionRatio:x})=>{const v=l.classList.contains('viva');if(!v&&x>.42){l.classList.add('viva');if($('.luces',l))RED.anda(true);l.querySelectorAll('svg.con-trazo').forEach(TRAZO.dibuja)}else if(v&&x<.03){l.classList.remove('viva');if($('.luces',l))RED.anda(false);l.querySelectorAll('svg.con-trazo').forEach(TRAZO.oculta)}}),{threshold:[0,.03,.42,.5]});
-function montaCarrusel(){marcada=-1;vigila.disconnect();if(!tantea())return;Q.pista.style.transform='';Q.pista.scrollLeft=0;marca(0);Q.pista.addEventListener('scroll',e=>{if(TACTIL.matches)marca(Math.round(e.target.scrollLeft/e.target.clientWidth))},{passive:true});RED($('.red'));centra();document.querySelectorAll('.lamina').forEach(l=>vigila.observe(l));lleva()}
-TACTIL.addEventListener('change',()=>{if(Q){Q.pista.style.transform='';Q.pista.scrollLeft=0;tantea();centra();lleva()}});
+const vigila=new IntersectionObserver(es=>es.forEach(({target:l,intersectionRatio:x})=>{const v=l.classList.contains('viva');if(!v&&x>.25){l.classList.add('viva');if($('.luces',l))RED.anda(true);l.querySelectorAll('svg.con-trazo').forEach(TRAZO.dibuja)}else if(v&&x<.03){l.classList.remove('viva');if($('.luces',l))RED.anda(false);l.querySelectorAll('svg.con-trazo').forEach(TRAZO.oculta)}}),{threshold:[0,.03,.25,.5]});
+function montaCarrusel(){marcada=-1;frena();vigila.disconnect();if(!tantea())return;const p=Q.pista;p.scrollLeft=0;marca(0);p.addEventListener('scroll',()=>{if(rumbo==null)marca(Math.round(p.scrollLeft/p.clientWidth))},{passive:true});
+ p.addEventListener('touchstart',()=>{if(rumbo!=null)frena()},{passive:true});p.addEventListener('wheel',ladea,{passive:false});
+ RED($('.red'));centra();document.querySelectorAll('.lamina,.paso').forEach(l=>vigila.observe(l))}
 // centra en la pantalla lo que se ve de cada lámina (sin contar la red)
 function centra(){document.querySelectorAll('.lamina').forEach((l,i)=>{const z=$('.lienzo',l);z.style.translate='';const par=i==2&&innerWidth>900?[...l.querySelectorAll('.izq,.der')]:[];par.forEach(e=>e.style.translate='');
  const caja=es=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;es.forEach(e=>{let r=[e.getBoundingClientRect()];if(e.matches('p,h3')){const g=document.createRange();g.selectNodeContents(e);r=[...g.getClientRects()]}r.forEach(r=>{if(r.width){a=Math.min(a,r.left);b=Math.max(b,r.right);c=Math.min(c,r.top);d=Math.max(d,r.bottom)}})});return[a,b,c,d]};
  const L=l.getBoundingClientRect(),[a,b,c,d]=caja([...l.querySelectorAll(['.trazo path,.t','h2>svg,.t','h2,.t,h3','h2,.foto'][i])]),alto=parseFloat(getComputedStyle(l).paddingTop),pie=parseFloat(getComputedStyle(l).paddingBottom),y=L.top+(alto+L.height-pie)/2-(c+d)/2,x=i==0&&innerWidth>900?L.left+L.width/2-(a+b)/2:0;
  z.style.translate=`${x.toFixed(1)}px ${y.toFixed(1)}px`;
  if(par.length){const[a,b]=caja([...l.querySelectorAll('.izq p,.der p,.der h3')]);par.forEach(e=>e.style.translate=`${(L.left+L.width/2-(a+b)/2).toFixed(1)}px 0`)}})}
-let ultima=0,racha=0,resto=0;
-function engancha({deltaX,deltaY:d,event:e}){if(e.type!='wheel')return true;lenis.options.lerp=LERP;if(TACTIL.matches||vista!='inicio'||e.ctrlKey||!d||Math.abs(deltaX)>Math.abs(d))return true;
- const ahora=performance.now(),pausa=ahora-ultima,q=carrete(),de=destino(),para=()=>{if(e.cancelable)e.preventDefault();return false};ultima=ahora;racha=pausa<70?racha+1:0;if(pausa>160)resto=0;
- const a=de+d*lenis.options.wheelMultiplier*(racha>4&&Math.abs(d)>50?2.3:1);clearTimeout(iman);   // girando rápido, avanza más
- // al entrar se detiene justo en la primera lámina (o en la última, si se viene de abajo) y absorbe lo que sobre de ese giro, hasta dos pasos de rueda
- const tope=d>0&&de<q.ini-1&&a>q.ini?q.ini:d<0&&de>q.fin+1&&a<q.fin?q.fin:null;
- if(tope!=null){resto=200;desliza(tope);return para()}
- if(resto>0){resto-=Math.abs(d);return para()}
- if(de<q.ini-1||de>q.fin+1||(a<=q.ini&&de<=q.ini+1)||(a>=q.fin&&de>=q.fin-1))return true;
- desliza(a,.1);if(a>q.ini&&a<q.fin)iman=setTimeout(()=>{const p=(destino()-q.ini)/q.paso;if(p>0&&p<3)va(cae(p,d))},180);return para()}
-// si el movimiento termina entre dos láminas (barra de desplazamiento, teclado), se asienta en una
-function asienta(){sentido=scrollY>yAntes?1:scrollY<yAntes?-1:sentido;yAntes=scrollY;const q=carrete();if(!q||scrollY<q.ini||scrollY>q.fin)return;clearTimeout(reposo);reposo=setTimeout(()=>{const q=carrete();if(!q||lenis.isScrolling=='smooth')return;const p=(scrollY-q.ini)/q.paso;if(p>.004&&p<2.996&&Math.abs(p-Math.round(p))>.004)va(cae(p,sentido))},110)}
-addEventListener('keydown',e=>{if(TACTIL.matches||vista!='inicio'||e.altKey||e.ctrlKey||e.metaKey||$('dialog').open||$('.abierto',H)||H.classList.contains('con-panel'))return;const s=/^(ArrowDown|ArrowRight|PageDown)$/.test(e.key)||e.key==' '&&!e.shiftKey?1:/^(ArrowUp|ArrowLeft|PageUp)$/.test(e.key)||e.key==' '?-1:0;if(!s||e.key==' '&&e.target.closest('a,button'))return;
- const q=carrete(),p=(destino()-q.ini)/q.paso;if(p<-.01||p>3.01||(s>0?p>2.99:p<.01))return;e.preventDefault();va(s>0?Math.floor(p+.02)+1:Math.ceil(p-.02)-1)});
+// de lado (panel táctil, Mayús + rueda), cada gesto pasa una lámina: lo que queda de su inercia no cuenta, salvo que venga otro impulso
+const ladea=(()=>{let suma=0,vez=0,previo=0,paso=0;
+ return e=>{const d=e.deltaX||(e.shiftKey?e.deltaY:0),a=Math.abs(d),ah=e.timeStamp;if(e.ctrlKey||!d||e.deltaX&&a<=Math.abs(e.deltaY))return;e.preventDefault();
+ if(ah-vez>140||paso&&ah-paso>420&&a>previo*1.6&&a>16)suma=paso=0;vez=ah;previo=a;if(paso)return;suma+=d;if(Math.abs(suma)>40){paso=ah;pasa(Math.sign(suma))}}})();
+// Lenis solo atiende la rueda de arriba abajo
+const deLado=({deltaX,deltaY,event:e})=>e.type!='wheel'||Math.abs(deltaX)<=Math.abs(deltaY);
+addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s||!Q||vista!='inicio'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||$('dialog').open||$('.abierto',H)||H.classList.contains('con-panel')||e.target.closest('.mesa,input,textarea'))return;
+ const y=scrollY+innerHeight/2-Q.ini;if(y<0||y>Q.alto)return;e.preventDefault();pasa(s)});
 // Red neuronal detrás de «¿Qué hacemos?»: un perceptrón pequeño con pesos fijos, dibujado una sola vez.
 // Las luces que la recorren son elementos diminutos con una animación de transform y opacity: las mueve la tarjeta gráfica, sin volver a dibujar nada
 const RED=(()=>{let s=7;const az=()=>(s=(s*16807)%2147483647)/2147483647,capas=[6,5,5,6],X=[0,.35,.655,1],
@@ -358,19 +351,19 @@ function ir(h,atras){h=(h||'').replace(/^#/,'').replace(/^programacion$/,'cronog
  let dos;const vt=document.startViewTransition(async()=>{monta(h,a,b,v,atras);const im=$('#af');if(im){await Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,400))]);ajusta()}dos=uno&&afiche(id);if(dos){dos.closest('.rv')?.classList.add('ve','ya');dos.style.viewTransitionName='afiche'}});
  vt.finished.finally(()=>{if(dos)dos.style.viewTransitionName=''});vt.ready.catch(()=>{})}
 let clic=false;
-addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target.closest('[data-sem]'),f=e.target.closest('[data-af]'),z=e.target.closest('button.afiche'),lm=e.target.closest('[data-lam]'),dl=$('dialog');
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target.closest('[data-sem]'),f=e.target.closest('[data-af]'),z=e.target.closest('button.afiche'),lm=e.target.closest('[data-lam],[data-va]'),dl=$('dialog');
  if(a){e.preventDefault();const h=a.getAttribute('href');if(location.hash==h)ir(h);else{clic=!(a.matches('.volver')&&sitio.sesiones!=null);location.hash=h}}
  else if(q){sem=q.dataset.sem;document.querySelectorAll('[data-sem]').forEach(b=>b.setAttribute('aria-pressed',b==q));$('#sesiones-lista').innerHTML=P(rejilla());ajusta();revela();lenis&&lenis.resize()}
  else if(f){$('#af').src=I[f.dataset.af];document.querySelectorAll('[data-af]').forEach(b=>b.setAttribute('aria-pressed',b==f))}
  else if(e.target.closest('#ver-titulo')){solo=!solo;recuerda('atarraia-titulo',solo?'no':'si');aplicaPortada()}
  else if(e.target.closest('#que-es'))nota?cierraNota():abreNota(e.target.closest('#que-es'))
  else if(e.target.closest('#ver-grafo')){modo=(modo+1)%3;recuerda('atarraia-grafo',modo);aplicaPortada()}
- else if(lm)va(+lm.dataset.lam)
+ else if(lm)lm.dataset.va?pasa(+lm.dataset.va):va(+lm.dataset.lam)
  else if(e.target.closest('[data-juego]'))pon(e.target.closest('[data-juego]').dataset.juego)
  else if(z){dl.innerHTML=P(`<img src="${$('#af').src}" alt="Afiche ampliado">`);dl.showModal();lenis&&lenis.stop()}else if(e.target.closest('dialog'))dl.close()});$('dialog').addEventListener('close',()=>lenis&&lenis.start());
 history.scrollRestoration='manual';addEventListener('hashchange',()=>{const atras=!clic;clic=false;ir(location.hash,atras)});ir(location.hash);
 // el foco solo se señala (con color, sin recuadro) cuando se navega con la tecla Tab
 addEventListener('keydown',e=>{if(e.key=='Tab')document.documentElement.classList.add('tab')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('tab'));
 // seguro contra bloqueos: si se gira la rueda y la página no se mueve pudiendo hacerlo, se libera el scroll y se avanza
-let vigia=0;addEventListener('wheel',e=>{if(e.ctrlKey||vigia||!e.deltaY||$('dialog').open)return;const y=scrollY,s=Math.sign(e.deltaY),q=carrete();if(q&&y>q.ini-innerHeight&&y<q.fin+innerHeight)return;
+let vigia=0;addEventListener('wheel',e=>{if(e.ctrlKey||vigia||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||$('dialog').open)return;const y=scrollY,s=Math.sign(e.deltaY);
  vigia=setTimeout(()=>{vigia=0;if(e.defaultPrevented)return;const m=document.documentElement.scrollHeight-innerHeight;if(scrollY!=y||(s>0?m-y<2:y<2)||$('dialog').open)return;lenis.stop();lenis.start();lenis.resize();lenis.scrollTo(Math.max(0,Math.min(m,y+s*120)),{lerp:LERP,force:true,programmatic:false})},350)},{passive:true,capture:true});
