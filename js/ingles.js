@@ -33,6 +33,8 @@ window.EN={
  "El semillero es un punto de encuentro para las personas interesadas en las redes neuronales, el deep learning, y la inteligencia artificial. Es el esfuerzo de algunos estudiantes de los pregrados de Ciencias de la Computación, Matemáticas e Ingeniería de Sistemas para comprender la gran tecnología que hoy rige nuestro mundo: la inteligencia artificial.": "AtarraIA is a meeting point for people interested in neural networks, deep learning and artificial intelligence. It is the effort of a group of Computer Science, Mathematics and Systems Engineering undergraduates to understand the great technology that rules our world today: artificial intelligence.",
  "Conoce más en": "Find out more on",
  "nuestro Instagram": "our Instagram",
+ "Más detalles en": "More details in",
+ "la presentación del semillero": "the group's introductory slides",
  "¿Qué hacemos?": "What we do",
  "A través de sesiones teóricas semanales, proyectos estudiantiles, charlas, productos de divulgación, buscamos explorar a fondo la inteligencia artificial, tanto desde la técnica como desde lo social; explorando lo que significa vivir en un mundo donde las máquinas hablan.": "Through weekly theory sessions, student projects, talks and outreach, we set out to explore artificial intelligence in depth, from both its technical and its social side, and to ask what it means to live in a world where machines talk.",
  "De todos, para todos": "By all, for all",
