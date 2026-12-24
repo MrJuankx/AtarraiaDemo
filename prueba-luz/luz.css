@@ -1,0 +1,4 @@
+/* luz del flyer: un lienzo muy pequeño, ya difuminado, estirado detrás del bloque. No usa filtros ni máscaras al dibujar la página */
+.prox>.luz{position:absolute;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.8s cubic-bezier(.39,.575,.565,1)}
+.prox{position:relative}.prox>.luz.ve{opacity:1}
+.prox>img,.prox>a,.prox>.hueco{box-shadow:0 20px 80px #0009}

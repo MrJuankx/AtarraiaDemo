@@ -397,3 +397,5 @@ main{padding-top:92px!important}main:has(.ficha){padding-top:84px!important}.lam
 /* portada con el título oculto: el menú se atenúa para dejar ver el grafo y vuelve al acercar el mouse, con el teclado o al bajar */
 .barra>nav,.rayas{transition:opacity .5s ease}.barra.tenue:not(.con-hoja,.con-panel,:has(:focus-visible))>:is(nav,.rayas){opacity:.52}
 @media (hover:hover){.barra.tenue:not(.con-hoja,.con-panel):hover>:is(nav,.rayas){opacity:1}}
+/* «Próxima sesión»: el flyer conserva su tamaño aunque la descripción sea larga, y uno A4 sale completo */
+.prox>a,.prox>.hueco{align-self:start;width:100%}.prox>a:has(>img:not([style])){aspect-ratio:auto}.prox>a>img:not([style]){aspect-ratio:auto 4/5}
