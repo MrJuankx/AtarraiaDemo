@@ -64,8 +64,8 @@
   "titulo": {"es": "Geometría de la información", "en": "Information geometry"},
   "dibujo": {"es": "c:Geometría de la|g:Información", "en": "c:Information|g:Geometry"},
   "descripcion": {
-   "es": "La geometría de la información proporciona un marco matemático para estudiar cómo los modelos de aprendizaje automático codifican, organizan y representan la información presente en los datos. En este contexto, herramientas como la información de Fisher, la covarianza tipo sandwich y la métrica de Fisher-Rao permiten caracterizar la incertidumbre estadística, la sensibilidad de los modelos y la geometría del espacio de parámetros. Su aplicación permite identificar regiones de aprendizaje activo en los modelos discriminativos y estructuras relacionadas con las propiedades físicas del sistema en los generativos, particularmente en la vecindad de la temperatura crítica.",
-   "en": "Information geometry provides a mathematical framework for studying how machine learning models encode, organize and represent the information present in data. In this context, tools such as Fisher information, the sandwich covariance and the Fisher-Rao metric make it possible to characterize statistical uncertainty, model sensitivity and the geometry of parameter space. Applying them makes it possible to identify regions of active learning in discriminative models, and structures related to the physical properties of the system in generative ones, particularly near the critical temperature."
+   "es": "La geometría de la información proporciona un marco matemático para estudiar cómo los modelos de aprendizaje automático codifican, organizan y representan la información presente en los datos. En este contexto, herramientas como la información de Fisher, la covarianza tipo sandwich y la métrica de Fisher-Rao permiten caracterizar la incertidumbre estadística, la sensibilidad de los modelos y la geometría del espacio de parámetros. Su aplicación permite identificar regiones de aprendizaje activo en los modelos discriminativos y estructuras relacionadas con las propiedades físicas del sistema en los generativos, particularmente en la vecindad de la temperatura crítica. Este marco teórico pone de manifiesto el potencial de la geometría de la información para comprender los mecanismos mediante los cuales los modelos de aprendizaje automático aprenden y representan los datos.",
+   "en": "Information geometry provides a mathematical framework for studying how machine learning models encode, organize and represent the information present in data. In this context, tools such as Fisher information, the sandwich covariance and the Fisher-Rao metric make it possible to characterize statistical uncertainty, model sensitivity and the geometry of parameter space. Applying them makes it possible to identify regions of active learning in discriminative models, and structures related to the physical properties of the system in generative ones, particularly near the critical temperature. This theoretical framework reveals the potential of information geometry for understanding the mechanisms by which machine learning models learn and represent data."
   },
   "expone": ["Juan José Pérez Avendaño"],
   "flyer": ["ea1840"]
@@ -311,6 +311,22 @@
   },
   "expone": ["Jorge William Montoya Santamaría"],
   "flyer": ["singularidad"]
+ },
+ {
+  "id": "resnet-y-u-net",
+  "fecha": "2026-06-01",
+  "tipo": "Teórica",
+  "tema": "Redes convolucionales",
+  "titulo": {"es": "ResNet y U-Net", "en": "ResNet and U-Net"},
+  "dibujo": {"es": "c:ResNet y|g:U-Net", "en": "c:ResNet and|g:U-Net"},
+  "tarjeta": {"es": "g:ResNet|c:y U-Net", "en": "g:ResNet|c:and U-Net"},
+  "descripcion": {
+   "es": "¿Es aprender mejores redes tan fácil como añadir más capas? El problema de degradación y las redes neuronales profundas residuales (ResNet), los problemas del método de ventana deslizante, y la arquitectura U-Net y su entrenamiento.",
+   "en": "Is learning better networks as easy as adding more layers? The degradation problem and deep residual neural networks (ResNet), the problems of the sliding-window method, and the U-Net architecture and how it is trained."
+  },
+  "expone": ["Dylan Ramírez Blanquicet"],
+  "diapositivas": "diapositivas/resnet-y-u-net.pdf",
+  "vista": "resnet-y-u-net"
  },
  {
   "id": "transferencia-de-estilo",

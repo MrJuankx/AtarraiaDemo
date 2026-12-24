@@ -260,7 +260,7 @@ def revisa_sesiones(lista, temas, playgrounds, medios, T):
             'id': i, 'fecha': dia.isoformat(), 'hora': o.get('hora', ''),
             'lugar': bilingue(o, 'lugar', donde, T) if 'lugar' in o else '',
             'titulo': bilingue(o, 'titulo', donde, T), 'tipo': o.get('tipo', ''), 'seccion': o.get('tema', ''),
-            'expo': ', '.join(expone), 'desc': parrafo(o, 'descripcion', donde, T, 700) if 'descripcion' in o else '',
+            'expo': ', '.join(expone), 'desc': parrafo(o, 'descripcion', donde, T, 900) if 'descripcion' in o else '',
             'canvas': flyer, 'youtube': video_de(o.get('video'), donde),
             'html': presentacion_de(o.get('diapositivas'), donde), 'prev': vista,
             'juegos': juegos, 'enlace': enlace_de(o.get('enlace'), donde, 'enlace'),

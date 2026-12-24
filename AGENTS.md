@@ -197,7 +197,7 @@ Tokenización (una sola palabra)    "g:Tokenización"
 - La herramienta lo garantiza: al armar la página quita emojis, `*negrillas*`, `_cursivas_`, `~tachados~`, letras especiales (𝗮𝘀í), etiquetas y saltos de línea, y cambia las comillas `"` por « ». Cuando limpia algo, lo muestra en un renglón que empieza por `LIMPIO`: léelo y confirma que se entienda.
 - A mano quita lo que ya sale en otra parte o deja de servir cuando la sesión pasa: fecha, hora, lugar, nombres, enlaces, inscripción y despedidas («¡Te esperamos!»). Cambia «la próxima sesión» por «esta sesión» y «este lunes veremos» por «veremos».
 - Corrige solo errores de escritura. Si la publicidad trae una lista, pásala a una frase con comas.
-- Hasta 700 letras. Termina en punto (o en `?` o `!`).
+- Hasta 900 letras. Termina en punto (o en `?` o `!`).
 - Los nombres técnicos (embeddings, transformers, playground) se dejan en inglés.
 - La traducción al inglés dice lo mismo, también en texto corriente.
 - Si no hubo publicidad, resume en una o dos frases el flyer o las diapositivas; no agregues temas que no estén ahí.
