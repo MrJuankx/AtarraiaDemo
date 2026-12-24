@@ -8,11 +8,15 @@ Es una página estática, sin instalación: abre `index.html` en el navegador.
 
 **Sigue [AGENTS.md](AGENTS.md)**: es la guía paso a paso, para personas y para agentes. En resumen:
 
-1. El contenido se escribe en `contenido/` (sesiones, cronograma, playgrounds).
+1. El contenido se escribe en `contenido/` (sesiones, cronograma, playgrounds y textos).
 2. `python3 herramientas/actualizar.py` lo revisa y lo pone en la página.
 3. Se sube a `main`.
 
 La próxima sesión pasa sola a «Sesiones anteriores» cuando termina.
+
+## Cambiar los textos de la página
+
+Están en [`contenido/textos.txt`](contenido/textos.txt). Se puede editar directamente en GitHub: la página muestra el cambio en uno o dos minutos.
 
 ## Qué hay en cada carpeta
 

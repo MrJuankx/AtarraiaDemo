@@ -355,7 +355,80 @@ def revisa_cronograma(o, sesiones, temas, T):
             'guia': [bilingue(o['guia'], 'texto', donde, T), enlace_de(o['guia']['url'], donde, 'guia')] if o.get('guia') else None,
             'dia': bilingue(h, 'dia', donde, T), 'hora': h.get('hora', ''), 'lugar': bilingue(h, 'lugar', donde, T),
             'inicio': bilingue(h, 'inicio', donde, T) if h.get('inicio') else '',
-            'hoja': enlace_de(o.get('hoja'), donde, 'hoja'), 'filas': filas}
+            'hoja': enlace_de(o.get('hoja'), donde, 'hoja'), 'temas': list(temas['temas']), 'filas': filas}
+
+
+# textos que la página necesita, con su nombre en contenido/textos.txt
+TEXTOS = set('''enlace.youtube enlace.instagram enlace.whatsapp contacto.titulo contacto.correos hogar.lema hogar.quienes
+    hogar.quienes.mas hogar.hacemos hogar.hacemos.mas hogar.todos.titulo hogar.todos hogar.minimos.titulo hogar.minimos
+    hogar.recomendados.titulo hogar.recomendados hogar.equipo.titulo hogar.explora hogar.playgrounds.titulo hogar.pregunta
+    hogar.pregunta.grande hogar.respuesta hogar.boton.youtube hogar.boton.instagram hogar.boton.whatsapp hogar.grafo
+    sesiones.intro sesiones.proxima sesiones.anteriores cronograma.horario cronograma.nota playgrounds.intro participar.intro
+    participar.lugar participar.whatsapp proyecto.rag proyecto.electroencefalografo proyecto.divulgacion proyecto.senas'''.split())
+# otros nombres que se pueden agregar: semestres pasados, y equipo y videos de cualquier proyecto
+TEXTOS_LIBRES = re.compile(r'cronograma\.\d{4}-[12]|proyecto\.(rag|electroencefalografo|divulgacion|senas)\.(equipo|videos)')
+SIN_IDIOMA = re.compile(r'enlace\..*|contacto\.correos|.*\.(equipo|videos)')
+
+
+def lee_textos():
+    """{nombre: [español, inglés]}; los párrafos quedan separados por un renglón en blanco. Igual que en js/pagina.js."""
+    r, q, i = {}, None, 0
+    for l in (RAIZ / 'contenido/textos.txt').read_text(encoding='utf-8-sig').splitlines():
+        if m := re.fullmatch(r'\[([a-z0-9.-]+)\]\s*', l):
+            if m[1] in r:
+                errores.append(f'textos.txt: el texto [{m[1]}] está dos veces.')
+            q, i = r.setdefault(m[1], [[], []]), 0
+            continue
+        if q is None or l.startswith('#'):
+            continue
+        k = re.match(r'(es|en):(.*)', l)
+        if k:
+            i = int(k[1] == 'en')
+        q[i].append((k[2] if k else l).strip())
+
+    def une(v):
+        if any(x.startswith('- ') for x in v):
+            return '\n'.join(filter(None, v))
+        return '\n\n'.join(p.replace('\n', ' ') for p in re.split(r'\n{2,}', '\n'.join(v).strip()))
+    return {k: [une(x) for x in v] for k, v in r.items()}
+
+
+def revisa_textos(sesiones, medios, T):
+    r, textos = {}, lee_textos()
+    for k in sorted(TEXTOS - set(textos)):
+        errores.append(f'textos.txt: falta el texto [{k}].')
+    for k, (es, en) in textos.items():
+        donde = f'textos.txt, [{k}]'
+        if k not in TEXTOS and not TEXTOS_LIBRES.fullmatch(k):
+            avisos.append(f'{donde}: la página no usa ese nombre. ¿Está mal escrito?')
+            continue
+        if not es or not en and not SIN_IDIOMA.fullmatch(k):
+            errores.append(f'{donde}: está vacío o le falta un idioma. Va un renglón que empieza por «es:» y otro por «en:».')
+            continue
+        for x in (es, en):
+            if '](' in re.sub(r'\[[^\]]+\]\((https?:[^\s)]+|#[\w-]*|hoja)\)', '', x):
+                errores.append(f'{donde}: hay un enlace mal escrito. Se escriben así: [texto](https://direccion)')
+        if k.startswith('enlace.'):
+            enlace_de(es, donde, k)
+        if m := re.fullmatch(r'cronograma\.(\d{4})-([12])', k):
+            if not any(s['fecha'][:4] == m[1] and (s['fecha'][5:7] < '08') == (m[2] == '1') for s in sesiones):
+                avisos.append(f'{donde}: no hay sesiones de ese semestre, así que no sale en la página.')
+        filas = [[y.strip() for y in x[2:].split('|')] for x in es.split('\n') if x.startswith('- ')]
+        if k.endswith('.equipo'):
+            for f in filas:
+                if len(f) > 3 and f[3] not in medios['miembro']:
+                    errores.append(f'{donde}: no está la foto img/miembro-{f[3]}.webp de {f[0]}.')
+        if k.endswith('.videos'):
+            for f in filas:
+                if len(f) != 4 or not all(f):
+                    errores.append(f'{donde}: cada video lleva cuatro partes: - código | AAAA-MM-DD | título | título en inglés')
+                    continue
+                video_de(f[0], donde)
+                fecha_de({'fecha': f[1]}, donde)
+        if en and en != es:
+            T.suma(es, en, donde)
+        r[k] = es
+    return r
 
 
 # ---------- escritura ----------
@@ -370,7 +443,8 @@ def arma():
     """Revisa todo el contenido y devuelve (archivos por escribir, sesiones, cronograma)."""
     temas = lee('temas.json')
     medios = {'afiche': archivos('img', 'afiche-', ('webp',)), 'mini': archivos('img', 'mini-', ('webp',)),
-              'vista': archivos('img', 'vista-', ('jpg',)), 'playground': archivos('img', 'playground-', ('jpg',))}
+              'vista': archivos('img', 'vista-', ('jpg',)), 'playground': archivos('img', 'playground-', ('jpg',)),
+              'miembro': archivos('img', 'miembro-', ('webp',))}
     ingles = RAIZ / 'js/ingles.js'
     fijo = texto_de(ingles).split(MARCA)[0]
     fijas = json.loads(re.search(r'window\.EN=(\{.*?\n\});', fijo, re.S)[1])
@@ -383,13 +457,14 @@ def arma():
     sesiones = revisa_sesiones(lee('sesiones.json'), temas, [j[0] for j in juegos], medios, T)
     receso = revisa_receso(lee('receso.json'), medios, T)
     cronograma = revisa_cronograma(lee('cronograma.json'), sesiones, temas, T)
+    textos = revisa_textos(sesiones, medios, T)
 
     # imágenes y videos: clave → archivo
     imagenes = {p.stem: f'img/{p.name}' for p in sorted((RAIZ / 'img').glob('losa*.webp'))}
     imagenes |= medios['afiche']
     altos = {k: a for k, v in medios['mini'].items() if (a := alto(v)) > 685}
     imagenes |= {f'p-{k}': v for k, v in medios['vista'].items()}
-    imagenes |= {f'm-{k}': v for k, v in archivos('img', 'miembro-', ('webp',)).items()}
+    imagenes |= {f'm-{k}': v for k, v in medios['miembro'].items()}
     imagenes |= {f'j-{k}': v for k, v in medios['playground'].items()}
     videos = {}
     for p in sorted((RAIZ / 'video').glob('*.mp4')):
@@ -406,8 +481,11 @@ window.TITULOS_SESION={js({s['id']: s['dibujo'] for s in sesiones}, True)};
 window.RECESO={js(receso)};
 // Playgrounds: clave (imagen y video), nombre, descripción y enlace; los propios, además, si van en Hogar y su versión
 window.JUEGOS={js(juegos, True)};
-// Cronograma. Filas: número, tema, fecha, tipo, expositor y sesión que enlaza
+// Cronograma. «temas» es el orden de las tablas de semestres pasados. Filas: número, tema, fecha, tipo, expositor y sesión que enlaza
 window.CALENDARIO={js(cronograma)};
+// Textos fijos, de contenido/textos.txt. La página vuelve a leer ese archivo al abrirse, por si cambió después
+window.TEXTOS={js(textos, True)};
+window.RUTA_TEXTOS="contenido/textos.txt?v={huella(RAIZ / 'contenido/textos.txt')}";
 window.VIDEOS={js(videos, True)};
 window.IMGS={js(imagenes, True)};
 window.MINIS={js(medios['mini'])};

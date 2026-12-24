@@ -22,6 +22,9 @@ Lo que la página hace por su cuenta:
 - **La luz de color detrás de «Próxima sesión» sale sola de los colores del flyer** que esté puesto (o del fondo de la tarjeta, si no hay flyer). No hay que escoger ni escribir ningún color.
 - **El cronograma se lee en vivo de la [hoja de cálculo](https://docs.google.com/spreadsheets/d/1eosmXTDAsBMHL3bpT-_GoqDiT-bLCEr47ngbs_K0CyA/edit#gid=333864661)** cada vez que alguien abre la página: lo que se cambia en la hoja se ve sin tocar este repositorio. Las `filas` de `contenido/cronograma.json` son la copia que se muestra si Google no responde.
 - La fila del cronograma se enlaza sola con la sesión de su misma fecha.
+- **Los textos fijos se leen en vivo de [`contenido/textos.txt`](contenido/textos.txt)**: si alguien lo edita y lo guarda directamente en GitHub, la página muestra el cambio en uno o dos minutos, sin correr nada ([más abajo](#cambiar-los-textos-de-la-página)).
+- En «Sesiones anteriores», el filtro (Grabación, Diapositivas, Playground) y los símbolos de cada tarjeta salen solos de `video`, `diapositivas` y `playgrounds`.
+- La tabla de un semestre pasado, en Cronograma, sale sola de sus sesiones, agrupadas por `tema`.
 
 ## Qué hay que tener a mano
 
@@ -153,6 +156,25 @@ Y nómbralo en la sesión: `"playgrounds": ["memoria"]`. Así sale en la pestañ
 
 Tres playgrounds viven en este mismo repositorio, cada uno en su carpeta: `playgrounds/texto/`, `playgrounds/caras/` y `playgrounds/numero/`. Cada carpeta funciona sola (`index.html` es su página y `juego.js` el programa, con sus textos en español e inglés). Por dentro conservan a propósito el aspecto de las diapositivas de donde salieron (fondo negro, sus letras y colores), no el de la página. En Hogar, el de texto va simplificado: sin título, notas, referencias ni «3 vocabularios»; su página conserva todo. En `contenido/playgrounds.json` su `url` es `"playgrounds/<clave>/"`, y los que llevan `"hogar": true` también se pueden usar dentro de Hogar, en «Algunas cositas que hemos hecho», en el orden de la lista. Ese espacio está pensado para tres.
 
+## Cambiar los textos de la página
+
+Los textos de Hogar, Sesiones, Cronograma, Playgrounds, ¿Cómo participar? y Proyectos, los enlaces de las redes y los correos de contacto están en **`contenido/textos.txt`**, en español e inglés. El mismo archivo explica al comienzo cómo se escribe. Hay dos formas de cambiarlos:
+
+- **En GitHub**, sin instalar nada: abre el archivo, oprime el lápiz, cambia el texto y guarda («Commit changes»). La página lo lee cada vez que se abre.
+- **Con el repositorio**: edítalo, corre `python3 herramientas/actualizar.py`, que revisa que no falte nada, y sube. Si alguien lo cambió en GitHub, hazlo también en la siguiente actualización: así el texto queda guardado en la página y se ve desde el primer instante.
+
+Cambia siempre los dos idiomas. Si a un texto le falta algo, la página sigue mostrando el anterior.
+
+**Video nuevo de noticias en Divulgación**: agrega un renglón al principio de la lista `[proyecto.divulgacion.videos]`:
+
+```
+- dQw4w9WgXcQ | 2027-02-19 | Título del video | Title in English
+```
+
+Cualquier proyecto puede tener su lista de videos (`[proyecto.rag.videos]`) o de miembros (`[proyecto.senas.equipo]`). La foto de un miembro es `img/miembro-<clave>.webp`, cuadrada, de 520×520. Mientras un proyecto no tenga ninguna de las dos, sale el botón «¿Cómo participar?».
+
+El menú, los nombres de los proyectos, los botones y los títulos dibujados a mano (SESIONES, CRONOGRAMA, ¿Quiénes somos?…) son parte del diseño y no están en este archivo.
+
 ## Los campos de una sesión
 
 Los textos van siempre en los dos idiomas: `{"es": "…", "en": "…"}`. Lo que no exista se omite; no se deja vacío.
@@ -264,6 +286,7 @@ La página tarda uno o dos minutos en cambiar. Ábrela, confirma que la sesión 
 ## Cuando cambia el semestre
 
 - **Termina**: en `contenido/receso.json`, cambia el bloque `semestre` (texto, días, hora e imagen), que se ve desde que pasa la última fila del cronograma. Para una imagen nueva: `python3 herramientas/actualizar.py flyer receso-2027-2 <imagen>` y `"flyer": "receso-2027-2"`. El bloque `semana` no cambia.
+- **El que terminó queda en Cronograma**: agrega en `contenido/textos.txt`, antes de `[cronograma.2026-1]`, un texto con el nombre del semestre, por ejemplo `[cronograma.2026-2]`, que cuente en un párrafo de qué trató y cuál fue el texto guía. Con eso sale su botón, y la tabla se arma sola con sus sesiones. Hazlo al cambiar `semestre` en `cronograma.json`; mientras sea el semestre en curso, no sale dos veces.
 - **Empieza**: en `contenido/cronograma.json` cambia `semestre`, `intro`, `guia`, `horario`, `hoja` y todas las `filas`. `hoja` es la dirección de la pestaña del semestre nuevo, copiada con ella abierta: tiene que terminar en `#gid=` y un número, porque así sabe la página qué pestaña leer. Sin ese número se ven solo las `filas` guardadas. Los festivos van así: `{"n": 6, "fecha": "2027-03-22", "festivo": true}`. En `horario`, la barra `|` marca el cambio de renglón, e `inicio` es la nota que sale en «¿Cómo participar?» («A partir del próximo semestre»); bórrala cuando ya no aplique.
 - Las sesiones viejas nunca se borran: quedan en el botón de su semestre.
 
@@ -283,4 +306,5 @@ La página tarda uno o dos minutos en cambiar. Ábrela, confirma que la sesión 
 | La sesión nueva no sale en «Próxima sesión» | Hay otra más cercana, o la fecha ya pasó. Mira el resumen de la herramienta |
 | El video de YouTube no se ve | Tiene que ser público o no listado y permitir la inserción |
 | La página publicada no cambia | Espera dos minutos y recarga. Si sigue igual, revisa que `git push` haya llegado a `main` |
+| Un texto cambiado en GitHub no se ve | Espera dos minutos y recarga. Revisa que el renglón empiece por `es:` o `en:` y que el nombre entre corchetes esté igual |
 | Quieres deshacer todo | `git checkout .` antes de subir, o `git revert <commit>` después |

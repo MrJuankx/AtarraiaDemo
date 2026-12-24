@@ -1,0 +1,251 @@
+# ══════════════════════════════════════════════════════════════════════
+#  TEXTOS DE LA PÁGINA
+#
+#  Aquí están los textos de Hogar, Sesiones, Cronograma, Playgrounds,
+#  ¿Cómo participar? y Proyectos. Cambia lo que quieras y guarda el
+#  archivo en GitHub: la página muestra el cambio en uno o dos minutos.
+#  No hay que tocar código.
+#
+#  Cada texto tiene su nombre entre corchetes y sus dos idiomas:
+#
+#    [nombre.del.texto]
+#    es: El texto en español.
+#    en: The text in English.
+#
+#  Cómo se escribe:
+#    - El nombre entre corchetes no se cambia.
+#    - Un renglón en blanco separa dos párrafos.
+#    - [texto](https://direccion) hace un enlace.
+#      [texto](#sesiones) lleva a otra parte de esta página.
+#    - En los títulos, la barra | marca el cambio de renglón.
+#    - En las listas, cada renglón comienza con un guion.
+#    - Los renglones que comienzan con # son notas: no salen en la página.
+#
+#  Las sesiones, el cronograma del semestre y los playgrounds están en los
+#  otros archivos de esta carpeta. El menú y los títulos grandes dibujados
+#  a mano son parte del diseño.
+# ══════════════════════════════════════════════════════════════════════
+
+
+# ── Enlaces y contacto ────────────────────────────────────────────────
+#    Salen en Hogar, en ¿Cómo participar? y en el pie de todas las páginas.
+
+[enlace.youtube]
+https://www.youtube.com/@AtarraIAredesneuronales
+
+[enlace.instagram]
+https://www.instagram.com/atarraia_unmed/
+
+[enlace.whatsapp]
+https://chat.whatsapp.com/Dd8RnPsMGdg22x3H3s6vIa
+
+[contacto.titulo]
+es: Información de contacto:
+en: Contact information:
+
+[contacto.correos]
+- atarraiaredesneuronales@gmail.com
+- jccastano07@gmail.com
+
+
+# ── Hogar ─────────────────────────────────────────────────────────────
+
+# Debajo de ATARRAIA, en la portada
+[hogar.lema]
+es: Semillero de redes neuronales
+en: Neural networks research group
+
+# ¿Quiénes somos?
+[hogar.quienes]
+es: El semillero es un punto de encuentro para las personas interesadas en las redes neuronales, el deep learning, y la inteligencia artificial. Es el esfuerzo de algunos estudiantes de los pregrados de Ciencias de la Computación, Matemáticas e Ingeniería de Sistemas de la Universidad Nacional de Colombia, Sede Medellín, para comprender la gran tecnología que hoy rige nuestro mundo: la inteligencia artificial.
+en: AtarraIA is a meeting point for people interested in neural networks, deep learning and artificial intelligence. It is the effort of a group of Computer Science, Mathematics and Systems Engineering undergraduates at Universidad Nacional de Colombia, Medellín campus, to understand the great technology that rules our world today: artificial intelligence.
+
+[hogar.quienes.mas]
+es: Conoce más en [nuestro Instagram](https://www.instagram.com/reel/DYV-DPmsRu2/)
+en: Find out more on [our Instagram](https://www.instagram.com/reel/DYV-DPmsRu2/)
+
+# ¿Qué hacemos?
+[hogar.hacemos]
+es: A través de sesiones teóricas semanales, proyectos estudiantiles, charlas, productos de divulgación y otras actividades, buscamos explorar a fondo la inteligencia artificial, tanto desde la técnica como desde lo social; explorando lo que significa vivir en un mundo donde las máquinas hablan.
+en: Through weekly theory sessions, student projects, talks, outreach and other activities, we set out to explore artificial intelligence in depth, from both its technical and its social side, and to ask what it means to live in a world where machines talk.
+
+[hogar.hacemos.mas]
+es: Más detalles en [la presentación del semillero](https://atarraia.github.io/intro-semillero/index.html)
+en: More details in [the group's introductory slides](https://atarraia.github.io/intro-semillero/index.html)
+
+[hogar.todos.titulo]
+es: De todos, para todos
+en: By all, for all
+
+[hogar.todos]
+es: Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.
+
+Si aún no conoces de redes neuronales, este es el lugar para aprender.
+
+Si ya sabes al respecto, aquí puedes poner tus conocimientos a correr.
+en: This space is open to everyone, and everyone can make it richer.
+
+If you don't know about neural networks yet, this is the place to learn.
+
+If you already do, here you can put what you know to work.
+
+[hogar.minimos.titulo]
+es: Requisitos mínimos:
+en: Minimum requirements:
+
+[hogar.minimos]
+es: Ganas de aprender.
+en: Eagerness to learn.
+
+[hogar.recomendados.titulo]
+es: Requisitos recomendados:
+en: Recommended background:
+
+[hogar.recomendados]
+es: Álgebra lineal y cálculo diferencial.
+en: Linear algebra and differential calculus.
+
+[hogar.equipo.titulo]
+es: Quienes lo hacen posible
+en: The people behind it
+
+# Debajo de «Próxima sesión»
+[hogar.explora]
+es: Explora diapositivas, grabaciones, playgrounds y más, de nuestras sesiones anteriores [aquí](#sesiones)
+en: Explore slides, recordings, playgrounds and more from our past sessions [here](#sesiones)
+
+[hogar.playgrounds.titulo]
+es: Algunas cositas que|hemos hecho
+en: Some little things|we have made
+
+# La parte amarilla. «hogar.pregunta.grande» es lo que va en letra gigante:
+# en celular se parte en la barra | y en computador va en un solo renglón.
+[hogar.pregunta]
+es: Y tú...|¿qué harás en la era de las
+en: And you...|what will you do in the age of
+
+[hogar.pregunta.grande]
+es: Máquinas|que hablan?
+en: Machines|that talk?
+
+# Donde dice ATARRAIA sale el logo
+[hogar.respuesta]
+es: Yo haré lo posible por entenderlas. Por eso me uno a ATARRAIA
+en: I will do my best to understand them. That's why I'm joining ATARRAIA
+
+[hogar.boton.youtube]
+es: Canal de YouTube
+en: YouTube channel
+
+[hogar.boton.instagram]
+es: Instagram
+en: Instagram
+
+[hogar.boton.whatsapp]
+es: Grupo de WhatsApp
+en: WhatsApp group
+
+# Lo que cuenta el botón «i» de la portada sobre el grafo de números
+[hogar.grafo]
+es: Cada punto es un número escrito a mano, de 8000 que tomamos de MNIST. Las líneas lo unen con los tres que más se le parecen, y por eso los iguales casi siempre quedan juntos.
+en: Each point is a handwritten digit, one of 8000 taken from MNIST. Lines link it to the three that look most like it, so equal digits almost always end up together.
+
+
+# ── Sesiones ──────────────────────────────────────────────────────────
+
+[sesiones.intro]
+es: Semanalmente nos reunimos para aprender sobre deep learning y redes neuronales, en sesiones lideradas por estudiantes que nos cuentan lo que ellos mismos han aprendido en este proceso. Se preparan diapositivas interactivas, demostraciones de código y visualizaciones que son mostradas en las sesiones. Luego estas sesiones son grabadas y publicadas en nuestro [canal de YouTube](https://www.youtube.com/@AtarraIAredesneuronales). Para cada sesión, un flyer único es preparado. Algunas sesiones también tienen su propio [playground](#playgrounds), una página interactiva para experimentar con lo visto. Aquí puedes encontrar los flyers, diapositivas, grabaciones y playgrounds de todas nuestras sesiones.
+
+También encontrarás registros de charlas, eventos y experiencias especiales organizadas por el semillero.
+en: Every week we meet to learn about deep learning and neural networks, in sessions led by students who share what they have learned along the way. They prepare interactive slides, code demonstrations and visualizations to show in each session. The sessions are then recorded and published on our [YouTube channel](https://www.youtube.com/@AtarraIAredesneuronales). A unique flyer is made for each session. Some sessions also have their own [playground](#playgrounds), an interactive page to experiment with what was covered. Here you can find the flyers, slides, recordings and playgrounds from all our sessions.
+
+You will also find records of talks, events and special experiences organized by the group.
+
+[sesiones.proxima]
+es: Próxima sesión
+en: Next session
+
+[sesiones.anteriores]
+es: Sesiones anteriores
+en: Past sessions
+
+
+# ── Cronograma ────────────────────────────────────────────────────────
+#    El texto del semestre en curso, su horario y sus filas están en
+#    contenido/cronograma.json.
+
+[cronograma.horario]
+es: Las sesiones serán
+en: Sessions will be
+
+# (hoja) es la dirección de la hoja de cálculo que está en cronograma.json
+[cronograma.nota]
+es: El cronograma es tentativo y podrá estar sujeto a cambios según lo consideremos necesario. También puedes consultarlo en la [hoja de cálculo del cronograma](hoja).
+en: The schedule is tentative and may change as we see fit. You can also see it in the [schedule spreadsheet](hoja).
+
+# Semestres pasados: cada texto «cronograma.AÑO-SEMESTRE» agrega ese
+# semestre a la página. Su tabla sale sola de las sesiones que se dieron.
+[cronograma.2026-1]
+es: Desde lo teórico, el objetivo principal de este semestre fue entender a profundidad tres arquitecturas para redes neuronales: feedforward, convolucionales y transformers. El objetivo en lo práctico fue presentar implementaciones, modelos pre-entrenados, casos de uso, proyectos, agentes y sistemas multiagénticos. El cronograma estuvo basado en las secciones del libro [Deep Learning: Foundations and Concepts](https://www.bishopbook.com/).
+en: On the theory side, the main goal of this semester was to understand three neural network architectures in depth: feedforward, convolutional and transformers. On the practical side, the goal was to present implementations, pretrained models, use cases, projects, agents and multi-agent systems. The schedule followed the sections of the book [Deep Learning: Foundations and Concepts](https://www.bishopbook.com/).
+
+
+# ── Playgrounds ───────────────────────────────────────────────────────
+
+[playgrounds.intro]
+es: A lo largo de la creación de las sesiones también son desarrolladas experiencias que ayudan a entender de manera didáctica los conceptos vistos, o se crean maneras de interactuar con los resultados de los productos creados. Aquí podrás encontrar distintos patios de juego que han resultado de estos esfuerzos.
+en: While creating the sessions, we also develop experiences that help you understand their concepts in a hands-on way, or that let you interact with the results of what we build. Here you can find the different playgrounds that have come out of these efforts.
+
+
+# ── ¿Cómo participar? ─────────────────────────────────────────────────
+
+[participar.intro]
+es: No se necesita ningún prerrequisito para asistir, solo ganas de aprender.
+en: There are no prerequisites to attend, only eagerness to learn.
+
+[participar.lugar]
+es: Universidad Nacional de Colombia|Sede Medellín
+en: Universidad Nacional de Colombia|Medellín campus
+
+[participar.whatsapp]
+es: Grupo del semillero|Entrar
+en: The group's chat|Join
+
+
+# ── Proyectos ─────────────────────────────────────────────────────────
+
+[proyecto.rag]
+es: ¿Alguna vez has tenido una duda administrativa en la U y no has sabido cómo resolverla? ¿Preguntas por los grupos de WhatsApp y nadie te responde? ¿Buscas la información en las páginas de la U y no la encuentras?
+
+En el semillero estamos diseñando una solución a estos problemas: un RAG, un sistema que tiene el contexto de todas las cosas de la universidad que son de interés para la comunidad, y al cual le puedes hacer preguntas, como a un chatbot. A continuación encuentras a los miembros del semillero que están trabajando en este proyecto:
+en: Have you ever had an administrative question at the university and not known how to solve it? Do you ask in the WhatsApp groups and nobody answers? Do you look for the information on the university's websites and can't find it?
+
+In the group we are designing a solution to these problems: a RAG, a system that has the context of everything at the university that matters to the community, and that you can ask questions, like a chatbot. These are the members of the group working on this project:
+
+# Nombre | carrera | carrera en inglés | foto (si hay: img/miembro-FOTO.webp)
+[proyecto.rag.equipo]
+- Ramon Colmenares | Ciencias de la Computación | Computer Science
+- Gustavo Andrés Bermeo Murcia | Ingeniería de Control | Control Engineering | gustavo
+- Nicolas Meza Ortega | Ingeniería de Sistemas | Systems Engineering
+- Thomas Martinez Velasquez | Ciencias de la Computación | Computer Science | thomas
+- David Duque Díaz | Ingeniería de Sistemas | Systems Engineering | david
+- Kelineth Fuentes Agualimpia | Ciencias de la Computación | Computer Science | kelineth
+
+[proyecto.electroencefalografo]
+es: Muy pronto contaremos aquí de qué trata este proyecto.
+en: Very soon we will tell you here what this project is about.
+
+[proyecto.divulgacion]
+es: En estos videos contamos noticias recientes de la inteligencia artificial. También los encuentras en nuestro [canal de YouTube](https://www.youtube.com/@AtarraIAredesneuronales).
+en: In these videos we talk about recent news in artificial intelligence. You can also find them on our [YouTube channel](https://www.youtube.com/@AtarraIAredesneuronales).
+
+# Código o dirección del video en YouTube | fecha | título | título en inglés
+# El más reciente va primero.
+[proyecto.divulgacion.videos]
+- 43Ut-obBsjE | 2026-12-11 | Australia en alerta, Neuralese de Microsoft, IA vs. tostadora | Australia on alert, Microsoft's Neuralese, AI vs. toaster
+- ptmFMc79AuE | 2026-12-04 | Google decide por ti, Huang ante el senado, Claude ¿saboteador? | Google decides for you, Huang before the senate, Claude a saboteur?
+- rk9vGttNn1k | 2026-11-27 | Huang se va (y vuelve), hipótesis de Riemann demostrada, GTA VI | Huang leaves (and comes back), Riemann hypothesis proven, GTA VI
+
+[proyecto.senas]
+es: Muy pronto contaremos aquí de qué trata este proyecto.
+en: Very soon we will tell you here what this project is about.
