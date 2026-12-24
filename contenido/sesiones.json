@@ -260,7 +260,7 @@
   "tema": "Transformers",
   "titulo": {"es": "Backpropagation a través del tiempo I", "en": "Backpropagation through time I"},
   "dibujo": {"es": "c:Backpropagation|g:a través|g:del tiempo I", "en": "c:Backpropagation|g:through|g:time I"},
-  "tarjeta": {"es": "g:Backpropagation|c:a través del tiempo~i.", "en": "g:Backpropagation|c:through time~i."},
+  "flyer": ["bptt-1"],
   "descripcion": {
    "es": "Aprendizaje en el tiempo. Exploremos en esta reunión cómo llevar a cabo el algoritmo de backpropagation en redes neuronales recurrentes. Veamos qué problemas tiene y cómo resolverlos.",
    "en": "Learning through time. Let's explore in this meeting how to carry out the backpropagation algorithm in recurrent neural networks. Let's see what problems it has and how to solve them."
@@ -344,7 +344,7 @@
    "es": "Van Gogh, espacios de Hilbert y redes convolucionales. ¿Cómo hacer que una foto cualquiera luzca como una pintura? Exploraremos uno de los primeros algoritmos de transferencia de estilo basados en redes neuronales, entenderemos sus conceptos, exploraremos la matemática que lo fundamenta y veremos su implementación.",
    "en": "Van Gogh, Hilbert spaces and convolutional networks. How do you make any photo look like a painting? We will explore one of the first style transfer algorithms based on neural networks, understand its concepts, explore the mathematics behind it and see its implementation."
   },
-  "expone": ["Juan Camilo Chavarriaga"],
+  "expone": ["Juan Camilo Castaño"],
   "flyer": ["alxv7q"]
  },
  {
@@ -466,7 +466,7 @@
    "es": "Explora la definición y utilidad de las convoluciones, qué es la transformada de Fourier y cómo esto se conecta para entender mejor las redes neuronales convolucionales.",
    "en": "Explore the definition and usefulness of convolutions, what the Fourier transform is, and how this connects to better understand convolutional neural networks."
   },
-  "expone": ["Juan Camilo Chavarriaga"],
+  "expone": ["Juan Camilo Castaño"],
   "enlace": "https://meet.google.com/vsb-scvh-the",
   "flyer": ["fundamentos-convoluciones"],
   "video": "kX3QDwvJYaM"
@@ -562,7 +562,7 @@
   "titulo": {"es": "Entropía cruzada", "en": "Cross-entropy"},
   "dibujo": {"es": "c:Entropía|g:Cruzada", "en": "c:Cross|g:Entropy"},
   "tarjeta": {"es": "g:Entropía|c:cruzada", "en": "g:Cross|c:entropy"},
-  "expone": ["Juan Camilo Chavarriaga"]
+  "expone": ["Juan Camilo Castaño"]
  },
  {
   "id": "cotas-de-lipschitz",
