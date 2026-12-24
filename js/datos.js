@@ -122,7 +122,7 @@ window.TITULOS_SESION={
  "welcome-to-the-machine": "c:Welcome to the Machine:|g:Presentación|g:del semillero"
 };
 // Lo que se ve en «Próxima sesión» cuando no hay ninguna programada
-window.RECESO={"semestre": {"hora": "10:00AM", "dia": "Todos los|lunes", "lugar": "A partir del|próximo semestre", "texto": "Terminamos el semestre de lenguaje y LLMs: de los tokens y los n-gramas a los embeddings, la atención y los transformers. No se necesita ningún prerrequisito, ni haber asistido antes.", "flyer": "vf0btx", "alt": "Volveremos muy pronto, todos los lunes a partir del próximo semestre"}, "semana": {"texto": "Muy pronto anunciaremos el tema de esta sesión. No se necesita ningún prerrequisito, ni haber asistido antes.", "tarjeta": "c:Muy|g:Pronto"}};
+window.RECESO={"semestre": {"hora": "10:00AM", "dia": "Todos los|lunes", "lugar": "A partir del|próximo semestre", "texto": "Terminamos el semestre de lenguaje y LLMs: de los tokens y los n-gramas a los embeddings, la atención y los transformers. No se necesita ningún prerrequisito, ni haber asistido antes.", "flyer": "volveremos-2027-1", "alt": "Volveremos muy pronto, todos los lunes a partir del próximo semestre"}, "semana": {"texto": "Muy pronto anunciaremos el tema de esta sesión. No se necesita ningún prerrequisito, ni haber asistido antes.", "tarjeta": "c:Muy|g:Pronto"}};
 // Playgrounds: clave (imagen y video), nombre, descripción y enlace; los propios, además, si van en Hogar y su versión
 window.JUEGOS=[
 ["cf", "Filtros convolucionales", "Explora de forma interactiva cómo los filtros convolucionales transforman imágenes.", "https://atarraia.github.io/convolutional-filters-playground/"],
@@ -187,7 +187,7 @@ window.IMGS={
  "s7y9yr": "img/afiche-s7y9yr.webp",
  "urafry": "img/afiche-urafry.webp",
  "v6r8gv": "img/afiche-v6r8gv.webp",
- "vf0btx": "img/afiche-vf0btx.webp",
+ "volveremos-2027-1": "img/afiche-volveremos-2027-1.webp",
  "vqzf9i": "img/afiche-vqzf9i.webp",
  "y3nfjc": "img/afiche-y3nfjc.webp",
  "ze2rtv": "img/afiche-ze2rtv.webp",
@@ -212,5 +212,5 @@ window.IMGS={
  "j-rostros": "img/playground-rostros.jpg",
  "j-texto": "img/playground-texto.jpg"
 };
-window.MINIS={"0qauh7": "img/mini-0qauh7.webp", "146wfj": "img/mini-146wfj.webp", "3z1qbz": "img/mini-3z1qbz.webp", "4n4mmn": "img/mini-4n4mmn.webp", "4ppd4g": "img/mini-4ppd4g.webp", "5yqo0g": "img/mini-5yqo0g.webp", "67pm4t": "img/mini-67pm4t.webp", "6lakpk": "img/mini-6lakpk.webp", "83hdw2": "img/mini-83hdw2.webp", "93ct0j": "img/mini-93ct0j.webp", "aiqyrr": "img/mini-aiqyrr.webp", "alxv7q": "img/mini-alxv7q.webp", "bja930": "img/mini-bja930.webp", "cc271c": "img/mini-cc271c.webp", "dbgssc": "img/mini-dbgssc.webp", "dbt8h0": "img/mini-dbt8h0.webp", "din212": "img/mini-din212.webp", "ea1840": "img/mini-ea1840.webp", "f1te2o": "img/mini-f1te2o.webp", "fr84vy": "img/mini-fr84vy.webp", "gh2wek": "img/mini-gh2wek.webp", "h1g44c": "img/mini-h1g44c.webp", "ktamx3": "img/mini-ktamx3.webp", "ktvdor": "img/mini-ktvdor.webp", "my9keg": "img/mini-my9keg.webp", "rcc5dd": "img/mini-rcc5dd.webp", "rwizub": "img/mini-rwizub.webp", "s7y9yr": "img/mini-s7y9yr.webp", "urafry": "img/mini-urafry.webp", "v6r8gv": "img/mini-v6r8gv.webp", "vf0btx": "img/mini-vf0btx.webp", "vqzf9i": "img/mini-vqzf9i.webp", "y3nfjc": "img/mini-y3nfjc.webp", "ze2rtv": "img/mini-ze2rtv.webp"};
+window.MINIS={"0qauh7": "img/mini-0qauh7.webp", "146wfj": "img/mini-146wfj.webp", "3z1qbz": "img/mini-3z1qbz.webp", "4n4mmn": "img/mini-4n4mmn.webp", "4ppd4g": "img/mini-4ppd4g.webp", "5yqo0g": "img/mini-5yqo0g.webp", "67pm4t": "img/mini-67pm4t.webp", "6lakpk": "img/mini-6lakpk.webp", "83hdw2": "img/mini-83hdw2.webp", "93ct0j": "img/mini-93ct0j.webp", "aiqyrr": "img/mini-aiqyrr.webp", "alxv7q": "img/mini-alxv7q.webp", "bja930": "img/mini-bja930.webp", "cc271c": "img/mini-cc271c.webp", "dbgssc": "img/mini-dbgssc.webp", "dbt8h0": "img/mini-dbt8h0.webp", "din212": "img/mini-din212.webp", "ea1840": "img/mini-ea1840.webp", "f1te2o": "img/mini-f1te2o.webp", "fr84vy": "img/mini-fr84vy.webp", "gh2wek": "img/mini-gh2wek.webp", "h1g44c": "img/mini-h1g44c.webp", "ktamx3": "img/mini-ktamx3.webp", "ktvdor": "img/mini-ktvdor.webp", "my9keg": "img/mini-my9keg.webp", "rcc5dd": "img/mini-rcc5dd.webp", "rwizub": "img/mini-rwizub.webp", "s7y9yr": "img/mini-s7y9yr.webp", "urafry": "img/mini-urafry.webp", "v6r8gv": "img/mini-v6r8gv.webp", "volveremos-2027-1": "img/mini-volveremos-2027-1.webp", "vqzf9i": "img/mini-vqzf9i.webp", "y3nfjc": "img/mini-y3nfjc.webp", "ze2rtv": "img/mini-ze2rtv.webp"};
 window.RUTA_GRAFO="js/grafo.js?v=e663bcb8";
