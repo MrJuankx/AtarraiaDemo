@@ -162,7 +162,7 @@ function mide(){tp=null;velo.style.height=H.offsetHeight+42+'px';enlaces.forEach
  const r=enlaces.map(a=>a.getBoundingClientRect()),sep=Math.min(40,W*.028),aire=enlaces.map(a=>parseFloat(getComputedStyle(a).marginLeft)||0);let x=(W-r.reduce((s,q,i)=>s+q.width+aire[i],sep*(r.length-1)))/2;const dx=r.map((q,i)=>{x+=aire[i];const d=ancha?x-q.left:0;x+=q.width+sep;return d})
  cajas={m:{x:m.left,y:m.top,k:m.width/142.1},g:g?{x:q.left,y:q.top+scrollY,k:q.width/204.24}:cajas&&cajas.g||{x:W*.27,y:innerHeight*.25,k:W*.46/204.24},dx,dy:ancha?Math.min(48,innerHeight*.045):0}}
 // tachón de marcador sobre la sección activa; cada enlace rota entre los suyos y cada vez se vuelve a trazar
-const TACHO={inicio:[5,0,9],sesiones:[7,4],cronograma:[1,2],proyectos:[8,6,3],participar:[2,1],mas:[4,7]},vez={};let activa=null;
+const TACHO={inicio:[5,0,9],sesiones:[7,4],cronograma:[1,2],proyectos:[8,6,3],participar:[1,2],mas:[4,7]},vez={};let activa=null;
 enlaces.map(rotulo).forEach(a=>a.innerHTML=`<span>${a.textContent}</span>`);
 // textos de la barra en el idioma actual, y el botón que lo cambia
 const letreros=(()=>{const o=[],w=document.createTreeWalker(H,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.data.trim()&&!n.parentElement.closest('.idioma'))o.push([n,n.data.trim()])}return o})(),avisos=[...H.querySelectorAll('[aria-label]')].map(e=>[e,e.getAttribute('aria-label')]);
