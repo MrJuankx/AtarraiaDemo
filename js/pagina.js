@@ -228,7 +228,7 @@ function mueve(){if(t!==null&&t===tp&&meta()===t)return pintaVelo();if(!cuadro){
 // al terminar de dibujarse, el trazo queda sin máscara
 addEventListener('animationend',e=>{if(e.animationName!='traza-guia')return;const m=e.target.closest('mask');m.listos=(m.listos||0)+1;if(m.listos<m.children.length)return;document.querySelectorAll(`[mask="url(#${m.id})"]`).forEach(g=>{g.dataset.mask=g.getAttribute('mask');g.removeAttribute('mask')})});
 addEventListener('scroll',()=>{mueve();tacha();},{passive:true});let anC=innerWidth;addEventListener('resize',()=>{const w=innerWidth!=anC;if(!w&&TACTIL.matches)return;anC=innerWidth;tantea();mide();mueve();centra();if(Q){frena();Q.pista.scrollLeft=marcada*Q.pista.clientWidth}});document.fonts.ready.then(()=>{tantea();mide();mueve();centra()});
-const ESPACIOS={inicio,sesiones,cronograma,participar,playgrounds};for(const id in PROYECTOS)ESPACIOS[id]=()=>proyecto(id);let vista='',ruta='';
+const ESPACIOS={__proto__:null,inicio,sesiones,cronograma,participar,playgrounds};for(const id in PROYECTOS)ESPACIOS[id]=()=>proyecto(id);let vista='',ruta='';
 // aparición de los elementos al entrar en pantalla, escalonada por columna
 // parte un párrafo en renglones para que cada uno suba desde su propia línea; al terminar vuelve a quedar como estaba
 function renglones(p){if(!p.matches('.grande>p,.prox .texto')||p.querySelector('a'))return;const html=p.innerHTML,u=[];
@@ -386,7 +386,7 @@ const RED=(()=>{let s=7;const az=()=>(s=(s*16807)%2147483647)/2147483647,capas=[
  red.anda=v=>{if(v==si)return;si=v;luces.forEach(a=>v?a.play():a.pause())};return red})();
 /* Grafo de la portada: se carga cuando la página ya está lista. Botones: título sí/no, y grafo amarillo / de colores / apagado (se recuerdan en este navegador) */
 const recuerda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
-let solo=recuerda('atarraia-titulo')=='no',modo=+recuerda('atarraia-grafo')||0,cargaG=null;
+let solo=recuerda('atarraia-ver-titulo')=='no',modo=+recuerda('atarraia-grafo')||0,cargaG=null;
 const traeGrafo=()=>cargaG||(cargaG=new Promise(si=>{const pide=()=>{const e=document.createElement('script'),f=$('#fuente-grafo');if(f){e.textContent=f.textContent;document.body.append(e);si()}else{e.src=window.RUTA_GRAFO;e.onload=e.onerror=si;document.body.append(e)}},ya=()=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(pide,{timeout:1200});document.readyState=='complete'?ya():addEventListener('load',ya)}));
 function aplicaPortada(){const p=$('.portada');if(!p)return;const a=$('#ver-titulo'),b=$('#ver-grafo'),pon=(e,x)=>{e.title=tr(x);e.setAttribute('aria-label',tr(x))};p.classList.toggle('sola',solo);p.dataset.modo=modo;a.setAttribute('aria-pressed',solo);pon(a,solo?'Mostrar el título':'Ocultar el título');pon(b,['Poner colores al grafo','Ocultar el grafo','Mostrar el grafo'][modo]);
  tp=null;if(t!==null)pinta();const G=window.GRAFO;if(G&&G.listo){G.solo(solo);solo||G.mira(null);G.colorea(modo==1);G.enciende(modo<2)}}
@@ -459,7 +459,9 @@ function monta(h,a,b,v,atras){cierraNota();const cambia=v!=vista,dl=$('dialog');
  if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
  if(cambia){revela(atras);montaCarrusel();cintas();montaCositas();if(v=='cronograma')HOJA.pide();if(v=='inicio')montaPortada();else if(window.GRAFO&&GRAFO.listo)GRAFO.mira(null)}mueve();tacha();H.querySelectorAll('.hoja a,.sub a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
 const afiche=id=>vista=='sesiones'||vista=='inicio'?$(`.tarjeta[data-id="${id}"] .marco,.prox>a[data-id="${id}"]`):$('.ficha .afiche');
-function ir(h,atras){h=(h||'').replace(/^#/,'').replace(/^programacion$/,'cronograma')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
+// secciones de versiones anteriores de la página: sus enlaces siguen sirviendo
+const ANTES={__proto__:null,programacion:'cronograma',semestre:'cronograma',presentaciones:'sesiones',sobre:'acerca',requisitos:'acerca',info:'participar'};
+function ir(h,atras){h=(h||'').replace(/^#/,'')||'inicio';h=ANTES[h]||h;const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
  if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
  sitio[de]=scrollY;
  // entre la cuadrícula y una sesión, el afiche viaja de un sitio al otro
@@ -473,7 +475,7 @@ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target
   $('#sesiones-lista').innerHTML=P(rejilla());ajusta();revela();lenis.resize()}
  else if(pl){cual=pl.dataset.plan;document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',b==pl));$('#plan').innerHTML=P(plan());revela();lenis.resize()}
  else if(f){$('#af').src=I[f.dataset.af];document.querySelectorAll('[data-af]').forEach(b=>b.setAttribute('aria-pressed',b==f))}
- else if(e.target.closest('#ver-titulo')){solo=!solo;recuerda('atarraia-titulo',solo?'no':'si');aplicaPortada()}
+ else if(e.target.closest('#ver-titulo')){solo=!solo;recuerda('atarraia-ver-titulo',solo?'no':'si');aplicaPortada()}
  else if(e.target.closest('#que-es'))nota?cierraNota():abreNota(e.target.closest('#que-es'))
  else if(e.target.closest('#ver-grafo')){modo=(modo+1)%3;recuerda('atarraia-grafo',modo);aplicaPortada()}
  else if(lm)lm.dataset.va?pasa(+lm.dataset.va):va(+lm.dataset.lam)
