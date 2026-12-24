@@ -19,6 +19,7 @@ Lo que la página hace por su cuenta:
 - Si no hay ninguna programada, a mitad de semestre muestra la fecha que sigue en el cronograma con un «Muy pronto»; entre un semestre y otro, el aviso «Volveremos». Los dos textos están en `contenido/receso.json`.
 - Los botones de semestre (2026-1, 2026-2…) aparecen cuando hay sesiones de ese semestre. Enero a julio es `-1`; agosto a diciembre, `-2`.
 - **«Próxima sesión» sale en Hogar y en Sesiones, y es el mismo bloque**: se cambia una vez, en `contenido/`, y cambia en los dos lados.
+- **El cronograma se lee en vivo de la [hoja de cálculo](https://docs.google.com/spreadsheets/d/1eosmXTDAsBMHL3bpT-_GoqDiT-bLCEr47ngbs_K0CyA/edit#gid=333864661)** cada vez que alguien abre la página: lo que se cambia en la hoja se ve sin tocar este repositorio. Las `filas` de `contenido/cronograma.json` son la copia que se muestra si Google no responde.
 - La fila del cronograma se enlaza sola con la sesión de su misma fecha.
 
 ## Qué hay que tener a mano
@@ -79,13 +80,17 @@ Todos los campos están explicados en [Los campos de una sesión](#los-campos-de
 
 ### 3. Poner la sesión en el cronograma
 
-En `contenido/cronograma.json`, busca la fila de esa fecha en `"filas"` y confirma que el tema, el tipo y quien expone coincidan con la sesión. Si no hay fila, agrégala en orden de fecha:
+La tabla sale de la hoja de cálculo, así que el cambio se hace allí: confirma que el tema, el tipo y quien expone de esa fecha coincidan con la sesión. Si no puedes editar la hoja, dile a quien te lo pidió qué celda hay que cambiar.
+
+Luego deja igual la copia guardada, en `"filas"` de `contenido/cronograma.json`. De ahí sale también **la traducción al inglés del tema**: si un tema solo está en la hoja, en inglés se ve en español. Si no hay fila, agrégala en orden de fecha:
 
 ```json
   {"n": 2, "fecha": "2027-02-15", "tema": {"es": "Redes neuronales recurrentes", "en": "Recurrent neural networks"}, "tipo": "Teórica", "expone": "Ana Pérez, Luis Díaz"},
 ```
 
 Una charla o un evento fuera del curso no necesita fila.
+
+Cómo lee la página la hoja: necesita una fila de títulos con `Tema` y `Fecha` (y, si están, `Sesión #`, `Tipo` y `Expositor`; el orden no importa). La fecha se escribe `7 de septiembre`, `Lunes, Septiembre 7` o `2026-09-07`; sin año, toma el del semestre. `FESTIVO` en el tema marca un festivo. Las filas sin fecha no se muestran: sirven para anotar ideas. La hoja tiene que seguir compartida como «Cualquier persona con el enlace».
 
 ### 4. Armar, mirar y subir
 
@@ -257,7 +262,7 @@ La página tarda uno o dos minutos en cambiar. Ábrela, confirma que la sesión 
 ## Cuando cambia el semestre
 
 - **Termina**: en `contenido/receso.json`, cambia el bloque `semestre` (texto, días, hora e imagen), que se ve desde que pasa la última fila del cronograma. Para una imagen nueva: `python3 herramientas/actualizar.py flyer receso-2027-2 <imagen>` y `"flyer": "receso-2027-2"`. El bloque `semana` no cambia.
-- **Empieza**: en `contenido/cronograma.json` cambia `semestre`, `intro`, `guia`, `horario`, `hoja` y todas las `filas`. Los festivos van así: `{"n": 6, "fecha": "2027-03-22", "festivo": true}`. En `horario`, la barra `|` marca el cambio de renglón, e `inicio` es la nota que sale en «¿Cómo participar?» («A partir del próximo semestre»); bórrala cuando ya no aplique.
+- **Empieza**: en `contenido/cronograma.json` cambia `semestre`, `intro`, `guia`, `horario`, `hoja` y todas las `filas`. `hoja` es la dirección de la pestaña del semestre nuevo, copiada con ella abierta: tiene que terminar en `#gid=` y un número, porque así sabe la página qué pestaña leer. Sin ese número se ven solo las `filas` guardadas. Los festivos van así: `{"n": 6, "fecha": "2027-03-22", "festivo": true}`. En `horario`, la barra `|` marca el cambio de renglón, e `inicio` es la nota que sale en «¿Cómo participar?» («A partir del próximo semestre»); bórrala cuando ya no aplique.
 - Las sesiones viejas nunca se borran: quedan en el botón de su semestre.
 
 ## Lo que no se toca

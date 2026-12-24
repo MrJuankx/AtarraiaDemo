@@ -45,6 +45,36 @@ const corta=f=>fecha(f).replace(/^\S+ /,'').replace(' de ',' ');
 // textos de contenido/ con «|» donde cambian de renglón, y palabras con guion que no se parten
 const br=x=>tr(x).replace(/\|/g,' <br>'),junta=x=>x.replace(/[^\s<>]+-[^\s<>]+/g,'<span style="white-space:nowrap">$&</span>');
 const CAL=window.CALENDARIO;
+// filas del cronograma: [número, tema, fecha, tipo, expositor, sesión, fecha escrita]. Las de contenido/cronograma.json son la copia
+// guardada; las que se ven salen de la hoja de cálculo de Google, que se lee cada vez que se abre la página
+const FILAS=CAL.filas,festivo=f=>f[1]=='Festivo';
+const filas=()=>CAL.filas.map(([n,tema,f,tipo,ex,id,dicha])=>`<tr${tema=='Festivo'?' class="festivo"':''}><td class="tema"><span class="n">${n}</span>${id?`<a href="#sesion-${id}">${tema}</a>`:`<span>${tema}</span>`}</td><td class="cuando">${f?`${fecha(f).replace(/^\S+ /,'')} de ${f.slice(0,4)}`:dicha}</td><td class="tipo">${tipo||'—'}</td><td class="quien">${ex||'—'}</td></tr>`).join('');
+const HOJA=(()=>{const [,id]=CAL.hoja.match(/\/d\/([\w-]+)/)||[],[,gid]=CAL.hoja.match(/[#&?]gid=(\d+)/)||[],clave='atarraia-hoja',firma=[id,gid,CAL.semestre].join();
+// el texto de la hoja lo escribe cualquiera con permiso de edición: entra siempre como texto, nunca como HTML
+const limpio=x=>(x||'').replace(/\s+/g,' ').trim().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),llano=x=>(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),raiz=x=>llano(x).replace(/[^a-z0-9]/g,'');
+// si un tema o un nombre ya está en la página, se usa como está escrito allí (tildes, mayúsculas y, en inglés, su traducción)
+const sabidos=new Map();for(const x of [...D.map(s=>s.titulo),...FILAS.flatMap(f=>[f[1],...f[4].split(', ')]),'Festivo','Por definir'])if(raiz(x))sabidos.set(raiz(x),x);
+const como=x=>sabidos.get(raiz(x))||limpio(x);
+function tabla(csv){const T=[[]];let c='',q=false;for(let i=0;i<csv.length;i++){const k=csv[i];if(q){if(k!='"')c+=k;else if(csv[i+1]=='"'){c+=k;i++}else q=false}else if(k=='"')q=true;else if(k==','){T.at(-1).push(c);c=''}else if(k=='\n'){T.at(-1).push(c);c='';T.push([])}else if(k!='\r')c+=k}T.at(-1).push(c);return T}
+// «7 de septiembre», «Viernes, Febrero 13», «2027-02-15» o «15/02/2027»; sin año, es el del semestre
+function dia(x){const s=llano(x);let a,m,d,k;if(k=s.match(/(\d{4})-(\d\d?)-(\d\d?)/))[,a,m,d]=k;else if(k=s.match(/(\d\d?)[/.-](\d\d?)(?:[/.-](\d{4}))?/))[,d,m,a]=k;else{m=MES.findIndex(y=>s.includes(y))+1;d=(s.replace(/\d{4}/,'').match(/\d+/)||[])[0];a=(s.match(/\d{4}/)||[])[0]}
+ a=a||CAL.semestre.slice(0,4);const f=new Date(Date.UTC(a,m-1,d));return m>0&&d>0&&f.getUTCMonth()==m-1&&f.getUTCDate()==d?f.toISOString().slice(0,10):''}
+function lee(csv){const T=tabla(csv),k=T.findIndex(r=>['tema','fecha'].every(x=>r.some(y=>raiz(y)==x)));if(k<0)return null;
+ const col=(...xs)=>T[k].findIndex(y=>xs.some(x=>raiz(y).startsWith(x))),C=[col('sesion'),col('tema'),col('fecha'),col('tipo'),col('expo')],R=[];
+ for(const r of T.slice(k+1)){const [num,tema,f,tipo,ex]=C.map(i=>i<0?'':r[i]||'');if(!f.trim())continue; // sin fecha: ideas anotadas al final de la hoja
+  const iso=dia(f),n=limpio(num).replace(/\.0+$/,'');if(/^festivo/.test(llano(tema||tipo).trim())){R.push([n,'Festivo',iso,'','','',limpio(f)]);continue}
+  const t=tema.trim()?como(tema):'Por definir',y=limpio(tipo).toLowerCase(),de=iso?D.filter(s=>s.fecha==iso):[],fija=FILAS.find(x=>x[2]==iso&&x[1]==t);
+  R.push([n,t,iso,y&&y[0].toUpperCase()+y.slice(1),ex.trim()?ex.split(',').map(como).filter(Boolean).join(', '):'Por definir',fija?fija[5]:de.length==1?de[0].id:'',limpio(f)])}
+ return R.length?R:null}
+function pone(csv){let R;try{R=lee(csv)}catch{}if(!R)return false;const prox=vista&&bloqueProxima(),t=vista&&filas();CAL.filas=R;if(!vista)return true;
+ const b=$('.tabla tbody'),p=$('.prox');if(b&&t!=filas()){b.innerHTML=P(filas());revela(true)}if(p&&prox!=bloqueProxima()){p.outerHTML=P(bloqueProxima());ajusta();revela(true)}lenis.resize();return true}
+let leida=0,va=null;
+async function trae(){for(const u of [`export?format=csv&gid=${gid}`,`gviz/tq?tqx=out:csv&headers=1&gid=${gid}`])try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/${u}`,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const csv=await r.text();if(pone(csv)){leida=Date.now();recuerda(clave,JSON.stringify([firma,csv]));return}}catch{}}
+return{
+ // lo último que se leyó en este navegador se ve de una vez, mientras llega lo nuevo
+ inicia(){try{const [f,csv]=JSON.parse(recuerda(clave));if(f==firma)pone(csv)}catch{}},
+ // se vuelve a leer al entrar a Cronograma si pasó más de un minuto
+ pide(){if(id&&gid&&!va&&Date.now()-leida>6e4)va=trae().finally(()=>va=null)}}})();
 // hora, día y lugar en una línea; lo que falte no deja espacio
 const cita=x=>`<div class="cita">${x.hora?`<p class="hora">${x.hora}</p>`:''}<p class="dia">${br(x.dia)}</p>${x.lugar?`<p class="lugar">${br(x.lugar)}</p>`:''}</div>`;
 function cronograma(){const fuera=(u,x)=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`;return `<div class="papel ses">${polvo}
@@ -53,7 +83,7 @@ function cronograma(){const fuera=(u,x)=>`<a href="${u}" target="_blank" rel="no
 <p class="intro">${CAL.intro}${CAL.guia?` ${fuera(CAL.guia[1],CAL.guia[0])}.`:''}</p>
 <p class="intro">Las sesiones serán</p>${cita(CAL)}
 <p class="intro">El cronograma es tentativo y podrá estar sujeto a cambios según lo consideremos necesario. También puedes consultarlo en la ${fuera(CAL.hoja,'hoja de cálculo del cronograma')}.</p>
-<table class="tabla"><thead><tr><th>Sesión</th><th>Fecha</th><th>Tipo</th><th>Expositor</th></tr></thead><tbody>${CAL.filas.map(([n,tema,f,tipo,ex,id])=>`<tr${tipo?'':' class="festivo"'}><td class="tema"><span class="n">${n}</span>${id?`<a href="#sesion-${id}">${tema}</a>`:`<span>${tema}</span>`}</td><td class="cuando">${fecha(f).replace(/^\S+ /,'')} de ${f.slice(0,4)}</td><td class="tipo">${tipo||'—'}</td><td class="quien">${ex||'—'}</td></tr>`).join('')}</tbody></table></div></main></div>`}
+<table class="tabla"><thead><tr><th>Sesión</th><th>Fecha</th><th>Tipo</th><th>Expositor</th></tr></thead><tbody>${filas()}</tbody></table></div></main></div>`}
 // un espacio por proyecto. Sin descripción todavía: texto en null
 const PROYECTOS={
 'proyecto-rag':{nombre:'RAG',titulo:'g:RAG',texto:['¿Alguna vez has tenido una duda administrativa en la U y no has sabido cómo resolverla? ¿Preguntas por los grupos de WhatsApp y nadie te responde? ¿Buscas la información en las páginas de la U y no la encuentras?','En el semillero estamos diseñando una solución a estos problemas: un RAG, un sistema que tiene el contexto de todas las cosas de la universidad que son de interés para la comunidad, y al cual le puedes hacer preguntas, como a un chatbot. A continuación encuentras a los miembros del semillero que están trabajando en este proyecto:'],
@@ -84,7 +114,7 @@ function playgrounds(){return `<div class="papel espacio ses pg">${polvo}
 function rejilla(){return pasadas().filter(s=>semestre(s)==sem).map(s=>`<a class="tarjeta" href="#sesion-${s.id}" data-id="${s.id}"><div class="marco">${s.canvas.length?`<img loading="lazy" decoding="async" ${fuentes(s.canvas[0],'(max-width:700px) 40vw,(max-width:1100px) 32vw,25vw')} alt="">`:losa(s)}</div><time class="sob" datetime="${s.fecha}">${fecha(s.fecha)}</time><h3 class="sob">${s.titulo}</h3></a>`).join('')}
 // la sesión que viene o, si no hay ninguna programada, el aviso de contenido/receso.json: «semana» si el cronograma va en curso
 // (con la fecha de su siguiente fila) y «semestre» si no
-function bloqueProxima(){const s=proxima(),R=window.RECESO.semestre,hoy=ahora().slice(0,10),filas=CAL.filas.filter(f=>f[3]),sigue=filas.some(f=>f[2]<hoy)&&filas.find(f=>f[2]>=hoy),tam='(max-width:900px) 60vw,27vw';let x=R,af=`<img decoding="async" ${fuentes(R.flyer,tam)} alt="${R.alt}">`;
+function bloqueProxima(){const s=proxima(),R=window.RECESO.semestre,hoy=ahora().slice(0,10),filas=CAL.filas.filter(f=>f[2]&&!festivo(f)).sort((a,b)=>a[2]<b[2]?-1:1),sigue=filas.some(f=>f[2]<hoy)&&filas.find(f=>f[2]>=hoy),tam='(max-width:900px) 60vw,27vw';let x=R,af=`<img decoding="async" ${fuentes(R.flyer,tam)} alt="${R.alt}">`;
 if(s){x={hora:s.hora,dia:fecha(s.fecha).replace(' ','|'),lugar:tr(s.lugar).replace(', ',',|'),texto:s.desc};af=`<a href="#sesion-${s.id}" data-id="${s.id}" aria-label="${s.titulo}">${s.canvas.length?`<img decoding="async" ${fuentes(s.canvas[0],tam)} alt="Afiche de la sesión ${s.titulo}">`:losa(s)}</a>`}
 else if(sigue){const S=window.RECESO.semana;x={hora:CAL.hora,dia:fecha(sigue[2]).replace(' ','|'),lugar:CAL.lugar,texto:S.texto};af=`<div class="hueco">${fondoLosa(1,S.tarjeta)}</div>`}
 return `<section class="prox"><div class="prox-t"><h2>Próxima sesión</h2>${cita(x)}${x.texto?`<p class="texto">${junta(tr(x.texto))}</p>`:''}</div>${af}</section>`}
@@ -341,7 +371,7 @@ function monta(h,a,b,v,atras){cierraNota();const cambia=v!=vista,dl=$('dialog');
  if(cambia){const s=D.find(x=>x.id==b);if(s&&semestres().includes(semestre(s)))sem=semestre(s);app.innerHTML=P(a=='sesion'?detalle(b):ESPACIOS[v]());if(a!='sesion'&&v!='inicio')app.firstElementChild.insertAdjacentHTML('beforeend',P(pie()));vista=v;app.querySelectorAll('svg:has(.guia)').forEach(x=>{x.classList.add('con-trazo');TRAZO.lee(x)});ajusta();cajon.disconnect();anl=0;const la=$('.lado');la&&cajon.observe(la);tantea();mide();if(t===null){t=meta();pinta()}app.querySelectorAll('.enc h1>svg').forEach(x=>{suben(x);TRAZO.dibuja(x)});document.title=(x=>x?tr(x)+' · ':'')(s?s.titulo:{sesiones:'Sesiones',cronograma:'Cronograma',participar:'¿Cómo participar?',playgrounds:'Playgrounds'}[v]||(PROYECTOS[v]?PROYECTOS[v].nombre:''))+'AtarraIA'}
  const e=v=='inicio'&&a!='inicio'&&document.getElementById(a);
  if(cambia)a_y(e?e.getBoundingClientRect().top+scrollY:atras&&sitio[v]||0);else if(lenis)lenis.scrollTo(e||0,{duration:1.3,force:true});else scrollTo({top:e?e.offsetTop:0,behavior:'instant'});
- if(cambia){revela(atras);montaCarrusel();cintas();montaCositas();if(v=='inicio')montaPortada();else if(window.GRAFO&&GRAFO.listo)GRAFO.mira(null)}mueve();tacha();H.querySelectorAll('.hoja a,.sub a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
+ if(cambia){revela(atras);montaCarrusel();cintas();montaCositas();if(v=='cronograma')HOJA.pide();if(v=='inicio')montaPortada();else if(window.GRAFO&&GRAFO.listo)GRAFO.mira(null)}mueve();tacha();H.querySelectorAll('.hoja a,.sub a').forEach(x=>x.hash=='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))}
 const afiche=id=>vista=='sesiones'||vista=='inicio'?$(`.tarjeta[data-id="${id}"] .marco,.prox>a[data-id="${id}"]`):$('.ficha .afiche');
 function ir(h,atras){h=(h||'').replace(/^#/,'').replace(/^programacion$/,'cronograma')||'inicio';const[,a,b]=h.match(/^(sesion)-(.+)$/)||[,h],v=a=='sesion'?h:ESPACIOS[a]?a:'inicio',de=vista;
  if(!de||v==de||!document.startViewTransition){if(de)sitio[de]=scrollY;return monta(h,a,b,v,atras)}
@@ -361,7 +391,7 @@ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),q=e.target
  else if(lm)lm.dataset.va?pasa(+lm.dataset.va):va(+lm.dataset.lam)
  else if(e.target.closest('[data-juego]'))pon(e.target.closest('[data-juego]').dataset.juego)
  else if(z){dl.innerHTML=P(`<img src="${$('#af').src}" alt="Afiche ampliado">`);dl.showModal();lenis&&lenis.stop()}else if(e.target.closest('dialog'))dl.close()});$('dialog').addEventListener('close',()=>lenis&&lenis.start());
-history.scrollRestoration='manual';addEventListener('hashchange',()=>{const atras=!clic;clic=false;ir(location.hash,atras)});ir(location.hash);
+history.scrollRestoration='manual';addEventListener('hashchange',()=>{const atras=!clic;clic=false;ir(location.hash,atras)});HOJA.inicia();ir(location.hash);setTimeout(()=>HOJA.pide(),location.hash=='#cronograma'?0:1500);
 // el foco solo se señala (con color, sin recuadro) cuando se navega con la tecla Tab
 addEventListener('keydown',e=>{if(e.key=='Tab')document.documentElement.classList.add('tab')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('tab'));
 // seguro contra bloqueos: si se gira la rueda y la página no se mueve pudiendo hacerlo, se libera el scroll y se avanza
