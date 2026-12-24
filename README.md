@@ -1,6 +1,8 @@
 # AtarraIA, demo del rediseño
 
-Demo de la nueva página del semillero: https://mrjuankx.github.io/AtarraiaDemo/. No es el sitio oficial, que sigue en https://atarraia.github.io/.
+Demo con la que se preparó la página del semillero: https://mrjuankx.github.io/AtarraiaDemo/.
+
+**Desde el 24 de diciembre de 2026 esta versión es la oficial**: se ve en https://atarraia.github.io/ y se actualiza en https://github.com/AtarraIA/AtarraIA.github.io. Lo que se cambie aquí no llega allá.
 
 Es una página estática, sin instalación: abre `index.html` en el navegador.
 

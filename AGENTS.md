@@ -4,7 +4,7 @@ Esta guía es para quien actualiza la página cada semana, persona o agente, aun
 
 AtarraIA es el semillero de redes neuronales de la Universidad Nacional de Colombia, sede Medellín. Esta es su página: estática, sin instalación, en español e inglés. Se ve en <https://mrjuankx.github.io/AtarraiaDemo/> apenas se sube un cambio a la rama `main`.
 
-> **Alcance.** Este repositorio es la demo del rediseño. El sitio oficial es <https://atarraia.github.io/> y vive en otro repositorio: no publiques nada allá si no te lo piden de forma expresa.
+> **Alcance.** Este repositorio es la demo con la que se preparó la página. Desde el 24 de diciembre de 2026 la página oficial es <https://atarraia.github.io/> y las sesiones se actualizan en su repositorio, <https://github.com/AtarraIA/AtarraIA.github.io>, con su propia copia de esta guía. Lo que se cambie aquí no llega allá.
 
 ## La idea en un minuto
 
