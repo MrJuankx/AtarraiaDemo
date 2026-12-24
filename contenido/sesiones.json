@@ -12,6 +12,7 @@
    "es": "Vamos a dar una pequeña introducción al software de verificación formal Lean. Empezaremos con una breve introducción histórica, y después haremos entre todos algunas demostraciones en Lean. En particular, vamos a demostrar que 2 + 2 = 4 (¡lo cual tomará algo de trabajo!). La sesión será virtual, para que puedas estar en tu computador aprendiendo Lean a la par con nosotros.",
    "en": "We will give a short introduction to Lean, a formal verification software. We will start with a brief historical introduction, and then we will all write some proofs in Lean together. In particular, we will prove that 2 + 2 = 4 (which will take some work!). The session will be online, so you can be at your computer learning Lean along with us."
   },
+  "expone": ["Joan Salazar", "Juan José Ríos"],
   "enlace": "https://meet.google.com/wbt-rvak-dbu",
   "flyer": ["3z1qbz"],
   "video": "80N_9TBKSwc"
