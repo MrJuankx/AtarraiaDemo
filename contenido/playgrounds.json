@@ -37,13 +37,13 @@
   "hogar": true
  },
  {
-  "clave": "rostros",
-  "nombre": {"es": "Explorando el espacio de rostros", "en": "Exploring the space of faces"},
+  "clave": "caras",
+  "nombre": {"es": "Creando rostros con 64 números", "en": "Creating faces with 64 numbers"},
   "descripcion": {
-   "es": "Un mapa de 10 000 fotos acomodadas según lo que una red neuronal vio en ellas. Acércate y descubre en qué se fijó.",
-   "en": "A map of 10,000 photos arranged by what a neural network saw in them. Zoom in and find out what it paid attention to."
+   "es": "Mueve las 64 neuronas del centro de una red y mira, en vivo, la cara que dibuja con ellas.",
+   "en": "Move the 64 neurons at the center of a network and watch, live, the face it draws with them."
   },
-  "url": "playgrounds/rostros/",
+  "url": "playgrounds/caras/",
   "hogar": true
  },
  {

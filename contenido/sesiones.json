@@ -106,7 +106,7 @@
   "flyer": ["ze2rtv"],
   "diapositivas": "https://atarraia.github.io/redes-neuronales/index.html",
   "vista": "redes-neuronales",
-  "playgrounds": ["rostros", "numero"]
+  "playgrounds": ["caras", "numero"]
  },
  {
   "id": "python-medellin-3",
