@@ -19,6 +19,7 @@ Lo que la página hace por su cuenta:
 - Si no hay ninguna programada, a mitad de semestre muestra la fecha que sigue en el cronograma con un «Muy pronto»; entre un semestre y otro, el aviso «Volveremos». Los dos textos están en `contenido/receso.json`.
 - Los botones de semestre (2026-1, 2026-2…) aparecen cuando hay sesiones de ese semestre. Enero a julio es `-1`; agosto a diciembre, `-2`.
 - **«Próxima sesión» sale en Hogar y en Sesiones, y es el mismo bloque**: se cambia una vez, en `contenido/`, y cambia en los dos lados.
+- **La luz de color detrás de «Próxima sesión» sale sola de los colores del flyer** que esté puesto (o del fondo de la tarjeta, si no hay flyer). No hay que escoger ni escribir ningún color.
 - **El cronograma se lee en vivo de la [hoja de cálculo](https://docs.google.com/spreadsheets/d/1eosmXTDAsBMHL3bpT-_GoqDiT-bLCEr47ngbs_K0CyA/edit#gid=333864661)** cada vez que alguien abre la página: lo que se cambia en la hoja se ve sin tocar este repositorio. Las `filas` de `contenido/cronograma.json` son la copia que se muestra si Google no responde.
 - La fila del cronograma se enlaza sola con la sesión de su misma fecha.
 

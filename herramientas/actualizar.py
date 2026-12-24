@@ -305,6 +305,19 @@ def revisa_playgrounds(lista, medios, T):
     return r
 
 
+def alto(ruta):
+    """Alto que tendría esta imagen WebP con 540 de ancho (lee solo el encabezado: no necesita Pillow)."""
+    b = (RAIZ / ruta).read_bytes()[:30]
+    if b[12:16] == b'VP8 ':
+        w, h = (int.from_bytes(b[i:i + 2], 'little') & 0x3fff for i in (26, 28))
+    elif b[12:16] == b'VP8L':
+        n = int.from_bytes(b[21:25], 'little')
+        w, h = (n & 0x3fff) + 1, (n >> 14 & 0x3fff) + 1
+    else:
+        w, h = (int.from_bytes(b[i:i + 3], 'little') + 1 for i in (24, 27))
+    return round(540 * h / w)
+
+
 def revisa_receso(o, medios, T):
     donde = 'receso.json, «semestre»'
     x, y = o['semestre'], o['semana']
@@ -374,6 +387,7 @@ def arma():
     # imágenes y videos: clave → archivo
     imagenes = {p.stem: f'img/{p.name}' for p in sorted((RAIZ / 'img').glob('losa*.webp'))}
     imagenes |= medios['afiche']
+    altos = {k: a for k, v in medios['mini'].items() if (a := alto(v)) > 685}
     imagenes |= {f'p-{k}': v for k, v in medios['vista'].items()}
     imagenes |= {f'm-{k}': v for k, v in archivos('img', 'miembro-', ('webp',)).items()}
     imagenes |= {f'j-{k}': v for k, v in medios['playground'].items()}
@@ -397,6 +411,8 @@ window.CALENDARIO={js(cronograma)};
 window.VIDEOS={js(videos, True)};
 window.IMGS={js(imagenes, True)};
 window.MINIS={js(medios['mini'])};
+// Alto, para 540 de ancho, de los flyers que no son 4:5: así «Próxima sesión» les guarda su espacio antes de que carguen
+window.ALTOS={js(altos)};
 window.RUTA_GRAFO="js/grafo.js?v={huella(RAIZ / 'js/grafo.js')}";
 '''
     return {ingles: fijo + MARCA + f'Object.assign(window.EN,{js(dict(sorted(T.items())), True)});\n',

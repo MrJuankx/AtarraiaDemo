@@ -285,7 +285,9 @@ article .lona .tt{color:var(--crema);margin:0}article .tt .c{font-size:.5em;line
 .fila{display:flex;align-items:center;gap:clamp(14px,2cqw,36px);padding:0 3.62cqw;margin-top:clamp(4px,.6cqw,12px)}.fila .raya{flex:1;height:max(1.5px,.24cqw);background:#fff;transform-origin:0 0;animation:raya 1.4s cubic-bezier(.19,1,.22,1) .5s both}.fila .raya:last-child{transform-origin:100% 0}
 .fila .cerebro{flex:none;width:clamp(50px,6cqw,104px);line-height:0}.fila .cerebro svg{width:100%;height:auto}.fila .cerebro.rv{transform:none;transition-delay:.45s}
 .intro{margin:clamp(26px,2.6vw,52px) 0 0;padding:0 3.62cqw;max-width:calc(56em + 7.24cqw);text-align:left;text-wrap:pretty}.intro a{color:var(--crema);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}.intro a:hover{color:var(--oro)}
-@media (min-width:901px){.prox{grid-template-columns:minmax(0,max-content) clamp(280px,27vw,470px);justify-content:center;gap:clamp(32px,3.6vw,76px);padding:0}.prox .texto{max-width:25em}}
+/* la columna del texto mide lo que ocupan la hora, el día y el lugar (mínimo 24 letras). La descripción no cuenta para ese ancho:
+   como se parte en renglones para animarse, si contara, el texto y el flyer se juntarían y se separarían */
+@media (min-width:901px){.prox{grid-template-columns:minmax(0,max-content) var(--fl);justify-content:center;gap:clamp(22px,2.2vw,46px);padding:0}.prox .texto{width:0;min-width:100%;max-width:none}.prox-t::after{content:"";width:calc(var(--normal)*24);max-width:100%}}
 /* Escala de letra. Un solo tamaño por estilo:
    --normal: contenido (Open Sans itálica, el tamaño del carrusel) · --chico: lo mismo en las tarjetas
    --rotulo: títulos anchos como «Próxima sesión» · --mono: rótulos, enlaces y botones en JetBrains Mono */
@@ -398,4 +400,9 @@ main{padding-top:92px!important}main:has(.ficha){padding-top:84px!important}.lam
 .barra>nav,.rayas{transition:opacity .5s ease}.barra.tenue:not(.con-hoja,.con-panel,:has(:focus-visible))>:is(nav,.rayas){opacity:.52}
 @media (hover:hover){.barra.tenue:not(.con-hoja,.con-panel):hover>:is(nav,.rayas){opacity:1}}
 /* «Próxima sesión»: el flyer conserva su tamaño aunque la descripción sea larga, y uno A4 sale completo */
-.prox>a,.prox>.hueco{align-self:start;width:100%}.prox>a:has(>img:not([style])){aspect-ratio:auto}.prox>a>img:not([style]){aspect-ratio:auto 4/5}
+.prox>a,.prox>.hueco{align-self:start;width:100%}.prox>a:has(>img:not([style])){aspect-ratio:auto}.prox>img{align-self:start}
+/* Luz del flyer: un lienzo muy pequeño, ya difuminado, estirado detrás de «Próxima sesión». Lo pinta LUZ, en pagina.js, con los colores del flyer que esté puesto.
+   Se mide desde la casilla del flyer; --fl es el ancho del flyer */
+.prox{position:relative;--fl:clamp(280px,27vw,470px)}.prox>.luz{position:absolute;z-index:-1;pointer-events:none;grid-area:1/1/2/-1;left:calc(-17.8% - var(--fl)*.5);width:190%;top:calc(var(--fl)*-.62);height:calc(var(--fl)*2.5);opacity:0;transition:opacity 1.8s cubic-bezier(.39,.575,.565,1)}.prox>.luz.ve{opacity:1}
+@media (max-width:900px){.prox{--fl:min(100%,440px)}.prox>.luz{grid-area:2/1;left:calc(var(--fl)*.5 - 110%);width:220%;top:-65%;height:230%}}
+.prox>img,.prox>a,.prox>.hueco{box-shadow:0 4px 14px #0006,0 18px 44px #0008,0 36px 110px 10px #000b}

@@ -116,8 +116,8 @@ const encuadre=s=>s.encuadre?` style="height:100%;object-fit:cover;object-positi
 function rejilla(){return pasadas().filter(s=>semestre(s)==sem).map(s=>`<a class="tarjeta" href="#sesion-${s.id}" data-id="${s.id}"><div class="marco">${s.canvas.length?`<img loading="lazy" decoding="async" ${fuentes(s.canvas[0],'(max-width:700px) 40vw,(max-width:1100px) 32vw,25vw')}${encuadre(s)} alt="">`:losa(s)}</div><time class="sob" datetime="${s.fecha}">${fecha(s.fecha)}</time><h3 class="sob">${s.titulo}</h3></a>`).join('')}
 // la sesión que viene o, si no hay ninguna programada, el aviso de contenido/receso.json: «semana» si el cronograma va en curso
 // (con la fecha de su siguiente fila) y «semestre» si no
-function bloqueProxima(){const s=proxima(),R=window.RECESO.semestre,hoy=ahora().slice(0,10),filas=CAL.filas.filter(f=>f[2]&&!festivo(f)).sort((a,b)=>a[2]<b[2]?-1:1),sigue=filas.some(f=>f[2]<hoy)&&filas.find(f=>f[2]>=hoy),tam='(max-width:900px) 60vw,27vw';let x=R,af=`<img decoding="async" ${fuentes(R.flyer,tam)} alt="${R.alt}">`;
-if(s){x={hora:s.hora,dia:fecha(s.fecha).replace(' ','|'),lugar:tr(s.lugar).replace(', ',',|'),texto:s.desc};af=`<a href="#sesion-${s.id}" data-id="${s.id}" aria-label="${s.titulo}">${s.canvas.length?`<img decoding="async" ${fuentes(s.canvas[0],tam)}${encuadre(s)} alt="Afiche de la sesión ${s.titulo}">`:losa(s)}</a>`}
+function bloqueProxima(){const s=proxima(),R=window.RECESO.semestre,hoy=ahora().slice(0,10),filas=CAL.filas.filter(f=>f[2]&&!festivo(f)).sort((a,b)=>a[2]<b[2]?-1:1),sigue=filas.some(f=>f[2]<hoy)&&filas.find(f=>f[2]>=hoy),tam='(max-width:900px) 60vw,27vw';const mide=k=>`width="540" height="${(window.ALTOS||{})[k]||675}"`;let x=R,af=`<img ${mide(R.flyer)} decoding="async" ${fuentes(R.flyer,tam)} alt="${R.alt}">`;
+if(s){x={hora:s.hora,dia:fecha(s.fecha).replace(' ','|'),lugar:tr(s.lugar).replace(', ',',|'),texto:s.desc};af=`<a href="#sesion-${s.id}" data-id="${s.id}" aria-label="${s.titulo}">${s.canvas.length?`<img ${mide(s.canvas[0])} decoding="async" ${fuentes(s.canvas[0],tam)}${encuadre(s)} alt="Afiche de la sesión ${s.titulo}">`:losa(s)}</a>`}
 else if(sigue){const S=window.RECESO.semana;x={hora:CAL.hora,dia:fecha(sigue[2]).replace(' ','|'),lugar:CAL.lugar,texto:S.texto};af=`<div class="hueco">${fondoLosa(1,S.tarjeta)}</div>`}
 return `<section class="prox"><div class="prox-t"><h2>Próxima sesión</h2>${cita(x)}${x.texto?`<p class="texto">${junta(tr(x.texto))}</p>`:''}</div>${af}</section>`}
 function sesiones(){return `<div class="papel ses">${polvo}
@@ -198,7 +198,30 @@ function renglones(p){if(!p.matches('.grande>p,.prox .texto')||p.querySelector('
  p.classList.add('partido');p.replaceChildren(...L.flatMap((l,i)=>{const s=document.createElement('span');s.className='ren';s.style.animationDelay=`calc(var(--d,0s) + ${(i*.075).toFixed(3)}s)`;const b=document.createElement('s');b.textContent=l.join(' ');b.style.animationDelay=s.style.animationDelay;s.append(b);return i?[' ',s]:[s]}));
  setTimeout(()=>{p.innerHTML=html;p.classList.remove('partido')},2000+L.length*75)}
 const ojo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ojo.unobserve(e.target);if(e.target.matches('.tt')){for(const i of e.target.children)i.classList.add('ve');setTimeout(()=>{for(const i of e.target.children)i.classList.add('ya')},2600)}else{renglones(e.target);e.target.classList.add('ve')}}}),{rootMargin:'99999px 0px -7% 0px'});
-function revela(ya){const cols=innerWidth>1100?4:innerWidth>700?3:2;
+// Luz del flyer: pinta detrás de «Próxima sesión» una luz con los colores del flyer que esté puesto (o de su fondo, si no hay flyer).
+// Se calcula una sola vez por flyer, en un lienzo muy pequeño; al dibujar la página no usa filtros ni máscaras
+const LUZ=(()=>{const AN=88,AL=56,hechas=new Map();
+// desenfoque suave: tres promedios seguidos a lo ancho y a lo alto (muy parecido a uno gaussiano y mucho más rápido)
+function difumina(p){const o=new Float32Array(Math.max(AN,AL));for(let k=0;k<3;k++)for(const [n,m,pn,pm] of [[AN,AL,3,AN*3],[AL,AN,AN*3,3]])for(let f=0;f<m;f++)for(const r of [3,2,3]){const b=f*pm+k;let v=0;
+ for(let i=0;i<n;i++)o[i]=p[b+i*pn];for(let i=-r;i<=r;i++)v+=o[Math.max(0,i)];for(let i=0;i<n;i++){p[b+i*pn]=v/(2*r+1);v+=o[Math.min(n-1,i+r+1)]-o[Math.max(0,i-r)]}}}
+function pinta(im){const luz=document.createElement('canvas'),c=luz.getContext('2d',{willReadFrequently:true});luz.className='luz';luz.setAttribute('aria-hidden','true');luz.width=AN;luz.height=AL;
+ // el flyer ocupa todo el lienzo; de uno horizontal, la parte que se ve
+ const w=im.naturalWidth,h=im.naturalHeight,rec=Math.min(w,h*.8),x0=(w-rec)*(parseFloat(im.style.objectPosition)||0)/100;c.drawImage(im,x0,0,rec,h,0,0,AN,AL);
+ const d=c.getImageData(0,0,AN,AL),D=d.data,p=new Float32Array(AN*AL*3),peso=new Float32Array(AN*AL*3);
+ // los colores vivos pesan más que los blancos y grises, para que las letras del flyer no vuelvan gris la luz
+ for(let i=0;i<AN*AL;i++){const j=i*4,u=.008+((Math.max(D[j],D[j+1],D[j+2])-Math.min(D[j],D[j+1],D[j+2]))/255)**1.6;for(let k=0;k<3;k++){p[i*3+k]=D[j+k]*u;peso[i*3+k]=u}}
+ difumina(p);difumina(peso);for(let i=0;i<p.length;i++)p[i]/=peso[i];
+ // más color y nunca tan clara que estorbe a las letras blancas: un flyer blanco también da una luz oscura
+ for(let i=0;i<AN*AL;i++){const L=.3*p[i*3]+.59*p[i*3+1]+.11*p[i*3+2],q=[0,1,2].map(k=>Math.max(0,L+(p[i*3+k]-L)*1.5)),M=Math.max(1,.3*q[0]+.59*q[1]+.11*q[2]),tope=74*(1-Math.exp(-M/52));
+  const x=(i%AN+.5)/AN*2-1,y=((i/AN|0)+.5)/AL*2-1,r=Math.min(1,Math.hypot(x,y)),a=r<.3?1:.5+.5*Math.cos(Math.PI*(r-.3)/.7);
+  for(let k=0;k<3;k++)D[i*4+k]=q[k]*tope/M;D[i*4+3]=255*a}
+ c.putImageData(d,0,0);return luz}
+return()=>document.querySelectorAll('.prox:not([data-luz])').forEach(b=>{b.dataset.luz='';const caja=$(':scope>img,:scope>a,:scope>.hueco',b);if(!caja)return;
+ let im=caja.matches('img')?caja:$('img',caja);if(!im){const u=$('.losa',caja)?.style.backgroundImage.match(/url\(["']?(.+?)["']?\)/);if(!u)return;im=new Image;im.src=u[1]}
+ const pon=()=>{if(!b.isConnected)return;const k=im.src+(im.style.objectPosition||'');let luz=hechas.get(k);if(!luz)try{hechas.set(k,luz=pinta(im))}catch{return}
+  luz.classList.remove('ve');b.append(luz);new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){luz.classList.add('ve');o.disconnect()}},{rootMargin:'0px 0px -25% 0px'}).observe(caja)};
+ const va=()=>window.requestIdleCallback?requestIdleCallback(pon,{timeout:500}):setTimeout(pon,60);im.complete&&im.naturalWidth?va():im.addEventListener('load',va,{once:true})})})();
+function revela(ya){LUZ();const cols=innerWidth>1100?4:innerWidth>700?3:2;
  document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.equipo li,.proy .accion,.catalogo section,.contacto>.grande,.invita .barca,.datos li,.enc .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.prox>a,.hueco,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.cositas>*,.explora,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
