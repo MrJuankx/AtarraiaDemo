@@ -403,8 +403,10 @@ main{padding-top:92px!important}main:has(.ficha){padding-top:84px!important}.lam
 .prox>a,.prox>.hueco{align-self:start;width:100%}.prox>a:has(>img:not([style])){aspect-ratio:auto}.prox>img{align-self:start}
 /* Luz del flyer: un lienzo muy pequeño, ya difuminado, estirado detrás de «Próxima sesión». Lo pinta LUZ, en pagina.js, con los colores del flyer que esté puesto.
    Se mide desde la casilla del flyer; --fl es el ancho del flyer */
-.prox{position:relative;--fl:clamp(280px,27vw,470px)}.prox>.luz{position:absolute;z-index:-1;pointer-events:none;grid-area:1/1/2/-1;left:calc(-17.8% - var(--fl)*.5);width:190%;top:calc(var(--fl)*-.62);height:calc(var(--fl)*2.5);opacity:0;transition:opacity 1.8s cubic-bezier(.39,.575,.565,1)}.prox>.luz.ve{opacity:1}
-@media (max-width:900px){.prox{--fl:min(100%,440px)}.prox>.luz{grid-area:2/1;left:calc(var(--fl)*.5 - 110%);width:220%;top:-65%;height:230%}}
+.prox{position:relative;--fl:clamp(280px,27vw,470px)}.prox>:is(.luz,.neblina){position:absolute;z-index:-1;pointer-events:none;grid-area:1/1/2/-1;left:calc(-17.8% - var(--fl)*.5);width:190%;top:calc(var(--fl)*-.62);height:calc(var(--fl)*2.5);opacity:0}.prox>.luz{transition:opacity 1.8s cubic-bezier(.39,.575,.565,1)}.prox>.luz.ve{opacity:1}
+@media (max-width:900px){.prox{--fl:min(100%,440px)}.prox>:is(.luz,.neblina){grid-area:2/1;left:calc(var(--fl)*.5 - 110%);width:220%;top:-65%;height:230%}}
 .prox>img,.prox>a,.prox>.hueco{box-shadow:0 4px 14px #0006,0 18px 44px #0008,0 36px 110px 10px #000b}
 /* la sombra del flyer cae sobre el fondo, no sobre las letras */
 .prox-t,.explora{position:relative;z-index:1}
+/* Proyectos: el mismo cerebro con sus dos rayas de Sesiones y Cronograma, con el mismo ancho */
+.proy .lona h1{margin-left:var(--borde);margin-right:var(--borde)}.cinta{container-type:inline-size;width:var(--enc);margin-left:calc((100% - var(--enc))/2)}.proy .lona:has(+.cinta){padding-bottom:clamp(8px,1.1vw,22px)}.cinta+.intro{margin-top:clamp(26px,2.6vw,52px)}

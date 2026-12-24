@@ -76,9 +76,11 @@ return{
  // se vuelve a leer al entrar a Cronograma si pasó más de un minuto
  pide(){if(id&&gid&&!va&&Date.now()-leida>6e4)va=trae().finally(()=>va=null)}}})();
 // hora, día y lugar en una línea; lo que falte no deja espacio
+// el cerebro con una raya a cada lado, debajo de los títulos
+const FILA=`<div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div>`;
 const cita=x=>`<div class="cita">${x.hora?`<p class="hora">${x.hora}</p>`:''}<p class="dia">${br(x.dia)}</p>${x.lugar?`<p class="lugar">${br(x.lugar)}</p>`:''}</div>`;
 function cronograma(){const fuera=(u,x)=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`;return `<div class="papel ses">${polvo}
-<main style="padding:clamp(34px,4vw,60px) var(--m) var(--aire)"><div class="enc crono"><h1 aria-label="Cronograma">${dib('CRONOGRAMA')}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div>
+<main style="padding:clamp(34px,4vw,60px) var(--m) var(--aire)"><div class="enc crono"><h1 aria-label="Cronograma">${dib('CRONOGRAMA')}</h1>${FILA}
 <h2 class="semestre">${CAL.semestre}</h2>
 <p class="intro">${CAL.intro}${CAL.guia?` ${fuera(CAL.guia[1],CAL.guia[0])}.`:''}</p>
 <p class="intro">Las sesiones serán</p>${cita(CAL)}
@@ -93,7 +95,7 @@ const PROYECTOS={
 'proyecto-divulgacion':{nombre:'Divulgación',titulo:'g:Divulgación',texto:null},
 'proyecto-senas':{nombre:'Señas',titulo:'g:Señas',texto:null}};
 function proyecto(id){const p=PROYECTOS[id];return `<main class="papel espacio proy">${polvo}
-<div class="lona"><h1 aria-label="${p.nombre}">${tt(p.titulo,560)}</h1></div>
+<div class="lona"><h1 aria-label="${p.nombre}">${tt(p.titulo,560)}</h1></div><div class="cinta">${FILA}</div>
 ${(p.texto||['Muy pronto contaremos aquí de qué trata este proyecto.']).map(x=>`<p class="intro">${x}</p>`).join('')}${p.equipo?`<ul class="equipo">${p.equipo.map(([n,c,f])=>`<li><div class="cara">${f?`<img src="${I['m-'+f]}" alt="" loading="lazy" decoding="async">`:`<span aria-hidden="true">${n.split(' ').slice(0,2).map(x=>x[0]).join('')}</span>`}<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="1"/></svg></div><b>${n}</b><i>${c}</i></li>`).join('')}</ul>`:'<p class="accion"><a class="boton" href="#participar">¿Cómo participar?</a></p>'}</main>`}
 function participar(){return `<main class="papel espacio proy">${polvo}
 <div class="lona"><h1 aria-label="¿Cómo participar?">${tt('g:¿Cómo|c:participar?',430)}</h1></div>
@@ -109,7 +111,7 @@ const muestra=(img,vid)=>window.VIDEOS[vid]?`<video muted loop playsinline prelo
 const CASA=window.CASA||'',propio=u=>!/^https?:/.test(u),abreJuego=u=>propio(u)?CASA+u+(ingles?'?lang=en':''):u;
 const juego=([k,,,u])=>`<a class="pres" href="${abreJuego(u)}" target="_blank" rel="noopener">${muestra('j-'+k,'j-'+k)}<span class="boton">Abrir el playground</span></a>`;
 function playgrounds(){return `<div class="papel espacio ses pg">${polvo}
-<main style="padding:clamp(34px,4vw,60px) 0 0"><header class="enc"><h1 aria-label="Playgrounds">${window.TITULO_JUEGOS}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div><p class="intro">A lo largo de la creación de las sesiones también son desarrolladas experiencias que ayudan a entender de manera didáctica los conceptos vistos, o se crean maneras de interactuar con los resultados de los productos creados. Aquí podrás encontrar distintos patios de juego que han resultado de estos esfuerzos.</p></header>
+<main style="padding:clamp(34px,4vw,60px) 0 0"><header class="enc"><h1 aria-label="Playgrounds">${window.TITULO_JUEGOS}</h1>${FILA}<p class="intro">A lo largo de la creación de las sesiones también son desarrolladas experiencias que ayudan a entender de manera didáctica los conceptos vistos, o se crean maneras de interactuar con los resultados de los productos creados. Aquí podrás encontrar distintos patios de juego que han resultado de estos esfuerzos.</p></header>
 <div class="catalogo">${JUEGOS.map(j=>`<section>${juego(j)}<h2>${j[1]}</h2><p>${j[2]}</p></section>`).join('')}</div></main></div>`}
 // un flyer horizontal llena la tarjeta vertical y muestra la parte elegida en «encuadre»
 const encuadre=s=>s.encuadre?` style="height:100%;object-fit:cover;object-position:${s.encuadre} 50%"`:'';
@@ -121,7 +123,7 @@ if(s){x={hora:s.hora,dia:fecha(s.fecha).replace(' ','|'),lugar:tr(s.lugar).repla
 else if(sigue){const S=window.RECESO.semana;x={hora:CAL.hora,dia:fecha(sigue[2]).replace(' ','|'),lugar:CAL.lugar,texto:S.texto};af=`<div class="hueco">${fondoLosa(1,S.tarjeta)}</div>`}
 return `<section class="prox"><div class="prox-t"><h2>Próxima sesión</h2>${cita(x)}${x.texto?`<p class="texto">${junta(tr(x.texto))}</p>`:''}</div>${af}</section>`}
 function sesiones(){return `<div class="papel ses">${polvo}
-<main style="padding:clamp(34px,4vw,60px) var(--m) var(--aire)"><header class="enc"><h1 aria-label="Sesiones">${dib('ENCABEZADO')}</h1><div class="fila"><i class="raya"></i><div class="cerebro">${L.cerebro}</div><i class="raya"></i></div><p class="intro">Semanalmente nos reunimos para aprender sobre deep learning y redes neuronales, en sesiones lideradas por estudiantes que nos cuentan lo que ellos mismos han aprendido en este proceso. Se preparan diapositivas interactivas, demostraciones de código y visualizaciones que son mostradas en las sesiones. Luego estas sesiones son grabadas y publicadas en nuestro <a href="https://www.youtube.com/@AtarraIAredesneuronales" target="_blank" rel="noopener">canal de YouTube</a>. Para cada sesión, un flyer único es preparado. Algunas sesiones también tienen su propio <a href="#playgrounds">playground</a>, una página interactiva para experimentar con lo visto. Aquí puedes encontrar los flyers, diapositivas, grabaciones y playgrounds de todas nuestras sesiones.</p><p class="intro">También encontrarás registros de charlas, eventos y experiencias especiales organizadas por el semillero.</p></header>
+<main style="padding:clamp(34px,4vw,60px) var(--m) var(--aire)"><header class="enc"><h1 aria-label="Sesiones">${dib('ENCABEZADO')}</h1>${FILA}<p class="intro">Semanalmente nos reunimos para aprender sobre deep learning y redes neuronales, en sesiones lideradas por estudiantes que nos cuentan lo que ellos mismos han aprendido en este proceso. Se preparan diapositivas interactivas, demostraciones de código y visualizaciones que son mostradas en las sesiones. Luego estas sesiones son grabadas y publicadas en nuestro <a href="https://www.youtube.com/@AtarraIAredesneuronales" target="_blank" rel="noopener">canal de YouTube</a>. Para cada sesión, un flyer único es preparado. Algunas sesiones también tienen su propio <a href="#playgrounds">playground</a>, una página interactiva para experimentar con lo visto. Aquí puedes encontrar los flyers, diapositivas, grabaciones y playgrounds de todas nuestras sesiones.</p><p class="intro">También encontrarás registros de charlas, eventos y experiencias especiales organizadas por el semillero.</p></header>
 ${bloqueProxima()}
 <div class="anteriores"><h2 class="sob">Sesiones anteriores</h2><div class="sem" role="group" aria-label="Semestre">${semestres().map(x=>`<button data-sem="${x}" aria-pressed="${x==sem}">${x}</button>`).join('')}</div></div><div class="rejilla" id="sesiones-lista">${rejilla()}</div></main></div>`}
 function detalle(id){const s=D.find(x=>x.id==id);if(!s)return sesiones();const k=D.indexOf(s),sig=D[k-1],ant=D[k+1],c=s.canvas;
@@ -217,14 +219,33 @@ function pinta(im){const luz=document.createElement('canvas'),c=luz.getContext('
  for(let i=0;i<AN*AL;i++){const L=.3*p[i*3]+.59*p[i*3+1]+.11*p[i*3+2],q=[0,1,2].map(k=>Math.max(0,L+(p[i*3+k]-L)*1.5)),M=Math.max(1,.3*q[0]+.59*q[1]+.11*q[2]),tope=74*(1-Math.exp(-M/52));
   const x=(i%AN+.5)/AN*2-1,y=((i/AN|0)+.5)/AL*2-1,r=Math.min(1,Math.hypot(x,y)),a=r<.3?1:.5+.5*Math.cos(Math.PI*(r-.3)/.7);
   for(let k=0;k<3;k++)D[i*4+k]=q[k]*tope/M;D[i*4+3]=255*a}
- c.putImageData(d,0,0);return luz}
+ luz.tinta=D.slice();c.putImageData(d,0,0);return luz}
+// Neblina: cada bastantes segundos, un pedazo de la luz elegido al azar se enciende apenas y se apaga, con sus mismos colores.
+// Se pinta una vez, muy pequeña, y solo se animan su opacidad y su posición; si no se ve, no hace nada
+const azar=(a,b)=>a+Math.random()*(b-a),suaviza=x=>(x=Math.min(1,Math.max(0,x)))*x*(3-2*x);
+function nubes(){const g=Float32Array.from({length:1024},Math.random),v=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),a=suaviza(x-X),b=suaviza(y-Y),q=(i,j)=>g[(j&31)*32+(i&31)];return(q(X,Y)*(1-a)+q(X+1,Y)*a)*(1-b)+(q(X,Y+1)*(1-a)+q(X+1,Y+1)*a)*b};return(x,y)=>v(x,y)*.6+v(x*2.1+7,y*2.1+3)*.28+v(x*4.3+1,y*4.3+9)*.12}
+function neblina(b,caja,luz){const T=luz.tinta,n=document.createElement('canvas'),c=n.getContext('2d');n.className='neblina';n.setAttribute('aria-hidden','true');n.width=AN;n.height=AL;b.append(n);let reloj=0,viva=null,ve=false,ux=9,uy=9;
+ const espera=(a,z)=>{clearTimeout(reloj);reloj=setTimeout(brota,azar(a,z))};
+ function brota(){reloj=0;if(!b.isConnected)return ojos.disconnect();if(!ve)return;if(document.hidden)return espera(6e3,12e3);
+  const r=luz.getBoundingClientRect(),f=caja.getBoundingClientRect();if(!r.width)return espera(6e3,12e3);let x,y;
+  // un sitio con color, que se vea en la pantalla, que no quede detrás del flyer ni junto al anterior
+  for(let k=0;k<60;k++){x=azar(.1,.9);y=azar(.1,.9);const j=((y*AL|0)*AN+(x*AN|0))*4,X=r.left+x*r.width,Y=r.top+y*r.height;
+   if(T[j+3]>90&&Math.max(T[j],T[j+1],T[j+2])>14&&X>0&&X<innerWidth&&Y>60&&Y<innerHeight&&!(X>f.left&&X<f.right&&Y>f.top&&Y<f.bottom)&&Math.hypot(x-ux,y-uy)>.22)break}
+  ux=x;uy=y;const ruido=nubes(),R=azar(.17,.27)*Math.min(r.width,1.5*r.height),an=azar(0,Math.PI),co=Math.cos(an),se=Math.sin(an),d=c.createImageData(AN,AL),D=d.data;
+  for(let j=0;j<AL;j++)for(let i=0;i<AN;i++){const o=(j*AN+i)*4,X=((i+.5)/AN-x)*r.width/R,Y=((j+.5)/AL-y)*r.height/R,h=Math.hypot((X*co+Y*se)/1.45,Y*co-X*se);if(h>1.6)continue;
+   const a=suaviza((1.05-h+(ruido(X*1.5+16,Y*1.5+16)-.5)*1.5)*.8),M=Math.max(1,.3*T[o]+.59*T[o+1]+.11*T[o+2]),g=Math.min(3,Math.min(112,M*1.55+20)/M);
+   D[o]=T[o]*g;D[o+1]=T[o+1]*g;D[o+2]=T[o+2]*g;D[o+3]=T[o+3]*a}
+  c.putImageData(d,0,0);const dx=azar(-2.2,2.2),dy=azar(-2.5,2.5);
+  viva=n.animate([{opacity:0,transform:`translate(${-dx}%,${-dy}%)`,easing:'cubic-bezier(.45,0,.55,1)'},{opacity:.6,offset:.45,easing:'cubic-bezier(.45,0,.55,1)'},{opacity:0,transform:`translate(${dx}%,${dy}%)`}],azar(8e3,11e3));
+  viva.onfinish=()=>{viva=null;if(ve)espera(9e3,2e4)}}
+ const ojos=new IntersectionObserver(e=>{ve=e.at(-1).isIntersecting;if(!ve){clearTimeout(reloj);reloj=0}else if(!viva&&!reloj)espera(4e3,9e3)});ojos.observe(caja)}
 return()=>document.querySelectorAll('.prox:not([data-luz])').forEach(b=>{b.dataset.luz='';const caja=$(':scope>img,:scope>a,:scope>.hueco',b);if(!caja)return;
  let im=caja.matches('img')?caja:$('img',caja);if(!im){const u=$('.losa',caja)?.style.backgroundImage.match(/url\(["']?(.+?)["']?\)/);if(!u)return;im=new Image;im.src=u[1]}
  const pon=()=>{if(!b.isConnected)return;const k=im.src+(im.style.objectPosition||'');let luz=hechas.get(k);if(!luz)try{hechas.set(k,luz=pinta(im))}catch{return}
-  luz.classList.remove('ve');b.append(luz);new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){luz.classList.add('ve');o.disconnect()}},{rootMargin:'0px 0px -25% 0px'}).observe(caja)};
+  luz.classList.remove('ve');b.append(luz);neblina(b,caja,luz);new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){luz.classList.add('ve');o.disconnect()}},{rootMargin:'0px 0px -25% 0px'}).observe(caja)};
  const va=()=>window.requestIdleCallback?requestIdleCallback(pon,{timeout:500}):setTimeout(pon,60);im.complete&&im.naturalWidth?va():im.addEventListener('load',va,{once:true})})})();
 function revela(ya){LUZ();const cols=innerWidth>1100?4:innerWidth>700?3:2;
- document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.equipo li,.proy .accion,.catalogo section,.contacto>.grande,.invita .barca,.datos li,.enc .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.prox>a,.hueco,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.cositas>*,.explora,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
+ document.querySelectorAll('.tarjeta,.lona .tt>i,.dos .tt>i,.prog .tt>i,.dos>.grande>*,.equipo li,.proy .accion,.catalogo section,.contacto>.grande,.invita .barca,.datos li,.fila .cerebro,.intro,.semestre,.tabla tbody tr,.prox h2,.cita,.prox .texto,.prox>img,.prox>a,.hueco,.anteriores,.lista li,.ficha:not(.sola)>*:not(.lado),.lado>.esquinas,.datos-ses>*,.sin-afiche>.esquinas,.medios section>*,.vecinas,.cositas>*,.explora,.esquinas.tres,.invita>*').forEach(e=>{if(e.classList.contains('rv'))return;
   const q=[...e.parentElement.children].indexOf(e);e.style.setProperty('--d',(e.matches('.tarjeta')?q%cols*.08:e.matches('.lista li')?Math.min(q,9)*.045:Math.min(q,4)*.1)+'s');e.classList.add('rv');
   if(ya&&e.getBoundingClientRect().top<innerHeight)e.classList.add('ve','ya');else ojo.observe(e.matches('.tt>i')?e.parentElement:e)})}
 // desplazamiento con inercia (Lenis, licencia MIT)
