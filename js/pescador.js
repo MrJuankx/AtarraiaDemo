@@ -288,18 +288,25 @@ void main(){
  }
  gl_FragColor=vec4(z,al);}`;
 // una textura con dos nubes de ruido suave que empalman por los bordes (rojo, verde) y dos ruidos blancos (azul, alfa)
-function ruido(){const n=256,r=P.azar(97),b=new Uint8Array(n*n*4);for(let ch=0;ch<2;ch++){const F=new Float32Array(n*n);let lo=9,hi=-9;for(const[g,p]of[[4,1],[8,.5],[16,.27],[32,.14]]){const G=Float32Array.from({length:g*g},r),k=g/n;for(let y=0;y<n;y++){const Y=y*k,j=Y|0,v=sv(Y-j),a=j*g,c=(j+1)%g*g;for(let x=0;x<n;x++){const X=x*k,i=X|0,u=sv(X-i),i2=(i+1)%g;F[y*n+x]+=p*mz(mz(G[a+i],G[a+i2],u),mz(G[c+i],G[c+i2],u),v)}}}for(const v of F){lo=Math.min(lo,v);hi=Math.max(hi,v)}F.forEach((v,i)=>b[i*4+ch]=255*(v-lo)/(hi-lo))}for(let i=0;i<n*n;i++){b[i*4+2]=r()*256;b[i*4+3]=r()*256}return b}
-let cv=null,gl=null,U=null,letras=null;
-function prepara(){if(cv)return;cv=document.createElement('canvas');cv.className='cielo-grano';try{gl=cv.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'})}catch{}if(!gl)return;
+// se calcula por pedazos cuando la página está desocupada (muele), para que al oprimir la nubecita ya esté
+function* ruido(){const n=256,r=P.azar(97),b=new Uint8Array(n*n*4);for(let ch=0;ch<2;ch++){const F=new Float32Array(n*n);let lo=9,hi=-9;for(const[g,p]of[[4,1],[8,.5],[16,.27],[32,.14]]){const G=Float32Array.from({length:g*g},r),k=g/n;for(let y=0;y<n;y++){if(y%32==0)yield;const Y=y*k,j=Y|0,v=sv(Y-j),a=j*g,c=(j+1)%g*g;for(let x=0;x<n;x++){const X=x*k,i=X|0,u=sv(X-i),i2=(i+1)%g;F[y*n+x]+=p*mz(mz(G[a+i],G[a+i2],u),mz(G[c+i],G[c+i2],u),v)}}}for(const v of F){lo=Math.min(lo,v);hi=Math.max(hi,v)}F.forEach((v,i)=>b[i*4+ch]=255*(v-lo)/(hi-lo))}yield;for(let i=0;i<n*n;i++){b[i*4+2]=r()*256;b[i*4+3]=r()*256}return b}
+let cv=null,gl=null,U=null,letras=null,grano=null,muela=ruido();
+const muele=()=>{if(grano)return true;const{value,done}=muela.next();if(done){grano=value;muela=null}return done};
+const lienzo2=()=>{const c=document.createElement('canvas');c.className='cielo-grano';return c};
+function prepara(){if(cv)return;cv=lienzo2();try{gl=cv.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'})}catch{}if(!gl)return;
  const pr=gl.createProgram();for(const[k,x]of[[gl.VERTEX_SHADER,VERT],[gl.FRAGMENT_SHADER,gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision?FRAG:FRAG.replace('highp','mediump')]]){const s=gl.createShader(k);gl.shaderSource(s,x);gl.compileShader(s);gl.attachShader(pr,s)}gl.linkProgram(pr);
- if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getAttachedShaders(pr).map(s=>gl.getShaderInfoLog(s)).join('\n'));const v=cv;cv=v.cloneNode();gl=null;return}
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getAttachedShaders(pr).map(s=>gl.getShaderInfoLog(s)).join('\n'));cv=lienzo2();gl=null;return}
  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'v');const v=gl.getAttribLocation(pr,'v');gl.enableVertexAttribArray(v);gl.vertexAttribPointer(v,2,gl.FLOAT,false,0,0);
  U={};for(const k of 'RDCtLAGKHBSNMQ')U[k]=gl.getUniformLocation(pr,k);
  const pega=(i,rep)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const e of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,e,gl.LINEAR);for(const e of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,e,rep?gl.REPEAT:gl.CLAMP_TO_EDGE)};
- pega(0,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,ruido());pega(1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));pega(2);gl.uniform1i(U.N,0);gl.uniform1i(U.M,1);gl.uniform1i(U.Q,2);
- cv.addEventListener('webglcontextlost',()=>{cv.remove();cv=gl=null})}
+ pega(0,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,(()=>{while(!muele());return grano})());pega(1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));pega(2);gl.uniform1i(U.N,0);gl.uniform1i(U.M,1);gl.uniform1i(U.Q,2);
+ const este=cv;cv.addEventListener('webglcontextlost',()=>{if(cv==este)respaldo()})}
+// la tarjeta gráfica soltó el dibujo (poca memoria) o no alcanza: se sigue con el cielo sencillo, en el mismo punto de la escena
+function respaldo(){const v=cv;gl=null;if(!v.parentNode){cv=null;return}cv=lienzo2();cv.width=v.width;cv.height=v.height;v.replaceWith(cv)}
+// al terminar la escena se devuelve la memoria; el programa ya compilado queda listo por si se repite
+function descansa(){if(!cv)return;letras=null;if(!gl||gl.isContextLost()){cv=gl=null;return}cv.width=cv.height=1;for(const i of [1,2]){gl.activeTexture(gl.TEXTURE0+i);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))}}
 // las letras tal como están en la portada en este momento
-function leeLetras(E){const V=document.querySelector('#vivo');E.letrasH=0;letras=null;if(!V||V.classList.contains('oculto'))return;const J=[...V.querySelectorAll('path')],alto=Math.min(E.H,Math.ceil(Math.max(...J.map(p=>{const b=p.getBBox();return b.y+b.height}))+6)),k=Math.min(2,E.d);if(!(alto>20))return;
+function leeLetras(E){const V=document.querySelector('#vivo');E.letrasH=0;letras=null;if(!V||V.classList.contains('oculto'))return;window.ASIENTA&&ASIENTA();const J=[...V.querySelectorAll('path')],alto=Math.min(E.H,Math.ceil(Math.max(...J.map(p=>{const b=p.getBBox();return b.y+b.height}))+6)),k=Math.min(2,E.d);if(!(alto>20))return;
  const c=document.createElement('canvas');c.width=Math.round(E.W*k);c.height=Math.round(alto*k);const x=c.getContext('2d');x.scale(c.width/E.W,c.height/alto);for(const p of J)x.fill(new Path2D(p.getAttribute('d')));letras=J.map(p=>new Path2D(p.getAttribute('d')));E.letrasH=alto;
  if(gl){gl.activeTexture(gl.TEXTURE1);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   const w=Math.min(1100,Math.round(E.W)),h=Math.max(8,Math.round(alto*w/E.W));gl.activeTexture(gl.TEXTURE2);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,hondura(c,w,h));gl.pixelStorei(gl.UNPACK_ALIGNMENT,4)}}
@@ -307,7 +314,7 @@ function leeLetras(E){const V=document.querySelector('#vivo');E.letrasH=0;letras
 function hondura(c,w,h){const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');x.drawImage(c,0,0,w,h);const P=x.getImageData(0,0,w,h).data,F=new Float32Array(w*h),r2=Math.SQRT2;for(let i=0;i<F.length;i++)F[i]=P[i*4+3]>127?1e4:0;
  const pasa=(i,j,k)=>{if(F[j]+k<F[i])F[i]=F[j]+k};let m=1;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(F[i]){pasa(i,i-1,1);pasa(i,i-w,1);pasa(i,i-w-1,r2);pasa(i,i-w+1,r2)}}
  for(let y=h-2;y>0;y--)for(let x=w-2;x>0;x--){const i=y*w+x;if(F[i]){pasa(i,i+1,1);pasa(i,i+w,1);pasa(i,i+w+1,r2);pasa(i,i+w-1,r2);if(F[i]<1e3&&F[i]>m)m=F[i]}}return Uint8Array.from(F,f=>Math.min(255,f/m*255))}
-function mide(E){const d=Math.min(E.d,1.75,Math.sqrt(2.9e6/(E.W*E.H)))*(E.tope<1.6?.75:1);E.dc=d;cv.width=Math.round(E.W*d);cv.height=Math.round(E.H*d);if(gl)gl.viewport(0,0,cv.width,cv.height)}
+function mide(E){const d=Math.min(E.d,1.75,Math.sqrt(2.9e6/(E.W*E.H)))*E.cal;E.dc=d;cv.width=Math.max(1,Math.round(E.W*d));cv.height=Math.max(1,Math.round(E.H*d));if(gl)gl.viewport(0,0,cv.width,cv.height)}
 
 /* ---------- la subida. Todo en fracciones del alto de la ventana, desde abajo */
 const F=T.formada,V=T.vuelve,LETRAS=[T.cae-.5,3.5]; // cuándo empieza la luz a comerse las letras y cuánto tarda
@@ -326,7 +333,7 @@ function pinta(E,t,sol){const K=(t-LETRAS[0])/LETRAS[1],W=E.W,H=E.H;
  const c=cv.getContext('2d'),k=cv.width/W,y=H*(1-nivel(t));c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);const g=c.createLinearGradient(0,y,0,y+H*.3);g.addColorStop(0,'#fdc22400');g.addColorStop(1,'#fdc224');c.fillStyle=g;c.fillRect(0,y,W,H*2);
  if(sol.y-sol.r*1.4<H){c.globalAlpha=.55;c.fillStyle='#ffd15a';c.beginPath();c.arc(sol.x,sol.y,sol.r*1.27,0,TAU);c.fill();c.globalAlpha=1;c.fillStyle='#ffe9b3';c.beginPath();c.arc(sol.x,sol.y,sol.r,0,TAU);c.fill()}
  if(letras&&K<1){c.globalAlpha=1-sv(K);c.save();c.beginPath();c.rect(0,y+H*.17,W,H*2);c.clip();c.fillStyle='#000a1d';for(const p of letras)c.fill(p);c.restore();c.globalAlpha=1}}
-P.CIELO={prepara,mide,leeLetras,pinta,nivel,frente,brillo,chispa,get lienzo(){return cv},get listo(){return !!gl}}
+P.CIELO={prepara,muele,respaldo,descansa,mide,leeLetras,pinta,nivel,frente,brillo,chispa,get lienzo(){return cv},get listo(){return !!gl}}
 })();
 /* La escena: el dorado sube, el sol sale detrás de las letras, y el pescador, la barca y la red quedan en silueta. Cuando la red se
    congela, el sol se pone, vuelve la noche y la silueta se enciende con los colores del logo */
@@ -361,16 +368,23 @@ P.ESCENA={entra(){CH.length=0;r=azar(11)},pinta(E,c,t,h){const S=sol(E,t);P.CIEL
 (()=>{
 const P=window.PESCA,{T,lim,mz,svv,CIELO,ESCENA}=P,$=(s,e=document)=>e.querySelector(s),B=document.body;
 const cuerpo=document.createElement('button');cuerpo.type='button';cuerpo.id='nubecita';
+// su propio recuadro, del tamaño de la portada: así el navegador sabe que nada de lo que flota ahí tapa el resto de la página
+const aire=document.createElement('div');aire.className='aire';aire.append(cuerpo);
 cuerpo.innerHTML=`<svg viewBox="0 0 126 92" aria-hidden="true"><g class="n"><path class="relleno" d="M31 63C18 64 8 57 9 47C10 38 18 33 26 34C27 21 38 11 52 12C63 12 72 18 76 27C87 22 101 28 102 41C112 41 119 48 117 56C115 63 107 65 98 64C76 66 52 65 31 63Z"/><g class="cara"><path class="ojo" d="M49 43v5"/><path class="ojo" d="M70 43v5"/><path class="boca" d="M54.500 50C57.500 54 62 54 65 50"/></g></g><g class="lluvia"><path pathLength="1" d="M42 70L38 80"/><path pathLength="1" d="M62 72L58 84"/><path pathLength="1" d="M83 70L79 80"/></g></svg>`;
 // flota sin prisa (unos 9 px por segundo) por toda la portada, en una curva cerrada que tarda varios minutos. Cada visita empieza en un punto distinto, a la vista
 let rumbo=null,lugar=null;
-function flota(){const p=cuerpo.parentNode;if(!p)return;const W=p.clientWidth,H=Math.min(p.clientHeight,innerHeight*1.2),w=cuerpo.offsetWidth,h=w*.73,ax=(W-w)/2-Math.max(10,W*.035),y0=84,ay=(H-24-h-y0)/2;if(lugar&&lugar.W==W&&Math.abs(lugar.H-H)<140&&rumbo.playState=='running'&&lugar.p==p)return;
+function flota(){const p=aire.parentNode;if(!p||!cuerpo.offsetWidth)return;const W=p.clientWidth,H=Math.min(p.clientHeight,innerHeight*1.2),w=cuerpo.offsetWidth,h=w*.73,ax=(W-w)/2-Math.max(10,W*.035),y0=84,ay=(H-24-h-y0)/2;if(lugar&&lugar.W==W&&Math.abs(lugar.H-H)<140&&rumbo.playState=='running'&&lugar.p==p)return;
  const tau=Math.PI*2,sitio=u=>[(W-w)/2+ax*Math.sin(tau*u),y0+ay*(1+.8*Math.sin(tau*2*u+.9)+.2*Math.sin(tau*5*u))],dura=tau*Math.max(ax,ay*1.9)/9*1e3,N=240;
  let u=lugar?(rumbo.currentTime/lugar.dura)%1:0;if(!lugar){const caja=p.getBoundingClientRect(),tapa=['.titulo','.lema','.pescador','.mandos'].map(s=>$(s,p)).filter(Boolean).map(e=>e.getBoundingClientRect());for(let i=0;i<40;i++){u=Math.random();const[x,y]=sitio(u);if(!tapa.some(r=>x+w>r.left-caja.left-8&&x<r.right-caja.left+8&&y+h>r.top-caja.top-8&&y<r.bottom-caja.top+8))break}}
  rumbo?.cancel();rumbo=cuerpo.animate(Array.from({length:N+1},(_,i)=>{const[x,y]=sitio(i/N);return{transform:`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`}}),{duration:dura,iterations:Infinity});rumbo.currentTime=u*dura;lugar={W,H,dura,p}}
 addEventListener('resize',flota);
 // la nubecita vive en la portada: pagina.js la pone cada vez que la arma
-P.pon=p=>{cuerpo.setAttribute('aria-label',tr('Una nubecita'));if(cuerpo.parentNode!=p){p.prepend(cuerpo);flota()}};
+P.pon=p=>{cuerpo.setAttribute('aria-label',tr('Una nubecita'));if(aire.parentNode!=p){p.prepend(aire);aire.classList.remove('lejos');flota();ojos.disconnect();ojos.observe(p)}};
+// fuera de la pantalla no hace nada; a la vista, parpadea cada tanto
+const ojos=new IntersectionObserver(e=>{const si=e[e.length-1].isIntersecting;aire.classList.toggle('lejos',!si);if(!rumbo)return;if(si){rumbo.play();flota()}else rumbo.pause()},{rootMargin:'-20px 0px'});
+setInterval(()=>{if(document.hidden||!aire.isConnected||aire.classList.contains('lejos'))return;cuerpo.classList.add('pestanea');setTimeout(()=>cuerpo.classList.remove('pestanea'),340)},4600);
+// el ruido del cielo se muele de a poquitos, cuando no hay nada más que hacer
+{const rato=window.requestIdleCallback||(f=>setTimeout(f,60)),sigue=q=>{let ya;do ya=CIELO.muele();while(!ya&&q&&q.timeRemaining()>8);if(!ya)rato(sigue)};setTimeout(()=>rato(sigue),2500)}
 
 let E=null; // la función en curso
 const VISTA=[277,515,1445,970];
@@ -379,15 +393,27 @@ const mezclaCam=(a,b,u)=>({k:Math.exp(mz(Math.log(a.k),Math.log(b.k),u)),x:mz(a.
 // encuadre general: calma, primer lanzamiento (se abre para que quepan el vuelo y la caída) y segundo (sobre la red)
 function encuadre(t,W,H){const k=Math.min(W*.46/1445,H*.62/970,1)*(W<700?1.62:1),y=H*(W<700?.5:.51),kl=Math.min(k*.96,W*.94/2330,H*.5/900),A={k,x:W/2,y},L={k:kl,x:W/2-kl*(W<700?300:330),y:Math.min(y+H*.03,H-kl*860)},Z={k:k*1.08,x:W/2-k*(W<700?60:120),y:y+k*70};
  let c=mezclaCam(A,L,svv((t-T.suelta+1.15)/1.5));c=mezclaCam(c,A,svv((t-T.jala-1)/2));return mezclaCam(c,Z,svv((t-T.suelta2+.35)/1.7))}
+// mientras corre la escena, el dedo y la rueda no mueven la página; por fuera de ella estos avisos no existen, porque frenan el scroll
+const quieto=ev=>{ev.preventDefault();ev.stopImmediatePropagation()},ata=si=>{for(const n of ['wheel','touchmove'])(si?addEventListener:removeEventListener)(n,quieto,{passive:false,capture:true})};
 function corre(){if(E)return;const logo=$('.portada .pescador');if(!logo)return;CIELO.prepara();
- if(scrollY>2)scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('scroll'));
+ const bajada=scrollY>2;if(bajada)scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('scroll'));
  const mar=document.createElement('div');mar.className='mar';mar.setAttribute('aria-hidden','true');mar.innerHTML='<canvas class="obra"></canvas>';if(CIELO.lienzo)mar.prepend(CIELO.lienzo);const salta=document.createElement('button');salta.type='button';salta.className='salta';salta.textContent=tr('Saltar');
- const cv=$('.obra',mar),c=cv.getContext('2d');E={mar,cv,c,salta,W:0,H:0,d:1,antes:0,suma:0,n:0,reloj:0,logo,fin:false};
- P.reinicia();mide();ESCENA.entra(E);cuadro(0);B.append(mar,salta);B.classList.add('pesca');cuerpo.classList.add('llueve');
- E.id=requestAnimationFrame(function q(ah){if(!E)return;const dt=E.antes?Math.min(.05,(ah-E.antes)/1000):1/60;vigila(ah-E.antes);E.antes=ah;cuadro(dt);if(E)E.id=requestAnimationFrame(q)});setTimeout(()=>E&&salta.classList.add('ve'),3300)}
+ const cv=$('.obra',mar),c=cv.getContext('2d');E={mar,cv,c,salta,W:0,H:0,d:1,cal:1,igual:0,antes:0,ritmo:[],reloj:0,logo};
+ P.reinicia();mide();ESCENA.entra(E);cuadro(0);ata(true);B.append(mar,salta);B.classList.add('pesca');cuerpo.classList.add('llueve');
+ // si algo falla a mitad de camino, la escena se cierra y la página vuelve: nunca se queda congelada
+ E.id=requestAnimationFrame(function q(ah){if(!E)return;try{const ms=E.antes?ah-E.antes:0;if(ms)vigila(ms);E.antes=ah;cuadro(ms?Math.min(.1,Math.max(0,ms/1000)):1/60)}catch(er){console.warn(er);return acaba()}if(E)E.id=requestAnimationFrame(q)});
+ const esta=E;setTimeout(()=>E==esta&&salta.classList.add('ve'),3300);setTimeout(()=>E==esta&&!document.hidden&&acaba(),6e4);setTimeout(()=>E==esta&&!E.regreso&&descansa(true),950);
+ // si la página iba más abajo, el título apenas viene volviendo a su tamaño: las letras se leen otra vez cuando llega
+ if(bajada)setTimeout(()=>E==esta&&!E.tapadas&&CIELO.lienzo&&CIELO.leeLetras(E),700)}
+// lo demás de la portada descansa mientras no se ve
+const descansa=si=>{const G=window.GRAFO;if(G&&G.listo)G.pausa(si)};
 // si el equipo no alcanza, baja la resolución del dibujo
-function vigila(ms){if(!E.antes||ms>200)return;E.suma+=ms;if(++E.n<40)return;if(E.suma/E.n>21&&E.tope>1){E.tope=Math.max(1,E.tope*.75);mide()}E.suma=E.n=0}
-function mide(){if(!E)return;const W=document.documentElement.clientWidth,H=innerHeight,otro=W!=E.W||H!=E.H;E.tope??=2;E.W=W;E.H=H;E.d=Math.min(devicePixelRatio||1,E.tope,Math.sqrt(3.8e6/(W*H)));E.cv.width=Math.round(W*E.d);E.cv.height=Math.round(H*E.d);E.casa=camLogo();if(CIELO.lienzo){CIELO.mide(E);if(otro){CIELO.leeLetras(E);if(E.oculto)for(const ms of [250,900])setTimeout(()=>E&&CIELO.lienzo&&CIELO.leeLetras(E),ms)}}}
+// (la mitad de los últimos cuadros tardó más de lo debido) y, si ni así, cambia el cielo por el sencillo
+function vigila(ms){const R=E.ritmo;R.push(ms);if(R.length<14)return;const m=R.sort((a,b)=>a-b)[7];E.ritmo=[];if(m<21||E.regreso||E.basta)return;
+ // con el ahorro de batería algunas pantallas van a 30 cuadros por su cuenta: si bajar la resolución no cambia nada, se devuelve
+ if(E.m&&m<37&&m>E.m*.9&&++E.igual>1){E.cal=1;E.tope=2;E.basta=true;return mide()}E.m=m;const f=Math.max(.55,Math.sqrt(17/m));
+ if(E.cal>.36||E.tope>1){E.cal=Math.max(.35,E.cal*f);E.tope=Math.max(1,E.tope*f);mide()}else if(m>45&&CIELO.listo){CIELO.respaldo();mide()}}
+function mide(){if(!E||!$('.portada .pescador svg'))return;const W=document.documentElement.clientWidth,H=innerHeight,otro=W!=E.W||H!=E.H;E.tope??=2;E.W=W;E.H=H;E.d=Math.min(devicePixelRatio||1,E.tope,Math.sqrt(3.8e6/(W*H)));E.cv.width=Math.round(W*E.d);E.cv.height=Math.round(H*E.d);E.casa=camLogo();if(CIELO.lienzo){CIELO.mide(E);if(otro){CIELO.leeLetras(E);if(E.oculto)for(const ms of [250,900])setTimeout(()=>E&&CIELO.lienzo&&CIELO.leeLetras(E),ms)}}}
 addEventListener('resize',mide);
 function cuadro(dt){const{c,W,H,d}=E;P.avanza(dt);E.reloj+=dt;const t=P.t;
  // cámara: del logo en su sitio al escenario, y al final de vuelta
@@ -401,15 +427,15 @@ function cuadro(dt){const{c,W,H,d}=E;P.avanza(dt);E.reloj+=dt;const t=P.t;
  if(t>T.cae-.6&&!E.tapadas){E.tapadas=true;B.classList.add('sin-letras')}
  if(t>T.llega-.8&&!E.regreso){E.regreso=true;regresa()}
  if(t>=T.llega+.25)acaba()}
-function regresa(){B.classList.add('regresa');B.classList.toggle('con-letras',B.classList.contains('sin-letras'));B.classList.remove('pesca','sin-letras');cuerpo.classList.remove('llueve');setTimeout(()=>B.classList.remove('regresa','con-letras'),1900)}
-function acaba(){if(!E||E.fin)return;E.fin=true;cancelAnimationFrame(E.id);const x=E;x.logo.style.visibility='';if(!x.regreso)regresa();x.salta.remove();x.mar.classList.add('sevaa');setTimeout(()=>x.mar.remove(),x.regreso?260:620);E=null}
-for(const n of ['pointerenter','pointerdown','focus'])cuerpo.addEventListener(n,()=>CIELO.prepara());
-cuerpo.addEventListener('click',corre);
+function regresa(){descansa(false);B.classList.add('regresa');B.classList.toggle('con-letras',B.classList.contains('sin-letras'));B.classList.remove('pesca','sin-letras');cuerpo.classList.remove('llueve');setTimeout(()=>B.classList.remove('regresa','con-letras'),1900)}
+function acaba(){if(!E)return;const x=E;E=null;cancelAnimationFrame(x.id);ata(false);x.logo.style.visibility='';if(!x.regreso)regresa();x.salta.remove();x.mar.classList.add('sevaa');setTimeout(()=>{x.mar.remove();if(!E){x.cv.width=x.cv.height=1;CIELO.descansa()}},x.regreso?260:620)}
+// con el mouse o el teclado se prepara al acercarse; con el dedo, solo al oprimirla: al bajar la página es fácil rozarla
+cuerpo.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')CIELO.prepara()});cuerpo.addEventListener('focus',()=>{if(cuerpo.matches(':focus-visible'))CIELO.prepara()});
+cuerpo.addEventListener('click',()=>{try{corre()}catch(er){console.warn(er);acaba()}});
 B.addEventListener('click',ev=>{if(ev.target.closest('.salta'))acaba()});
 addEventListener('keydown',ev=>{if(!E)return;if(ev.key=='Escape')acaba();else if(/^(Arrow|Page|Home|End| )/.test(ev.key))ev.preventDefault()},{capture:true});
-for(const n of ['wheel','touchmove'])addEventListener(n,ev=>{if(E){ev.preventDefault();ev.stopImmediatePropagation()}},{passive:false,capture:true});
 addEventListener('hashchange',()=>E&&acaba());
 document.addEventListener('visibilitychange',()=>{if(E)E.antes=0});
 // para las pruebas: parar en un instante exacto
-P.prueba={corre,para(){cancelAnimationFrame(E.id)},hasta(t){while(E&&P.t<t-1e-6&&!E.fin)cuadro(Math.min(1/60,t-P.t+1e-4))},get E(){return E},cuadro};
+P.prueba={corre,para(){cancelAnimationFrame(E.id)},hasta(t){while(E&&P.t<t-1e-6)cuadro(Math.min(1/60,t-P.t+1e-4))},get E(){return E},cuadro};
 })();

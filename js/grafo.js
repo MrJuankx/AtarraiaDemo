@@ -29,15 +29,18 @@ float a=v.a;
 #endif
 gl_FragColor=vec4(v.rgb*a,a);}`;
 const lienzo=document.createElement('canvas');lienzo.className='grafo';lienzo.setAttribute('aria-hidden','true');
-let gl=null,P=null,W=0,H=0,esc=1,cuadros=null;
+let gl=null,P=null,PAR=null,roto=false,pausado=false,W=0,H=0,esc=1,cuadros=null;
 // nivel de detalle: 0 completo; 1 y 2, menos resolución y menos líneas; 3, además a 30 cuadros por segundo; 4, quieto salvo que lo giren
 const dedo=matchMedia('(pointer:coarse)').matches;let nivel=(navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=2?1:0;try{nivel=Math.max(nivel,+sessionStorage.getItem('atarraia-nivel')||0)}catch{}
 const LINEAS=[1,.7,.45,.45,.45],DENS=()=>Math.min(devicePixelRatio||1,[dedo?1.75:2,1.25,1,1,1][nivel]);
-function programa(d){const h=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,d+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(o));return o},g=gl.createProgram();gl.attachShader(g,h(gl.VERTEX_SHADER,VS));gl.attachShader(g,h(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(g,0,'p');gl.bindAttribLocation(g,1,'c');gl.linkProgram(g);const u={};for(const k of ['R','E','T','K','U','Y'])u[k]=gl.getUniformLocation(g,k);gl.useProgram(g);gl.uniform3fv(u.K,COLORES.flat());gl.uniform3fv(u.Y,CREMA);return{g,u}}
+function programa(d){const h=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,d+s);gl.compileShader(o);return o},g=gl.createProgram();gl.attachShader(g,h(gl.VERTEX_SHADER,VS));gl.attachShader(g,h(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(g,0,'p');gl.bindAttribLocation(g,1,'c');gl.linkProgram(g);return{g,u:null}}
+// los programas se compilan por su lado, sin detener la página: mientras no estén, no se dibuja
+function compilados(){if(P[0].u)return true;if(gl.isContextLost()||PAR&&P.some(p=>!gl.getProgramParameter(p.g,PAR.COMPLETION_STATUS_KHR)))return false;
+ for(const p of P){if(!gl.getProgramParameter(p.g,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(p.g));roto=true;return false}const u=p.u={};for(const k of ['R','E','T','K','U','Y'])u[k]=gl.getUniformLocation(p.g,k);gl.useProgram(p.g);gl.uniform3fv(u.K,COLORES.flat());gl.uniform3fv(u.Y,CREMA)}return true}
 function monta(){const op={alpha:true,depth:false,stencil:false,antialias:(devicePixelRatio||1)<1.5&&nivel<2,premultipliedAlpha:true,powerPreference:'low-power'};gl=lienzo.getContext('webgl',{...op,failIfMajorPerformanceCaveat:true});
  // sin tarjeta gráfica el dibujo lo hace el procesador: se arranca con el nivel más liviano que aún se mueve
  if(!gl){nivel=Math.max(nivel,3);gl=lienzo.getContext('webgl',op)}if(!gl)return false;const inf=gl.getExtension('WEBGL_debug_renderer_info');if(inf&&/swiftshader|llvmpipe|basic render/i.test(gl.getParameter(inf.UNMASKED_RENDERER_WEBGL)))nivel=Math.max(nivel,3);
- P=[programa(''),programa('#define PUNTO\n')];const b=t=>{const o=gl.createBuffer();gl.bindBuffer(t,o);return o};b(gl.ARRAY_BUFFER);gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,8,0);gl.vertexAttribPointer(1,2,gl.UNSIGNED_BYTE,false,8,6);
+ PAR=gl.getExtension('KHR_parallel_shader_compile');P=[programa(''),programa('#define PUNTO\n')];const b=t=>{const o=gl.createBuffer();gl.bindBuffer(t,o);return o};b(gl.ARRAY_BUFFER);gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,8,0);gl.vertexAttribPointer(1,2,gl.UNSIGNED_BYTE,false,8,6);
  cuadros=b(gl.ELEMENT_ARRAY_BUFFER);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,A,gl.STATIC_DRAW);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.disable(gl.DITHER);W=0;return true}
 const listo=monta();
 lienzo.addEventListener('webglcontextlost',e=>{e.preventDefault();para()});lienzo.addEventListener('webglcontextrestored',()=>{if(monta())anda()});
@@ -57,18 +60,22 @@ function dibuja(){const c=camara(),d=esc,k=Math.min(1.5,Math.max(.75,Math.min(W,
  pon(P[0],0,alfa);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,cuadros);gl.drawElements(gl.LINES,n*2,gl.UNSIGNED_SHORT,0);
  pon(P[1],Math.max(1.7,(W<700?1.75:2.35)*k*d*Math.pow(zoom,.6)),0);gl.drawArrays(gl.POINTS,0,N)}
 // si el equipo no alcanza, baja solo el nivel de detalle
-let suma=0,cuantos=0;
-function cuida(ms){if(ms>120){suma=cuantos=0;return}suma+=ms;if(++cuantos<50)return;const m=suma/cuantos;suma=cuantos=0;if(m>(nivel>2?48:23)&&nivel<4){nivel++;W=0;try{sessionStorage.setItem('atarraia-nivel',nivel)}catch{}}}
-function paso(ah){id=0;if(!visible||!encendido&&luz<.01||document.hidden)return;const ms=ah-antes;if(ms<(nivel>2?30:10.5)||nivel&&ah<bajando){id=requestAnimationFrame(paso);return}antes=ah;const dt=Math.min(.05,ms/1000);if(nace>1.3&&!agarrado)cuida(ms);else suma=cuantos=0;
+// (se mira el cuadro del medio de cada tanda, para que un tropiezo suelto no cuente)
+let tanda=[],previo=0,igual=0,basta=false;
+function cuida(ms){if(basta)return;tanda.push(ms);if(tanda.length<(ms>90?12:32))return;const m=tanda.sort((a,b)=>a-b)[tanda.length>>1];tanda=[];
+ // hay pantallas que con el ahorro de batería van a 30 cuadros por su cuenta: si bajar el detalle no cambia nada, se devuelve casi todo
+ if(previo&&m<37&&m>previo*.9&&++igual>1){nivel=1;basta=true;W=0;try{sessionStorage.setItem('atarraia-nivel',1)}catch{}return}
+ if(m>(nivel>2?48:23)&&nivel<4){previo=m;nivel=Math.min(4,nivel+(m>60?2:1));W=0;try{sessionStorage.setItem('atarraia-nivel',nivel)}catch{}}}
+function paso(ah){id=0;if(!visible||pausado||roto||!encendido&&luz<.01||document.hidden)return;const ms=ah-antes;if(ms<(nivel>2?30:10.5)||!compilados()){id=requestAnimationFrame(paso);return}if((nivel||dedo)&&ah<bajando){reposo=setTimeout(anda,Math.max(30,bajando-ah));return}antes=ah;const dt=Math.min(.05,ms/1000);if(nace>1.3&&!agarrado&&seguidos++>3)cuida(ms);else tanda=[];
  reloj+=dt;nace=Math.min(1.4,nace+dt*.62);luzM=encendido?(cercaM?1:.66):0;luz=suaviza(luz,luzM,dt,4);cerca=suaviza(cerca,cercaM,dt,3);color=suaviza(color,colorM,dt,4);zoom=suaviza(zoom,zoomM,dt,11);ox=suaviza(ox,oxM,dt,11);oy=suaviza(oy,oyM,dt,11);if(Math.abs(color-colorM)<.002)color=colorM;
  if(!agarrado){az+=((nivel>3?0:.085/Math.pow(Math.max(1,zoom),.8))+vaz)*dt;el+=vel*dt;const f=Math.exp(-dt*2.2);vaz*=f;vel*=f;if(nivel<4)el=suaviza(el,.2+.1*Math.sin(reloj*.13),dt,.35)}el=Math.max(-1.3,Math.min(1.3,el));
  if(!W)mide();dibuja();if(elegido>=0)coloca();
  if(nivel>3&&nace>=1.4&&!agarrado&&Math.abs(luz-luzM)<.01&&Math.abs(cerca-cercaM)<.01&&Math.abs(zoom-zoomM)+Math.abs(ox-oxM)+Math.abs(oy-oyM)<.004&&color==colorM&&Math.abs(vaz)+Math.abs(vel)<.02)return;id=requestAnimationFrame(paso)}
-function anda(){if(!id&&listo&&visible&&!gl.isContextLost()){antes=performance.now()-16;id=requestAnimationFrame(paso)}}
-// mientras la página baja, en equipos modestos el grafo espera: toda la potencia es para el scroll
-let bajando=0;addEventListener('scroll',()=>{if(visible)bajando=performance.now()+120},{passive:true});
-function para(){cancelAnimationFrame(id);id=0}
-new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;suma=cuantos=0;visible?anda():(para(),elige(-1))},{rootMargin:'-60px 0px 0px'}).observe(lienzo);document.addEventListener('visibilitychange',()=>{suma=cuantos=0;anda()});new ResizeObserver(()=>{W=0;anda()}).observe(lienzo);
+function anda(){clearTimeout(reposo);if(!id&&listo&&visible&&!pausado&&!roto&&!gl.isContextLost()){antes=performance.now()-16;seguidos=0;id=requestAnimationFrame(paso)}}
+// mientras la página baja, en celulares y equipos modestos el grafo espera: toda la potencia es para el scroll
+let bajando=0,reposo=0,seguidos=0;addEventListener('scroll',()=>{if(visible)bajando=performance.now()+120},{passive:true});
+function para(){cancelAnimationFrame(id);clearTimeout(reposo);id=0}
+new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;tanda=[];visible?anda():(para(),elige(-1))},{rootMargin:'-60px 0px 0px'}).observe(lienzo);document.addEventListener('visibilitychange',()=>{tanda=[];anda()});new ResizeObserver(()=>{W=0;anda()}).observe(lienzo);
 /* Al acercarse a un punto se ve el dígito que representa y los que tiene por vecinos */
 const muestra=document.createElement('div');muestra.className='digitos';muestra.setAttribute('aria-hidden','true');const hojas={};let casillas=[];
 const hoja=k=>hojas[k]||(hojas[k]=new Promise((si,no)=>{const i=new Image();i.onload=()=>si(i);i.onerror=no;i.src=window.DIGITOS[k]}));
@@ -91,6 +98,9 @@ const topa=v=>{const l=Math.max(0,zoomM-1)*.95;return Math.max(-l,Math.min(l,v))
 return{listo,lienzo,muestra,
  // los círculos van sueltos en el body, por encima del título, para que siempre se vean completos
  pon(donde){donde.prepend(lienzo);document.body.append(muestra);W=0;zoom=zoomM=1;ox=oxM=oy=oyM=0},
+ // la escena del pescador lo detiene mientras lo tapa
+ // y mientras el título viaja, en celulares y equipos modestos, espera
+ espera(){bajando=performance.now()+120},pausa(si){pausado=si;si?para():anda()},
  enciende(si){encendido=si;if(!si)elige(-1);anda()},colorea(si){colorM=si?1:0;if(elegido>=0){const i=elegido;elegido=-1;elige(i)}anda()},solo(si){cercaM=si?1:0;anda()},
  toma(){agarrado=true;vaz=vel=0;anda()},gira(dx,dy,dt){const k=3.2/Math.min(W||1,H*1.4||1)/Math.pow(Math.max(1,zoom),.7),a=dx*k,b=dy*k;az+=a;el+=b;if(dt>0){const s=Math.min(1,dt/60);vaz+=(a/dt*1000-vaz)*s;vel+=(b/dt*1000-vel)*s}},suelta(quieto){agarrado=false;if(quieto)vaz=vel=0;vaz=Math.max(-5,Math.min(5,vaz));vel=Math.max(-3,Math.min(3,vel))},
  // zoom alrededor de un punto de la portada (o del centro); al alejarse, el grafo vuelve solo a su sitio
