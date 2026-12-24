@@ -188,15 +188,19 @@ Tokenización (una sola palabra)    "g:Tokenización"
 
 ### La descripción
 
-Una o dos frases que cuentan qué se ve en la sesión, en tono sencillo, entre 60 y 300 letras. Ejemplo:
+**Sale de la publicidad de la sesión**: el texto que acompañó al flyer en WhatsApp o Instagram, con sus mismas palabras. En la página va siempre como texto corriente, con la letra de contenido de la página: sin emojis, sin negrillas, sin cursivas y en un solo párrafo. Ejemplo:
 
-> Cómo se parte un texto en tokens: morfemas, caracteres, ASCII, Unicode, UTF-8 y el algoritmo BPE, y por qué a un LLM le cuesta contar las r de strawberry.
+> Publicidad: 👀 En esta sesión veremos _visualmente_ qué es lo que hacen las redes neuronales 🤖 y daremos \*intuiciones\*. Fecha: Lunes 9 de Noviembre a las 10:00am. ¡Te esperamos! 🎉
+>
+> Descripción: En esta sesión veremos visualmente qué es lo que hacen las redes neuronales y daremos intuiciones.
 
-- Empieza directo por el tema. No escribas «En esta sesión…», ni invitaciones («¡No te la pierdas!»), ni emojis, ni etiquetas.
-- No repitas fecha, hora, lugar ni nombres: ya salen en otra parte.
-- Comillas « », nunca `"`. Sin HTML. Termina en punto.
+- La herramienta lo garantiza: al armar la página quita emojis, `*negrillas*`, `_cursivas_`, `~tachados~`, letras especiales (𝗮𝘀í), etiquetas y saltos de línea, y cambia las comillas `"` por « ». Cuando limpia algo, lo muestra en un renglón que empieza por `LIMPIO`: léelo y confirma que se entienda.
+- A mano quita lo que ya sale en otra parte o deja de servir cuando la sesión pasa: fecha, hora, lugar, nombres, enlaces, inscripción y despedidas («¡Te esperamos!»). Cambia «la próxima sesión» por «esta sesión» y «este lunes veremos» por «veremos».
+- Corrige solo errores de escritura. Si la publicidad trae una lista, pásala a una frase con comas.
+- Hasta 700 letras. Termina en punto (o en `?` o `!`).
 - Los nombres técnicos (embeddings, transformers, playground) se dejan en inglés.
-- Si solo tienes el flyer o las diapositivas, resúmelos; no agregues temas que no estén ahí.
+- La traducción al inglés dice lo mismo, también en texto corriente.
+- Si no hubo publicidad, resume en una o dos frases el flyer o las diapositivas; no agregues temas que no estén ahí.
 
 ### Si no hay flyer
 
@@ -215,6 +219,7 @@ python3 herramientas/actualizar.py
 ```
 
 - `ERROR`: hay algo por corregir y la página no cambió. El mensaje dice en qué sesión y cómo se arregla.
+- `LIMPIO`: la herramienta pasó una descripción a texto corriente (quitó emojis, negrillas o cursivas). Solo confirma que se lea bien.
 - `AVISO`: la página se armó, pero algo se puede ver mal. Corrígelo, a menos que haya una buena razón.
 - Al final dice cuál quedó como «Próxima sesión», cuál es la primera de «Sesiones anteriores» y qué le falta. Confirma que sea lo que esperabas.
 

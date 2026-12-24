@@ -9,9 +9,10 @@
   "titulo": {"es": "LEAN", "en": "LEAN"},
   "dibujo": {"es": "g:Lean", "en": "g:Lean"},
   "descripcion": {
-   "es": "Un taller sobre verificación formal a través de asistentes de pruebas.",
-   "en": "A workshop on formal verification with proof assistants."
+   "es": "Vamos a dar una pequeña introducción al software de verificación formal Lean. Empezaremos con una breve introducción histórica, y después haremos entre todos algunas demostraciones en Lean. En particular, vamos a demostrar que 2 + 2 = 4 (¡lo cual tomará algo de trabajo!). La sesión será virtual, para que puedas estar en tu computador aprendiendo Lean a la par con nosotros.",
+   "en": "We will give a short introduction to Lean, a formal verification software. We will start with a brief historical introduction, and then we will all write some proofs in Lean together. In particular, we will prove that 2 + 2 = 4 (which will take some work!). The session will be online, so you can be at your computer learning Lean along with us."
   },
+  "enlace": "https://meet.google.com/wbt-rvak-dbu",
   "flyer": ["3z1qbz"],
   "video": "80N_9TBKSwc"
  },
@@ -25,10 +26,11 @@
   "titulo": {"es": "Transformers y atención II", "en": "Transformers and attention II"},
   "dibujo": {"es": "c:Transformers y|g:Atención II", "en": "c:Transformers and|g:Attention II"},
   "descripcion": {
-   "es": "Cómo una palabra cambia de vector según su contexto: coeficientes de atención, la analogía de query, key y value, autoatención escalada, varios cabezales, la capa de transformer y la codificación posicional sinusoidal, con las dimensiones reales de GPT-3.",
-   "en": "How a word changes its vector depending on its context: attention coefficients, the query, key and value analogy, scaled self-attention, multiple heads, the transformer layer and sinusoidal positional encoding, with GPT-3's real dimensions."
+   "es": "Entenderemos cómo funciona el mecanismo de atención, la pieza central de la arquitectura transformer en la que se basan los LLM modernos. ¡Descubre cómo funcionan estas máquinas!",
+   "en": "We will understand how the attention mechanism works, the central piece of the transformer architecture that modern LLMs are based on. Discover how these machines work!"
   },
   "expone": ["Joan Salazar"],
+  "enlace": "https://meet.google.com/zvb-qyym-oag",
   "flyer": ["6lakpk"],
   "video": "d94BVdd93m0",
   "diapositivas": "https://atarraia.github.io/lenguaje/multi-head-self-attention.html",
@@ -44,8 +46,8 @@
   "titulo": {"es": "Transformers y atención I", "en": "Transformers and attention I"},
   "dibujo": {"es": "c:Transformers y|g:Atención I", "en": "c:Transformers and|g:Attention I"},
   "descripcion": {
-   "es": "Cómo una palabra cambia de vector según su contexto: coeficientes de atención, la analogía de query, key y value, autoatención escalada, varios cabezales, la capa de transformer y la codificación posicional sinusoidal, con las dimensiones reales de GPT-3.",
-   "en": "How a word changes its vector depending on its context: attention coefficients, the query, key and value analogy, scaled self-attention, multiple heads, the transformer layer and sinusoidal positional encoding, with GPT-3's real dimensions."
+   "es": "El mecanismo de atención compone la base de la arquitectura moderna detrás de inteligencias artificiales como ChatGPT y Claude. Por ello exploraremos con detalle su funcionamiento y planteamiento como el algoritmo de multihead attention.",
+   "en": "The attention mechanism is the foundation of the modern architecture behind artificial intelligences like ChatGPT and Claude. That is why we will explore in detail how it works and how it is formulated as the multihead attention algorithm."
   },
   "expone": ["Santiago Salcedo"],
   "flyer": ["ktamx3"],
@@ -62,9 +64,10 @@
   "titulo": {"es": "Geometría de la información", "en": "Information geometry"},
   "dibujo": {"es": "c:Geometría de la|g:Información", "en": "c:Information|g:Geometry"},
   "descripcion": {
-   "es": "Fundamentos estadísticos y geométricos para el análisis del aprendizaje automático.",
-   "en": "Statistical and geometric foundations for the analysis of machine learning."
+   "es": "La geometría de la información proporciona un marco matemático para estudiar cómo los modelos de aprendizaje automático codifican, organizan y representan la información presente en los datos. En este contexto, herramientas como la información de Fisher, la covarianza tipo sandwich y la métrica de Fisher-Rao permiten caracterizar la incertidumbre estadística, la sensibilidad de los modelos y la geometría del espacio de parámetros. Su aplicación permite identificar regiones de aprendizaje activo en los modelos discriminativos y estructuras relacionadas con las propiedades físicas del sistema en los generativos, particularmente en la vecindad de la temperatura crítica.",
+   "en": "Information geometry provides a mathematical framework for studying how machine learning models encode, organize and represent the information present in data. In this context, tools such as Fisher information, the sandwich covariance and the Fisher-Rao metric make it possible to characterize statistical uncertainty, model sensitivity and the geometry of parameter space. Applying them makes it possible to identify regions of active learning in discriminative models, and structures related to the physical properties of the system in generative ones, particularly near the critical temperature."
   },
+  "expone": ["Juan José Pérez Avendaño"],
   "flyer": ["ea1840"]
  },
  {
@@ -77,8 +80,8 @@
   "titulo": {"es": "Embeddings: geometría y búsqueda", "en": "Embeddings: geometry and search"},
   "dibujo": {"es": "c:Embeddings:|g:Geometría|g:y búsqueda", "en": "c:Embeddings:|g:Geometry|g:and search"},
   "descripcion": {
-   "es": "Por qué caben más conceptos que dimensiones: ángulos entre vectores al azar, choques y capacidad. Luego un modelo de lenguaje del Quijote que corre en el navegador con sus pesos reales: cortarlo por capas, mirar sus neuronas y medir la dimensionalidad de cada token.",
-   "en": "Why more concepts than dimensions fit: angles between random vectors, collisions and capacity. Then a language model of Don Quixote that runs in the browser with its real weights: cutting it layer by layer, looking at its neurons and measuring the dimensionality of each token."
+   "es": "En esta sesión exploraremos modelos de lenguaje que usan embeddings, buscaremos entender cómo distribuyen dentro de sus neuronas los conceptos que aprenden, y luego veremos cómo usar embeddings para sistemas de búsqueda de datos.",
+   "en": "In this session we will explore language models that use embeddings, try to understand how they distribute the concepts they learn across their neurons, and then see how to use embeddings for data search systems."
   },
   "expone": ["Juan Camilo Castaño", "Andrés Felipe García"],
   "flyer": ["embeddings-geometria"],
@@ -95,14 +98,30 @@
   "titulo": {"es": "Redes neuronales", "en": "Neural networks"},
   "dibujo": {"es": "c:Redes|g:Neuronales", "en": "c:Neural|g:Networks"},
   "descripcion": {
-   "es": "De una neurona a una red: MNIST, entrenamiento, XOR, cómo la red transforma el espacio, autoencoders, representaciones y las visualizaciones de InceptionV1.",
-   "en": "From one neuron to a network: MNIST, training, XOR, how a network transforms space, autoencoders, representations and InceptionV1's feature visualizations."
+   "es": "¿Qué es exactamente lo que está haciendo una red neuronal? En esta sesión veremos visualmente qué es lo que hacen las redes neuronales, entrenaremos varias redes neuronales y daremos intuiciones sobre por qué han sido los pilares del deep learning.",
+   "en": "What exactly is a neural network doing? In this session we will see visually what neural networks do, train several of them and give intuitions about why they have been the pillars of deep learning."
   },
   "expone": ["Joan Salazar"],
   "flyer": ["ze2rtv"],
   "diapositivas": "https://atarraia.github.io/redes-neuronales/index.html",
   "vista": "redes-neuronales",
   "playgrounds": ["fv", "rostros", "numero"]
+ },
+ {
+  "id": "python-medellin-3",
+  "fecha": "2026-10-29",
+  "hora": "6:30PM",
+  "lugar": {"es": "Auditorio 12-302, UNAL, Campus El Volador", "en": "Auditorium 12-302, UNAL, El Volador campus"},
+  "tipo": "Evento",
+  "tema": "Eventos",
+  "titulo": {"es": "Meetup Python Medellín", "en": "Python Medellín meetup"},
+  "dibujo": {"es": "c:Meetup|g:Python|g:Medellín", "en": "c:Meetup|g:Python|g:Medellín"},
+  "tarjeta": {"es": "g:Python|c:Medellín", "en": "g:Python|c:Medellín"},
+  "descripcion": {
+   "es": "Meetup con dos charlas sobre inteligencia artificial y redes neuronales: «Visualización de características en redes neuronales convolucionales» y «Fútbol e IA: cómo predecir partidos de fútbol usando estadística».",
+   "en": "A meetup with two talks on artificial intelligence and neural networks: “Visualizing features in convolutional neural networks” and “Football and AI: how to predict football matches using statistics”."
+  },
+  "expone": ["Joan Salazar", "Edsel Manuel Laucho Di Meo"]
  },
  {
   "id": "embeddings",
@@ -114,8 +133,8 @@
   "titulo": {"es": "Embeddings", "en": "Embeddings"},
   "dibujo": {"es": "g:Embeddings", "en": "g:Embeddings"},
   "descripcion": {
-   "es": "Embeddings contando vecinos: el vocabulario de un corpus real (chats de la UNAL, Wikipedia, subtítulos, Reddit y literatura colombiana), la matriz de coocurrencia columna a columna, la similitud coseno entre dos palabras y las columnas proyectadas con PCA y UMAP.",
-   "en": "Embeddings by counting neighbors: the vocabulary of a real corpus (UNAL chats, Wikipedia, subtitles, Reddit and Colombian literature), the co-occurrence matrix column by column, the cosine similarity between two words, and the columns projected with PCA and UMAP."
+   "es": "En esta sesión vamos a aprender a crear representaciones computacionales del significado, y vamos a ver nuestro primer modelo de machine learning.",
+   "en": "In this session we will learn to create computational representations of meaning, and we will see our first machine learning model."
   },
   "expone": ["Joan Salazar"],
   "flyer": ["4n4mmn"],
@@ -132,8 +151,8 @@
   "titulo": {"es": "El futuro de las matemáticas", "en": "The future of mathematics"},
   "dibujo": {"es": "c:El futuro de las|g:Matemáticas", "en": "c:The future of|g:Mathematics"},
   "descripcion": {
-   "es": "Tres profesores conversan sobre el futuro del quehacer matemático, en el marco de las noticias recientes del impacto de la IA en el área.",
-   "en": "Three professors discuss the future of doing mathematics, in light of recent news about the impact of AI on the field."
+   "es": "Hablemos sobre IA, matemáticas, Navier-Stokes y el futuro que nos depara.",
+   "en": "Let's talk about AI, mathematics, Navier-Stokes and the future that awaits us."
   },
   "expone": ["David Blázquez Sanz", "Camilo Arias Abad", "Óscar Iván Agudelo Rico"],
   "flyer": ["rcc5dd"],
@@ -149,8 +168,8 @@
   "titulo": {"es": "N-gramas", "en": "N-grams"},
   "dibujo": {"es": "g:N-gramas", "en": "g:N-grams"},
   "descripcion": {
-   "es": "Modelos de lenguaje de N-gramas: el lenguaje como proceso estocástico, la asunción de Markov, cómo estimar probabilidades contando, la perplejidad y el suavizado, con un playground de bigramas y un laboratorio para generar texto.",
-   "en": "N-gram language models: language as a stochastic process, the Markov assumption, estimating probabilities by counting, perplexity and smoothing, with a bigram playground and a lab for generating text."
+   "es": "Habiendo entendido la estructura del lenguaje... ¿podemos explotarla? Usemos el pasado para modelar el futuro, y a través de la probabilidad explotemos la estructura del lenguaje. En esta sesión hablaremos sobre el modelo de lenguaje de N-gramas, y cómo sirve de preámbulo para los afamados transformers.",
+   "en": "Having understood the structure of language... can we exploit it? Let's use the past to model the future, and exploit the structure of language through probability. In this session we will talk about the N-gram language model, and how it serves as a prelude to the famous transformers."
   },
   "expone": ["Santiago Salcedo", "Juan Camilo Castaño"],
   "flyer": ["4ppd4g"],
@@ -169,8 +188,8 @@
   "titulo": {"es": "Información, entropía y lenguaje", "en": "Information, entropy and language"},
   "dibujo": {"es": "c:Información,|g:Entropía|g:& Lenguaje", "en": "c:Information,|g:Entropy|g:& Language"},
   "descripcion": {
-   "es": "Del Disco de Oro del Voyager y el mensaje de Arecibo a la ley de Zipf y los órdenes entrópicos de Shannon: cómo medir si un púlsar, una ráfaga de radio o el canto de una ballena tienen la estructura de un lenguaje.",
-   "en": "From the Voyager Golden Record and the Arecibo message to Zipf's law and Shannon's entropy orders: how to tell whether a pulsar, a radio burst or a whale song has the structure of a language."
+   "es": "¿Qué es un lenguaje? ¿Cómo diferenciamos un lenguaje del ruido? ¿Cómo podemos hablar con los alienígenas? Exploremos cómo entender desde la probabilidad los lenguajes y la información, y desarrollemos el uso de la entropía como medición de incertidumbre en modelos de lenguaje.",
+   "en": "What is a language? How do we tell a language from noise? How can we talk to aliens? Let's explore how to understand languages and information through probability, and develop the use of entropy as a measure of uncertainty in language models."
   },
   "expone": ["Juan Camilo Castaño"],
   "flyer": ["y3nfjc"],
@@ -187,8 +206,8 @@
   "titulo": {"es": "Tokenización", "en": "Tokenization"},
   "dibujo": {"es": "g:Tokenización", "en": "g:Tokenization"},
   "descripcion": {
-   "es": "Cómo se parte un texto en tokens: morfemas, caracteres, ASCII, Unicode, UTF-8 y el algoritmo BPE, y por qué a un LLM le cuesta contar las r de strawberry.",
-   "en": "How text is split into tokens: morphemes, characters, ASCII, Unicode, UTF-8 and the BPE algorithm, and why an LLM struggles to count the r's in strawberry."
+   "es": "¿Qué es una palabra? ¿Es «Mmmmm» una palabra? Los modelos de lenguaje predicen la siguiente palabra, pero para lograrlo necesitamos definirle al modelo qué consideramos exactamente una «palabra». Descubre cómo crear vocabularios para modelos de lenguaje en esta sesión.",
+   "en": "What is a word? Is “Mmmmm” a word? Language models predict the next word, but to do so we need to define for the model what exactly we consider a “word”. Discover how to create vocabularies for language models in this session."
   },
   "expone": ["Joan Salazar"],
   "flyer": ["146wfj"],
@@ -205,8 +224,8 @@
   "titulo": {"es": "Tenemos que hablar", "en": "We need to talk"},
   "dibujo": {"es": "c:Tenemos|g:que hablar", "en": "c:We need|g:to talk"},
   "descripcion": {
-   "es": "Seminario de Lenguaje y LLMs: de ELIZA a los agentes, con animaciones para cada idea.",
-   "en": "Language and LLM seminar: from ELIZA to agents, with an animation for each idea."
+   "es": "Nos adentraremos en el problema del lenguaje, y vamos a aprender a hacer que los computadores hablen con nosotros usando LLMs. Entenderemos a profundidad cómo funciona la IA moderna como ChatGPT, Claude, Gemini, etc. Entre los temas que veremos están: tokenización, N-gramas, embeddings, atención, transformers e interpretabilidad.",
+   "en": "We will delve into the problem of language, and learn how to make computers talk to us using LLMs. We will understand in depth how modern AI such as ChatGPT, Claude and Gemini works. The topics we will cover include tokenization, N-grams, embeddings, attention, transformers and interpretability."
   },
   "expone": ["Joan Salazar"],
   "flyer": ["bja930"],
@@ -374,7 +393,10 @@
   "titulo": {"es": "Autoencoders convolucionales", "en": "Convolutional autoencoders"},
   "dibujo": {"es": "c:Autoencoders|g:Convolucionales", "en": "c:Convolutional|g:Autoencoders"},
   "tarjeta": {"es": "g:Autoencoders|c:convolucionales", "en": "g:Convolutional|c:autoencoders"},
-  "descripcion": {"es": "Una nueva arquitectura: los autoencoders convolucionales.", "en": "A new architecture: convolutional autoencoders."},
+  "descripcion": {
+   "es": "Una nueva arquitectura: los autoencoders convolucionales.",
+   "en": "A new architecture: convolutional autoencoders."
+  },
   "expone": ["Joan Salazar"],
   "video": "90lh2dZZcc4"
  },
@@ -386,7 +408,10 @@
   "titulo": {"es": "Fundamentos matemáticos de las convoluciones", "en": "Mathematical foundations of convolutions"},
   "dibujo": {"es": "c:Fundamentos matemáticos|g:de las|g:convoluciones", "en": "c:Mathematical foundations|g:of|g:convolutions"},
   "tarjeta": {"es": "g:Fundamentos|g:matemáticos|c:de las convoluciones", "en": "g:Mathematical|g:foundations|c:of convolutions"},
-  "descripcion": {"es": "Las convoluciones y las diferentes formas de verlas.", "en": "Convolutions and the different ways of looking at them."},
+  "descripcion": {
+   "es": "Las convoluciones y las diferentes formas de verlas.",
+   "en": "Convolutions and the different ways of looking at them."
+  },
   "expone": ["Juan Camilo Chavarriaga"],
   "video": "kX3QDwvJYaM"
  },
@@ -421,14 +446,8 @@
   "tipo": "Práctica",
   "tema": "Redes convolucionales",
   "titulo": {"es": "Visualización interactiva de filtros convolucionales", "en": "Interactive visualization of convolutional filters"},
-  "dibujo": {
-   "es": "c:Visualización interactiva de|g:Filtros|g:convolucionales",
-   "en": "c:Interactive visualization of|g:Convolutional|g:filters"
-  },
-  "tarjeta": {
-   "es": "g:Visualización|g:interactiva|c:de filtros convolucionales",
-   "en": "g:Interactive|g:visualization|c:of convolutional filters"
-  },
+  "dibujo": {"es": "c:Visualización interactiva de|g:Filtros|g:convolucionales", "en": "c:Interactive visualization of|g:Convolutional|g:filters"},
+  "tarjeta": {"es": "g:Visualización|g:interactiva|c:de filtros convolucionales", "en": "g:Interactive|g:visualization|c:of convolutional filters"},
   "descripcion": {
    "es": "Los efectos de aplicar varias operaciones sobre las imágenes, en particular filtros convolucionales y pooling.",
    "en": "The effects of applying several operations to images, in particular convolutional filters and pooling."

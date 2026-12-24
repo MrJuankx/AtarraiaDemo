@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -25,7 +26,7 @@ DIAS = 'lunes martes miércoles jueves viernes sábado domingo'.split()
 MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 MARCA = '// ↓↓↓ GENERADO por herramientas/actualizar.py desde contenido/. No editar de aquí hacia abajo ↓↓↓\n'
 
-errores, avisos = [], []
+errores, avisos, limpiezas = [], [], []
 
 
 # ---------- lectura ----------
@@ -99,16 +100,42 @@ def bilingue(o, campo, donde, T):
     return v['es']
 
 
+EMOJIS = re.compile('[\U0001F000-\U0001FAFF\U000E0020-\U000E007F\u2600-\u27BF\u2B00-\u2BFF\u231A\u231B\u2328\u23CF'
+                    '\u23E9-\u23FA]')
+INVISIBLES = re.compile('[\u20E3\uFE0E\uFE0F\u200B-\u200D\u2060\uFEFF]')
+LETRAS_RARAS = re.compile('[\U0001D400-\U0001D7FF\uFF01-\uFF5E]+')   # negrillas y cursivas hechas con otros caracteres
+MARCAS = re.compile(r'(?<![\w*_~`])(\*{1,3}|_{1,3}|~{1,2}|`{1,3})(?=\S)([^\n]+?)(?<=\S)\1(?![\w*_~`])')   # *así*, _así_, ~así~, `así`
+ETIQUETAS = re.compile(r'</?(?:b|i|u|s|em|strong|mark|small|span|font|p)(?:\s[^<>]*)?>|<br\s*/?>', re.I)
+
+
+def corriente(x, idioma='es'):
+    """Deja un texto pegado de WhatsApp, Instagram, etc. como texto corriente: sin emojis, negrillas, cursivas,
+    etiquetas, saltos de línea ni comillas rectas. No cambia las palabras."""
+    x = ETIQUETAS.sub(lambda m: ' ' if m[0].lower().startswith(('<br', '<p', '</p')) else '', x)
+    x = LETRAS_RARAS.sub(lambda m: unicodedata.normalize('NFKC', m[0]), x)
+    x = unicodedata.normalize('NFC', EMOJIS.sub(' ', INVISIBLES.sub('', x)))
+    antes = None
+    while antes != x:   # las marcas pueden ir una dentro de otra: *_así_*
+        antes, x = x, MARCAS.sub(r'\2', x)
+    x = re.sub(r'"([^"]*)"', r'«\1»' if idioma == 'es' else r'“\1”', x)
+    x = re.sub(r'[^\S\u00a0]+', ' ', x).strip()   # el espacio que no se parte (2 + 2 = 4) se queda
+    x = re.sub(r' (?=[,;:!?»”)]|\.(?!\w))', '', x)
+    return re.sub(r'(?<=[¡¿«“(]) ', '', x)
+
+
 def parrafo(o, campo, donde, T, tope=330):
+    v = o.get(campo)
+    if isinstance(v, dict) and all(isinstance(x, str) for x in v.values()):
+        limpio = {k: corriente(x, k) for k, x in v.items()}
+        limpiezas.extend(f'{donde}, «{campo}» ({k}): quedó en texto corriente: {limpio[k]}' for k in v if v[k] != limpio[k])
+        o = {**o, campo: limpio}
     es = bilingue(o, campo, donde, T)
     if es:
         for idioma, x in o[campo].items():
             if x[-1] not in '.?!»”':
                 errores.append(f'{donde}, «{campo}» ({idioma}): debe terminar en punto.')
             if len(x) > tope:
-                avisos.append(f'{donde}, «{campo}» ({idioma}): tiene {len(x)} caracteres; las demás no pasan de 300.')
-            if re.search(r'[\U0001F000-\U0001FFFF\u2600-\u27BF]', x):
-                errores.append(f'{donde}, «{campo}» ({idioma}): la página no usa emojis.')
+                avisos.append(f'{donde}, «{campo}» ({idioma}): tiene {len(x)} caracteres; el máximo es {tope}.')
     return es
 
 
@@ -222,7 +249,7 @@ def revisa_sesiones(lista, temas, playgrounds, medios, T):
             'id': i, 'fecha': dia.isoformat(), 'hora': o.get('hora', ''),
             'lugar': bilingue(o, 'lugar', donde, T) if 'lugar' in o else '',
             'titulo': bilingue(o, 'titulo', donde, T), 'tipo': o.get('tipo', ''), 'seccion': o.get('tema', ''),
-            'expo': ', '.join(expone), 'desc': parrafo(o, 'descripcion', donde, T) if 'descripcion' in o else '',
+            'expo': ', '.join(expone), 'desc': parrafo(o, 'descripcion', donde, T, 700) if 'descripcion' in o else '',
             'canvas': flyer, 'youtube': video_de(o.get('video'), donde),
             'html': enlace_de(o.get('diapositivas'), donde, 'diapositivas'), 'prev': vista,
             'juegos': juegos, 'enlace': enlace_de(o.get('enlace'), donde, 'enlace'),
@@ -415,6 +442,8 @@ def resume(sesiones, cronograma):
 
 
 def informa():
+    for x in limpiezas:
+        print('LIMPIO ', x)
     for x in avisos:
         print('AVISO  ', x)
     for x in errores:
