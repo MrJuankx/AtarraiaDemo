@@ -153,7 +153,9 @@ panel.addEventListener('click',e=>{const b=e.target.closest('.linea>button');if(
 addEventListener('pointerdown',e=>{if(!H.contains(e.target))abrePanel(false)});addEventListener('keydown',e=>{if(e.key=='Escape'&&H.classList.contains('con-panel')){abrePanel(false);rayas.focus()}});
 matchMedia('(min-width:901px)').addEventListener('change',()=>abrePanel(false));
 let t=null,cajas=null,cuadro=0,antes=0,tp=null;const velo=$('.velo',H),ancho=matchMedia('(min-width:901px)'),TACTIL=matchMedia('(max-width:900px),(hover:none) and (pointer:coarse)');
-function mide(){tp=null;enlaces.forEach(a=>a.style.transform='');const m=$('.marca',H).getBoundingClientRect(),g=$('.titulo'),q=g&&g.getBoundingClientRect(),W=document.documentElement.clientWidth,ancha=W>900;
+// el fondo del menú va aparte, detrás del logo: así no lo tapa cuando el menú sube para abrir una lista
+H.before(velo);
+function mide(){tp=null;velo.style.height=H.offsetHeight+42+'px';enlaces.forEach(a=>a.style.transform='');const m=$('.marca',H).getBoundingClientRect(),g=$('.titulo'),q=g&&g.getBoundingClientRect(),W=document.documentElement.clientWidth,ancha=W>900;
  // sitio de cada enlace en la portada: todos en fila y centrados; se separan en dos grupos cuando sube el logo
  const r=enlaces.map(a=>a.getBoundingClientRect()),sep=Math.min(40,W*.028);let x=(W-r.reduce((s,q)=>s+q.width,sep*(r.length-1)))/2;const dx=r.map(q=>{const d=ancha?x-q.left:0;x+=q.width+sep;return d})
  cajas={m:{x:m.left,y:m.top,k:m.width/142.1},g:g?{x:q.left,y:q.top+scrollY,k:q.width/204.24}:cajas&&cajas.g||{x:W*.27,y:innerHeight*.25,k:W*.46/204.24},dx,dy:ancha?Math.min(48,innerHeight*.045):0}}
