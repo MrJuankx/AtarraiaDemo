@@ -38,7 +38,7 @@ window.EN={
  "Más detalles en": "More details in",
  "la presentación del semillero": "the group's introductory slides",
  "¿Qué hacemos?": "What we do",
- "A través de sesiones teóricas semanales, proyectos estudiantiles, charlas, productos de divulgación, buscamos explorar a fondo la inteligencia artificial, tanto desde la técnica como desde lo social; explorando lo que significa vivir en un mundo donde las máquinas hablan.": "Through weekly theory sessions, student projects, talks and outreach, we set out to explore artificial intelligence in depth, from both its technical and its social side, and to ask what it means to live in a world where machines talk.",
+ "A través de sesiones teóricas semanales, proyectos estudiantiles, charlas, productos de divulgación y otras actividades, buscamos explorar a fondo la inteligencia artificial, tanto desde la técnica como desde lo social; explorando lo que significa vivir en un mundo donde las máquinas hablan.": "Through weekly theory sessions, student projects, talks, outreach and other activities, we set out to explore artificial intelligence in depth, from both its technical and its social side, and to ask what it means to live in a world where machines talk.",
  "De todos, para todos": "By all, for all",
  "Este es un espacio para todo el público, y todo el público puede enriquecer este espacio.": "This space is open to everyone, and everyone can make it richer.",
  "Si aún no conoces de redes neuronales, este es el lugar para aprender.": "If you don't know about neural networks yet, this is the place to learn.",
