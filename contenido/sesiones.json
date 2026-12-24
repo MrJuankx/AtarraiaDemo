@@ -730,8 +730,8 @@
   "titulo": {"es": "On the Measure of Intelligence", "en": "On the Measure of Intelligence"},
   "dibujo": {"es": "c:On the Measure of|g:Intelligence", "en": "c:On the Measure of|g:Intelligence"},
   "descripcion": {
-   "es": "Dialoguemos sobre la inteligencia: qué es, con qué se come... y cómo medirla.",
-   "en": "Let's talk about intelligence: what it is, what it is all about... and how to measure it."
+   "es": "¿Sabes preparar un café? ¿Podrías prepararlo en cualquier cocina de cualquier casa? ¿Preparar café es inteligente? Es necesario explorar las preguntas más básicas para llegar a los resultados más extraordinarios. Es necesario explorar las bases de lo que sabemos para así poder romper el límite de lo que desconocemos. Por eso tenemos que entender qué es la inteligencia antes de crearla, y por eso, ahora, exploremos cómo podemos verla y de qué manera podemos medirla.",
+   "en": "Do you know how to make coffee? Could you make it in any kitchen in any house? Is making coffee intelligent? We need to explore the most basic questions to reach the most extraordinary results. We need to explore the foundations of what we know so that we can break the limit of what we do not know. That is why we have to understand what intelligence is before creating it, and that is why, now, let's explore how we can see it and in what way we can measure it."
   },
   "expone": ["Juan Camilo Castaño"],
   "flyer": ["on-the-measure-of-intelligence"],
