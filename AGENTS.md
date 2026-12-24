@@ -168,6 +168,7 @@ Los textos van siempre en los dos idiomas: `{"es": "…", "en": "…"}`. Lo que 
 | `hora`, `lugar` | para anunciarla | `10:00AM`. El lugar: `Aula 43-110, UNAL, Campus El Volador` o `Sesión virtual` |
 | `expone` | si se sabe | Lista con un nombre por elemento: `["Ana Pérez", "Luis Díaz"]` |
 | `flyer` | casi siempre | Lo que imprime el paso 1 |
+| `encuadre` | solo con flyer horizontal | Qué parte se ve en las tarjetas, que son verticales: `izquierda`, `centro` o `derecha`. Dentro de la sesión sale completo |
 | `tarjeta` | solo sin flyer | Título dibujado para la tarjeta ([abajo](#si-no-hay-flyer)) |
 | `video` | después | Código de YouTube |
 | `diapositivas`, `vista` | después | Dirección de la presentación y nombre de su vista previa |

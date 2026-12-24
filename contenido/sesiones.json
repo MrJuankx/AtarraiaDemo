@@ -106,7 +106,7 @@
   "flyer": ["ze2rtv"],
   "diapositivas": "https://atarraia.github.io/redes-neuronales/index.html",
   "vista": "redes-neuronales",
-  "playgrounds": ["fv", "rostros", "numero"]
+  "playgrounds": ["rostros", "numero"]
  },
  {
   "id": "python-medellin-3",
@@ -117,12 +117,14 @@
   "tema": "Eventos",
   "titulo": {"es": "Meetup Python Medellín", "en": "Python Medellín meetup"},
   "dibujo": {"es": "c:Meetup|g:Python|g:Medellín", "en": "c:Meetup|g:Python|g:Medellín"},
-  "tarjeta": {"es": "g:Python|c:Medellín", "en": "g:Python|c:Medellín"},
   "descripcion": {
    "es": "Meetup con dos charlas sobre inteligencia artificial y redes neuronales: «Visualización de características en redes neuronales convolucionales» y «Fútbol e IA: cómo predecir partidos de fútbol usando estadística».",
    "en": "A meetup with two talks on artificial intelligence and neural networks: “Visualizing features in convolutional neural networks” and “Football and AI: how to predict football matches using statistics”."
   },
-  "expone": ["Joan Salazar", "Edsel Manuel Laucho Di Meo"]
+  "expone": ["Joan Salazar", "Edsel Manuel Laucho Di Meo"],
+  "flyer": ["python-medellin-3"],
+  "encuadre": "izquierda",
+  "playgrounds": ["fv"]
  },
  {
   "id": "embeddings",

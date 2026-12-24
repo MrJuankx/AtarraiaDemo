@@ -61,7 +61,9 @@ def archivos(carpeta, prefijo, extensiones):
 # ---------- revisión ----------
 
 CAMPOS = {'id', 'fecha', 'hora', 'lugar', 'tipo', 'tema', 'titulo', 'dibujo', 'tarjeta', 'descripcion',
-          'expone', 'flyer', 'video', 'diapositivas', 'vista', 'playgrounds', 'enlace'}
+          'expone', 'flyer', 'video', 'diapositivas', 'vista', 'playgrounds', 'enlace', 'encuadre'}
+# qué parte de un flyer horizontal se ve en las tarjetas, que son verticales
+ENCUADRES = {'izquierda': '0%', 'centro': '50%', 'derecha': '100%'}
 OBLIGATORIOS = ('id', 'fecha', 'tipo', 'tema', 'titulo', 'dibujo')
 # letras con las que se dibuja cada renglón, y cuántos caracteres le caben sin quedar chiquito
 LETRAS_PAGINA = {'c': 30, 'g': 18}
@@ -238,6 +240,8 @@ def revisa_sesiones(lista, temas, playgrounds, medios, T):
             if k not in medios['afiche'] or k not in medios['mini']:
                 errores.append(f'{donde}: no están las imágenes del flyer «{k}». Créalas con: '
                                f'python3 herramientas/actualizar.py flyer {i} <imagen>')
+        if o.get('encuadre') and o['encuadre'] not in ENCUADRES:
+            errores.append(f'{donde}: «encuadre» es izquierda, centro o derecha.')
         if not flyer and not o.get('tarjeta'):
             errores.append(f'{donde}: sin flyer necesita «tarjeta», el título dibujado que va en su lugar.')
         juegos = o.get('playgrounds', [])
@@ -261,7 +265,7 @@ def revisa_sesiones(lista, temas, playgrounds, medios, T):
             'lugar': bilingue(o, 'lugar', donde, T) if 'lugar' in o else '',
             'titulo': bilingue(o, 'titulo', donde, T), 'tipo': o.get('tipo', ''), 'seccion': o.get('tema', ''),
             'expo': ', '.join(expone), 'desc': parrafo(o, 'descripcion', donde, T, 900) if 'descripcion' in o else '',
-            'canvas': flyer, 'youtube': video_de(o.get('video'), donde),
+            'canvas': flyer, 'encuadre': ENCUADRES.get(o.get('encuadre'), ''), 'youtube': video_de(o.get('video'), donde),
             'html': presentacion_de(o.get('diapositivas'), donde), 'prev': vista,
             'juegos': juegos, 'enlace': enlace_de(o.get('enlace'), donde, 'enlace'),
             'dibujo': dibujo(o, 'dibujo', donde, T, LETRAS_PAGINA),
@@ -480,17 +484,21 @@ def flyer(clave, rutas):
     claves = []
     for n, ruta in enumerate(rutas, 1):
         im = imagen_de(ruta)
-        if min(abs(im.width / im.height - r) for r in (.8, .7071)) > .012:
-            sys.exit(f'ERROR: «{ruta}» mide {im.width}×{im.height}. Los flyers son verticales, 4:5 (1080×1350) o A4: '
+        ancho = im.width / im.height > 1.2
+        if not ancho and min(abs(im.width / im.height - r) for r in (.8, .7071)) > .012:
+            sys.exit(f'ERROR: «{ruta}» mide {im.width}×{im.height}. Los flyers son verticales, 4:5 (1080×1350) o A4, u horizontales: '
                      'expórtalo así, no lo estires ni lo recortes.')
         if im.width < 1000:
             print(f'AVISO   «{ruta}» mide {im.width}×{im.height} y se verá borroso; lo ideal es 1080×1350.')
         k = clave if n == 1 else f'{clave}-{n}'
-        im.thumbnail((1080, 1530))
+        im.thumbnail((1920, 1530) if ancho else (1080, 1530))
         im.save(RAIZ / f'img/afiche-{k}.webp', 'WEBP', quality=88, method=6)
-        im.thumbnail((540, 765))
+        im.thumbnail((1600, 675) if ancho else (540, 765))
         im.save(RAIZ / f'img/mini-{k}.webp', 'WEBP', quality=82, method=6)
         claves.append(k)
+        if ancho:
+            print('AVISO   Es horizontal: en las tarjetas sale recortado a vertical. Con "encuadre": "izquierda", "centro" o "derecha" '
+                  'en la sesión eliges qué parte se ve; dentro de la sesión sale completo.')
     print(f'Listo: {len(claves)} imagen(es). En la sesión pon:  "flyer": {json.dumps(claves)}')
 
 
