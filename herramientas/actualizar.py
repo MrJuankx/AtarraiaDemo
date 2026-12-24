@@ -104,13 +104,15 @@ EMOJIS = re.compile('[\U0001F000-\U0001FAFF\U000E0020-\U000E007F\u2600-\u27BF\u2
                     '\u23E9-\u23FA]')
 INVISIBLES = re.compile('[\u20E3\uFE0E\uFE0F\u200B-\u200D\u2060\uFEFF]')
 LETRAS_RARAS = re.compile('[\U0001D400-\U0001D7FF\uFF01-\uFF5E]+')   # negrillas y cursivas hechas con otros caracteres
-MARCAS = re.compile(r'(?<![\w*_~`])(\*{1,3}|_{1,3}|~{1,2}|`{1,3})(?=\S)([^\n]+?)(?<=\S)\1(?![\w*_~`])')   # *así*, _así_, ~así~, `así`
+# *así*, _así_, ~así~, `así`; una nota al pie como (*) no es una marca
+MARCAS = re.compile(r'(?<![\w*_~`])(\*{1,3}|_{1,3}|~{1,2}|`{1,3})(?=[\w¿¡«“"(#*_~`])((?:(?!\n\s*\n).)+?)(?<=[\w?!.,;:»”")…%*_~`])\1(?![\w*_~`])', re.S)
 ETIQUETAS = re.compile(r'</?(?:b|i|u|s|em|strong|mark|small|span|font|p)(?:\s[^<>]*)?>|<br\s*/?>', re.I)
 
 
 def corriente(x, idioma='es'):
     """Deja un texto pegado de WhatsApp, Instagram, etc. como texto corriente: sin emojis, negrillas, cursivas,
     etiquetas, saltos de línea ni comillas rectas. No cambia las palabras."""
+    x = re.sub(r'[-–—_=]{4,}', ' ', x)   # rayas para separar
     x = ETIQUETAS.sub(lambda m: ' ' if m[0].lower().startswith(('<br', '<p', '</p')) else '', x)
     x = LETRAS_RARAS.sub(lambda m: unicodedata.normalize('NFKC', m[0]), x)
     x = unicodedata.normalize('NFC', EMOJIS.sub(' ', INVISIBLES.sub('', x)))
@@ -187,6 +189,15 @@ def enlace_de(x, donde, campo):
     return x or ''
 
 
+def presentacion_de(x, donde):
+    """Una dirección completa, o un PDF guardado en este repositorio: diapositivas/<id>.pdf"""
+    if x and re.fullmatch(r'diapositivas/[a-z0-9-]+\.pdf', x):
+        if not (RAIZ / x).is_file():
+            errores.append(f'{donde}: no está el archivo {x}. Cópialo a la carpeta diapositivas/.')
+        return x
+    return enlace_de(x, donde, 'diapositivas')
+
+
 def video_de(x, donde):
     """Acepta el código de YouTube o la dirección completa del video."""
     if not x:
@@ -251,7 +262,7 @@ def revisa_sesiones(lista, temas, playgrounds, medios, T):
             'titulo': bilingue(o, 'titulo', donde, T), 'tipo': o.get('tipo', ''), 'seccion': o.get('tema', ''),
             'expo': ', '.join(expone), 'desc': parrafo(o, 'descripcion', donde, T, 700) if 'descripcion' in o else '',
             'canvas': flyer, 'youtube': video_de(o.get('video'), donde),
-            'html': enlace_de(o.get('diapositivas'), donde, 'diapositivas'), 'prev': vista,
+            'html': presentacion_de(o.get('diapositivas'), donde), 'prev': vista,
             'juegos': juegos, 'enlace': enlace_de(o.get('enlace'), donde, 'enlace'),
             'dibujo': dibujo(o, 'dibujo', donde, T, LETRAS_PAGINA),
             'tarjeta': dibujo(o, 'tarjeta', donde, T, LETRAS_TARJETA) if 'tarjeta' in o else '',
@@ -469,15 +480,15 @@ def flyer(clave, rutas):
     claves = []
     for n, ruta in enumerate(rutas, 1):
         im = imagen_de(ruta)
-        if abs(im.width / im.height - .8) > .012:
-            sys.exit(f'ERROR: «{ruta}» mide {im.width}×{im.height}. Los flyers son verticales 4:5 (1080×1350): '
+        if min(abs(im.width / im.height - r) for r in (.8, .7071)) > .012:
+            sys.exit(f'ERROR: «{ruta}» mide {im.width}×{im.height}. Los flyers son verticales, 4:5 (1080×1350) o A4: '
                      'expórtalo así, no lo estires ni lo recortes.')
         if im.width < 1000:
             print(f'AVISO   «{ruta}» mide {im.width}×{im.height} y se verá borroso; lo ideal es 1080×1350.')
         k = clave if n == 1 else f'{clave}-{n}'
-        im.thumbnail((1080, 1350))
+        im.thumbnail((1080, 1530))
         im.save(RAIZ / f'img/afiche-{k}.webp', 'WEBP', quality=88, method=6)
-        im.thumbnail((540, 760))
+        im.thumbnail((540, 765))
         im.save(RAIZ / f'img/mini-{k}.webp', 'WEBP', quality=82, method=6)
         claves.append(k)
     print(f'Listo: {len(claves)} imagen(es). En la sesión pon:  "flyer": {json.dumps(claves)}')

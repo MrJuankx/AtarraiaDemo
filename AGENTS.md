@@ -44,7 +44,7 @@ Antes de empezar: `git pull`. Se necesita Python 3.9 o más reciente, `pip insta
 
 ### 1. Convertir el flyer
 
-Se diseña en Canva y se exporta en PNG o JPG a 1080×1350 (vertical, 4:5), completo, sin recortarlo ni retocarlo.
+Se diseña en Canva y se exporta en PNG o JPG a 1080×1350 (vertical, 4:5; también sirve A4 vertical), completo, sin recortarlo ni retocarlo.
 
 ```
 python3 herramientas/actualizar.py flyer redes-recurrentes ~/Descargas/flyer.png
@@ -102,7 +102,7 @@ En la sesión, dentro de `contenido/sesiones.json`, agrega lo que ya exista:
 ```
 
 - `video`: el código del video en el [canal de YouTube](https://www.youtube.com/@AtarraIAredesneuronales) o su dirección completa. Tiene que ser público o no listado, y permitir que se inserte en otras páginas.
-- `diapositivas`: la dirección de la presentación.
+- `diapositivas`: la dirección de la presentación. Si es un PDF (por ejemplo, exportado de Canva), guárdalo como `diapositivas/<id>.pdf` y escribe `"diapositivas": "diapositivas/<id>.pdf"`. Que pese menos de 20 MB.
 - `vista`: el video corto, sin sonido, que se mueve en el recuadro «Presentación». Se crea en el paso 6.
 
 ### 6. Crear la vista previa de las diapositivas
@@ -250,7 +250,7 @@ git commit -m "Sesión: Redes neuronales recurrentes (15 de febrero)"
 git push origin main
 ```
 
-En `git status` solo deben salir `contenido/`, `img/`, `video/`, `js/datos.js`, `js/ingles.js` e `index.html`. Si sale algo más, revisa por qué antes de subir. No subas las grabaciones ni las fotos de prueba.
+En `git status` solo deben salir `contenido/`, `diapositivas/`, `img/`, `video/`, `js/datos.js`, `js/ingles.js` e `index.html`. Si sale algo más, revisa por qué antes de subir. No subas las grabaciones ni las fotos de prueba.
 
 La página tarda uno o dos minutos en cambiar. Ábrela, confirma que la sesión está y dile a quien te lo pidió qué quedó y qué falta (por ejemplo, «falta el video de la sesión del 8»).
 
