@@ -1,3 +1,4 @@
+// La nubecita de la portada y lo que pasa al oprimirla
 /* Página de prueba: la nubecita de la portada y el pescador que lanza la atarraya, al atardecer.
    Todo está en las unidades del logo (su viewBox: 277 515 1445 970). La red es, de principio a fin, la del logo: sus 11 nodos, el de
    la mano y sus 24 hilos. Cada nodo es una masa atada con un resorte a la forma que toca (bolsa cerrada o red abierta), así que
@@ -359,10 +360,17 @@ P.ESCENA={entra(){CH.length=0;r=azar(11)},pinta(E,c,t,h){const S=sol(E,t);P.CIEL
 /* Montaje: la nubecita, la cámara, el telón y el regreso a la portada */
 (()=>{
 const P=window.PESCA,{T,lim,mz,svv,CIELO,ESCENA}=P,$=(s,e=document)=>e.querySelector(s),B=document.body;
-const cuerpo=document.createElement('button');cuerpo.type='button';cuerpo.id='nubecita';cuerpo.setAttribute('aria-label','Una nubecita');
+const cuerpo=document.createElement('button');cuerpo.type='button';cuerpo.id='nubecita';
 cuerpo.innerHTML=`<svg viewBox="0 0 126 92" aria-hidden="true"><g class="n"><path class="relleno" d="M31 63C18 64 8 57 9 47C10 38 18 33 26 34C27 21 38 11 52 12C63 12 72 18 76 27C87 22 101 28 102 41C112 41 119 48 117 56C115 63 107 65 98 64C76 66 52 65 31 63Z"/><g class="cara"><path class="ojo" d="M49 43v5"/><path class="ojo" d="M70 43v5"/><path class="boca" d="M54.500 50C57.500 54 62 54 65 50"/></g></g><g class="lluvia"><path pathLength="1" d="M42 70L38 80"/><path pathLength="1" d="M62 72L58 84"/><path pathLength="1" d="M83 70L79 80"/></g></svg>`;
-// la nubecita vive en la portada; si la página se vuelve a armar (otro idioma, otra sección), vuelve a ponerse
-const pon=()=>{const p=$('.portada');if(p&&cuerpo.parentNode!=p)p.append(cuerpo)};pon();new MutationObserver(pon).observe($('#app'),{childList:true,subtree:true});
+// flota sin prisa (unos 9 px por segundo) por toda la portada, en una curva cerrada que tarda varios minutos. Cada visita empieza en un punto distinto, a la vista
+let rumbo=null,lugar=null;
+function flota(){const p=cuerpo.parentNode;if(!p)return;const W=p.clientWidth,H=Math.min(p.clientHeight,innerHeight*1.2),w=cuerpo.offsetWidth,h=w*.73,ax=(W-w)/2-Math.max(10,W*.035),y0=84,ay=(H-24-h-y0)/2;if(lugar&&lugar.W==W&&Math.abs(lugar.H-H)<140&&rumbo.playState=='running'&&lugar.p==p)return;
+ const tau=Math.PI*2,sitio=u=>[(W-w)/2+ax*Math.sin(tau*u),y0+ay*(1+.8*Math.sin(tau*2*u+.9)+.2*Math.sin(tau*5*u))],dura=tau*Math.max(ax,ay*1.9)/9*1e3,N=240;
+ let u=lugar?(rumbo.currentTime/lugar.dura)%1:0;if(!lugar){const caja=p.getBoundingClientRect(),tapa=['.titulo','.lema','.pescador','.mandos'].map(s=>$(s,p)).filter(Boolean).map(e=>e.getBoundingClientRect());for(let i=0;i<40;i++){u=Math.random();const[x,y]=sitio(u);if(!tapa.some(r=>x+w>r.left-caja.left-8&&x<r.right-caja.left+8&&y+h>r.top-caja.top-8&&y<r.bottom-caja.top+8))break}}
+ rumbo?.cancel();rumbo=cuerpo.animate(Array.from({length:N+1},(_,i)=>{const[x,y]=sitio(i/N);return{transform:`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`}}),{duration:dura,iterations:Infinity});rumbo.currentTime=u*dura;lugar={W,H,dura,p}}
+addEventListener('resize',flota);
+// la nubecita vive en la portada: pagina.js la pone cada vez que la arma
+P.pon=p=>{cuerpo.setAttribute('aria-label',tr('Una nubecita'));if(cuerpo.parentNode!=p){p.prepend(cuerpo);flota()}};
 
 let E=null; // la función en curso
 const VISTA=[277,515,1445,970];
@@ -373,7 +381,7 @@ function encuadre(t,W,H){const k=Math.min(W*.46/1445,H*.62/970,1)*(W<700?1.62:1)
  let c=mezclaCam(A,L,svv((t-T.suelta+1.15)/1.5));c=mezclaCam(c,A,svv((t-T.jala-1)/2));return mezclaCam(c,Z,svv((t-T.suelta2+.35)/1.7))}
 function corre(){if(E)return;const logo=$('.portada .pescador');if(!logo)return;CIELO.prepara();
  if(scrollY>2)scrollTo({top:0,behavior:'instant'});dispatchEvent(new Event('scroll'));
- const mar=document.createElement('div');mar.className='mar';mar.setAttribute('aria-hidden','true');mar.innerHTML='<canvas class="obra"></canvas>';if(CIELO.lienzo)mar.prepend(CIELO.lienzo);const salta=document.createElement('button');salta.type='button';salta.className='salta';salta.textContent='Saltar';
+ const mar=document.createElement('div');mar.className='mar';mar.setAttribute('aria-hidden','true');mar.innerHTML='<canvas class="obra"></canvas>';if(CIELO.lienzo)mar.prepend(CIELO.lienzo);const salta=document.createElement('button');salta.type='button';salta.className='salta';salta.textContent=tr('Saltar');
  const cv=$('.obra',mar),c=cv.getContext('2d');E={mar,cv,c,salta,W:0,H:0,d:1,antes:0,suma:0,n:0,reloj:0,logo,fin:false};
  P.reinicia();mide();ESCENA.entra(E);cuadro(0);B.append(mar,salta);B.classList.add('pesca');cuerpo.classList.add('llueve');
  E.id=requestAnimationFrame(function q(ah){if(!E)return;const dt=E.antes?Math.min(.05,(ah-E.antes)/1000):1/60;vigila(ah-E.antes);E.antes=ah;cuadro(dt);if(E)E.id=requestAnimationFrame(q)});setTimeout(()=>E&&salta.classList.add('ve'),3300)}
@@ -401,9 +409,7 @@ B.addEventListener('click',ev=>{if(ev.target.closest('.salta'))acaba()});
 addEventListener('keydown',ev=>{if(!E)return;if(ev.key=='Escape')acaba();else if(/^(Arrow|Page|Home|End| )/.test(ev.key))ev.preventDefault()},{capture:true});
 for(const n of ['wheel','touchmove'])addEventListener(n,ev=>{if(E){ev.preventDefault();ev.stopImmediatePropagation()}},{passive:false,capture:true});
 addEventListener('hashchange',()=>E&&acaba());
-// esta página vive en una subcarpeta: sus enlaces internos se quedan aquí en lugar de ir a la página real
-B.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(a&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();location.hash=a.getAttribute('href')}});
 document.addEventListener('visibilitychange',()=>{if(E)E.antes=0});
 // para las pruebas: parar en un instante exacto
-window.PRUEBA={corre,para(){cancelAnimationFrame(E.id)},hasta(t){while(E&&P.t<t-1e-6&&!E.fin)cuadro(Math.min(1/60,t-P.t+1e-4))},get E(){return E},cuadro};
+P.prueba={corre,para(){cancelAnimationFrame(E.id)},hasta(t){while(E&&P.t<t-1e-6&&!E.fin)cuadro(Math.min(1/60,t-P.t+1e-4))},get E(){return E},cuadro};
 })();

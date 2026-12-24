@@ -228,3 +228,4 @@ window.MINIS={"146wfj": "img/mini-146wfj.webp", "3z1qbz": "img/mini-3z1qbz.webp"
 // Alto, para 540 de ancho, de los flyers que no son 4:5: así «Próxima sesión» les guarda su espacio antes de que carguen
 window.ALTOS={"67pm4t": 764, "alxv7q": 764, "bja930": 764, "bptt-1": 764, "bptt-2": 764, "f1te2o": 764, "fundamentos-convoluciones": 764, "modelos-secuenciales": 764, "my9keg": 764, "on-the-measure-of-intelligence": 764, "singularidad": 764, "vision": 764, "vqzf9i": 764};
 window.RUTA_GRAFO="js/grafo.js?v=e663bcb8";
+window.RUTA_PESCADOR="js/pescador.js?v=0e12b5db";

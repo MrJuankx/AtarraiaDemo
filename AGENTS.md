@@ -270,7 +270,7 @@ La página tarda uno o dos minutos en cambiar. Ábrela, confirma que la sesión 
 ## Lo que no se toca
 
 - `js/datos.js` y la parte final de `js/ingles.js`: los escribe la herramienta y se pierde lo que cambies ahí.
-- `css/`, `js/pagina.js`, `js/dibujos.js`, `js/grafo.js`, `fuentes/`, `playgrounds/`: son el diseño. Agregar una sesión nunca necesita cambiarlos. Si sientes que sí, casi seguro el dato se puede escribir de otra forma; vuelve a leer esta guía o pregunta.
+- `css/`, `js/pagina.js`, `js/dibujos.js`, `js/grafo.js`, `js/pescador.js`, `fuentes/`, `playgrounds/`: son el diseño. Agregar una sesión nunca necesita cambiarlos. Si sientes que sí, casi seguro el dato se puede escribir de otra forma; vuelve a leer esta guía o pregunta.
 - Los tamaños de letra, colores y espacios son los mismos en toda la página a propósito. No agregues estilos para una sola sesión.
 - Imágenes y videos entran solo con la herramienta, nunca copiados a mano: ella les da el nombre, el tamaño y el peso correctos.
 

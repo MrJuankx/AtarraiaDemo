@@ -414,6 +414,7 @@ window.MINIS={js(medios['mini'])};
 // Alto, para 540 de ancho, de los flyers que no son 4:5: así «Próxima sesión» les guarda su espacio antes de que carguen
 window.ALTOS={js(altos)};
 window.RUTA_GRAFO="js/grafo.js?v={huella(RAIZ / 'js/grafo.js')}";
+window.RUTA_PESCADOR="js/pescador.js?v={huella(RAIZ / 'js/pescador.js')}";
 '''
     return {ingles: fijo + MARCA + f'Object.assign(window.EN,{js(dict(sorted(T.items())), True)});\n',
             RAIZ / 'js/datos.js': datos}, sesiones, cronograma

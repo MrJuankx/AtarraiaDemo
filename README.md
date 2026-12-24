@@ -20,7 +20,7 @@ La próxima sesión pasa sola a «Sesiones anteriores» cuando termina.
 - `herramientas/`: `actualizar.py` arma la página y convierte flyers y videos; `ver.js` toma fotos para revisarla; `grabar.js` graba la vista previa de unas diapositivas.
 - `img/`, `video/`: flyers (`afiche-*` y su copia pequeña `mini-*`), vistas previas y fondos.
 - `js/datos.js`: el contenido, generado por la herramienta. `js/ingles.js`: la traducción al inglés (botón EN, o `?lang=en` en la dirección).
-- `js/pagina.js`, `js/dibujos.js`, `js/grafo.js`, `css/`, `fuentes/`: el diseño.
+- `js/pagina.js`, `js/dibujos.js`, `js/grafo.js`, `js/pescador.js`, `css/`, `fuentes/`: el diseño.
 
 ## Tipografías
 
