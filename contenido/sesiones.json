@@ -81,7 +81,7 @@
    "en": "Why more concepts than dimensions fit: angles between random vectors, collisions and capacity. Then a language model of Don Quixote that runs in the browser with its real weights: cutting it layer by layer, looking at its neurons and measuring the dimensionality of each token."
   },
   "expone": ["Juan Camilo Castaño", "Andrés Felipe García"],
-  "flyer": ["din212"],
+  "flyer": ["embeddings-geometria"],
   "diapositivas": "https://atarraia.github.io/lenguaje/geometria-busqueda.html",
   "vista": "geometria-busqueda"
  },
